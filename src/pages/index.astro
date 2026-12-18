@@ -1,0 +1,24 @@
+---
+import '../styles/global.css';
+const version = import.meta.env.DEV ? 'Desarrollo local' : 'Vista previa';
+---
+<!doctype html>
+<html lang="es-UY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Santiago Castillo Marsicano · Prueba de entorno</title>
+  </head>
+  <body>
+    <main>
+      <header><strong>SCM</strong><span>Montevideo, Uruguay</span></header>
+      <section>
+        <p class="role">Economista y sociólogo</p>
+        <h1>Santiago Castillo<br />Marsicano</h1>
+        <p class="intro">Análisis de datos, investigación económica y social e inteligencia de negocios.</p>
+      </section>
+      <footer><span>{version}</span><span>Astro · Página de prueba</span></footer>
+    </main>
+  </body>
+</html>

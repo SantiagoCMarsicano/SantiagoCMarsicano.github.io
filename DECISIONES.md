@@ -54,16 +54,16 @@ El sitio tendrá su propio repositorio. Los proyectos de análisis conservan los
 | Carpeta sugerida en Windows | `C:\Users\santi\Proyectos\SantiagoCMarsicano.github.io` |
 | Organización sugerida | Rama principal `main`, remoto `origin`, ambos Markdown en la raíz junto a `package.json` |
 
-El repositorio inicial ya tiene un primer commit en `main` y la URL prevista de `origin`. Extraer la carpeta completa en Windows, incluida la carpeta oculta `.git`. Si ya existe una copia, comprobar su historial antes de integrar cambios. Crear el remoto vacío y enviar la rama local. No ejecutar `git init` otra vez. Instalar Astro más adelante en la misma raíz.
+El repositorio inicial ya tiene un primer commit en `main` y la URL prevista de `origin`. Extraer la carpeta completa en Windows, incluida la carpeta oculta `.git`. Si ya existe una copia, comprobar su historial antes de integrar cambios. Crear el remoto vacío y enviar la rama local. No ejecutar `git init` otra vez. Astro se configura en la raíz. Instalar sus dependencias con `npm.cmd ci`.
 
 ## Hoja de ruta
 
 | Fase | Criterio de cierre | Estado |
 |---|---|---|
 | 0. Estrategia | Decisiones y pautas de colaboración documentadas | Cerrada |
-| 1. Repositorio | Copia en Windows y rama main sincronizada con GitHub | En curso |
+| 1. Repositorio y entorno | Copia en Windows, Astro local probado y rama main sincronizada con GitHub | En curso |
 | 2. Contenidos | Fichas con fuentes, selección visual, textos base, tesis y CV revisados | Pendiente |
-| 3. Entorno y diseño funcional | Astro en Windows, navegación, plantilla, temas e idiomas probados en móvil y escritorio | Pendiente |
+| 3. Diseño funcional | Navegación, plantilla, temas e idiomas probados en móvil y escritorio | Pendiente |
 | 4. Integración | Contenidos bilingües y recursos verificados en cada página | Pendiente |
 | 5. Publicación | Pruebas superadas, sitio público verificado y mantenimiento documentado | Pendiente |
 
@@ -74,3 +74,4 @@ Al cambiar una decisión, registrar la fecha, el motivo y las fases afectadas.
 ## Registro de cambios
 
 - 18/12/2026 — Santiago adelantó la creación del repositorio para versionar el trabajo antes de seleccionar contenidos. La preparación del sitio con Astro pasa al inicio de la fase 3.
+- 18/12/2026 — Se adelanta el entorno de Astro a la fase 1 por pedido de Santiago. Se incluye una página temporal con el encabezado aprobado. Quedan pendientes la comprobación en Windows y la sincronización con GitHub.
