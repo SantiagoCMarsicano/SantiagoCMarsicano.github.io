@@ -19,7 +19,8 @@ La primera instalación requiere conexión. Usá la dirección que aparezca en l
 
 ## Estructura
 
-- `src/pages/index.astro` contiene la página inicial.
+- `src/pages/index.astro` sirve la portada en español en `/` y `src/pages/en/index.astro` la versión inglesa en `/en/`.
+- Editar los textos en `src/i18n/home.ts` y la presentación común en `src/components/Home.astro`.
 - `src/styles/global.css` define tipografía, colores y tema según el sistema.
 - `astro.config.mjs` define la URL prevista y la salida estática.
 - `package-lock.json` fija las versiones para repetir la instalación.

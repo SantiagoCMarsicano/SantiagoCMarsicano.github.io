@@ -15,7 +15,7 @@ Aplicar estas pautas a todo el repositorio del sitio. Leer [DECISIONES.md](DECIS
 - Escribir para lectores con y sin formación técnica. Abrir cada ficha con una pregunta y un resultado comprensible. Incluir fuente, período, unidad y limitaciones relevantes. Enlazar el informe y el repositorio cuando existan.
 - Respaldar cada cifra con un archivo, tabla o página identificable. Revisar denominadores, moneda, redondeos, diferencias entre porcentajes y puntos porcentuales y consistencia entre idiomas.
 - Identificar BTYT como banco ficticio con datos sintéticos. Distinguir destino de envío de lugar de producción en semiconductores y asociación temporal de causalidad. Explicar la incertidumbre de los resultados econométricos.
-- Usar gráficos exportados desde datos verificables. Nunca redibujar, traducir ni retocar datos con IA generativa de imágenes. Comprobar posiciones, escalas, etiquetas y unidades. Para la figura 10 de Semiconductores I, coordinar con Claudio la versión reproducible en R antes de presentarla como tal.
+- Usar gráficos exportados desde datos verificables. Nunca redibujar, traducir ni retocar datos con IA generativa de imágenes. Comprobar posiciones, escalas, etiquetas y unidades. La figura 10 de Semiconductores I ya se genera con el script bilingüe de R. Usar sus exportaciones vigentes.
 - Mantener fuera del sitio y del historial de Git credenciales, datos laborales confidenciales, documentos privados y datos personales innecesarios. Revisar la versión pública del CV y utilizar enlaces institucionales para publicaciones académicas.
 - Si falta evidencia, registrar el pendiente en el inventario interno. Evitar publicar cifras provisionales, enlaces ficticios o proyectos futuros como terminados.
 

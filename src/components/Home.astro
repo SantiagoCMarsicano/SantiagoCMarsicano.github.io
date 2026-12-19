@@ -1,0 +1,47 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { home } from '../i18n/home';
+import '../styles/global.css';
+
+interface Props {
+  locale: keyof typeof home;
+}
+const { locale } = Astro.props;
+const t = home[locale];
+const languages = [
+  { id: 'es', name: 'Español' },
+  { id: 'en', name: 'English' },
+] as const;
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Santiago Castillo Marsicano · {t.title}</title>
+    {languages.map(({ id }) => (
+      <link rel="alternate" hreflang={id} href={new URL(getRelativeLocaleUrl(id), Astro.site)} />
+    ))}
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong>SCM</strong>
+        <span>Montevideo, Uruguay</span>
+        <nav aria-label={t.language}>
+          {languages.map(({ id, name }) => (
+            <a href={getRelativeLocaleUrl(id)} lang={id} hreflang={id}
+               aria-current={locale === id ? 'page' : undefined}>{name}</a>
+          ))}
+        </nav>
+      </header>
+      <section>
+        <p class="role">{t.role}</p>
+        <h1>Santiago Castillo<br />Marsicano</h1>
+        <p class="intro">{t.intro}</p>
+      </section>
+      <footer><span>{import.meta.env.DEV ? t.dev : t.preview}</span><span>Astro · {t.page}</span></footer>
+    </main>
+  </body>
+</html>

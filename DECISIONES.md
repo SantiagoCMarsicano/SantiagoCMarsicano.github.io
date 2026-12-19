@@ -38,10 +38,10 @@ Agrupar ambos estudios de semiconductores en la portada y conservar sus páginas
 ## Diseño y tecnología
 
 - Dirección C, editorial y analítica. Dar protagonismo a gráficos propios y espacio para leer. Evitar tarjetas repetitivas, barras de habilidades y animaciones decorativas.
-- Probar Source Serif 4, IBM Plex Sans e IBM Plex Mono. Paleta inicial marfil `#F8F9F7`, grafito `#1C2933`, petróleo `#175566`, terracota `#AE523B` y fondo oscuro `#10171D`. Ajustar contraste antes de fijarla.
+- Probar Source Serif 4, IBM Plex Sans e IBM Plex Mono. Paleta inicial marfil `#F8F9F7`, grafito `#1C2933`, petróleo `#175566`, terracota `#A34A32` y fondo oscuro `#10171D`. En modo oscuro usar el acento claro `#EFA78C` sobre `#10171D`.
 - Construir la primera versión visual directamente en Astro. Usar HTML, CSS, Markdown y TypeScript cuando aporte valor. Node.js y npm para desarrollo y compilación.
 - Priorizar SVG reproducibles para las figuras elegidas y capturas de Power BI. Mantener los gráficos sobre fondo claro en ambos temas. Postergar Plotly, MDX, dashboards incrustados y dominio propio.
-- Generar un sitio estático con rutas por idioma. Publicar mediante GitHub Actions y GitHub Pages. Presupuesto inicial de alojamiento y dominio de USD 0.
+- Generar un sitio estático con español en `/` e inglés en `/en/`. Mantener el idioma por defecto sin prefijo. Publicar mediante GitHub Actions y GitHub Pages. Presupuesto inicial de alojamiento y dominio de USD 0.
 
 ## Repositorio y copia local
 
@@ -67,11 +67,12 @@ El repositorio inicial ya tiene un primer commit en `main` y la URL prevista de 
 | 4. Integración | Contenidos bilingües y recursos verificados en cada página | Pendiente |
 | 5. Publicación | Pruebas superadas, sitio público verificado y mantenimiento documentado | Pendiente |
 
-Objetivo orientativo de 25 horas personales. Revisar el alcance a las 20 horas para preservar el tiempo del proyecto de ETL y Excel. En fase 2 falta elegir el gráfico de portada y las muestras de cada proyecto. La versión reproducible en R de la figura 10 de Semiconductores I se coordina por separado con Claudio.
+Objetivo orientativo de 25 horas personales. Revisar el alcance a las 20 horas para preservar el tiempo del proyecto de ETL y Excel. En fase 2 falta elegir el gráfico de portada y las muestras de cada proyecto. Figura 10 de Semiconductores I resuelta con el script bilingüe de R (PNG y SVG).
 
 Al cambiar una decisión, registrar la fecha, el motivo y las fases afectadas.
 
 ## Registro de cambios
 
-- 18/12/2026 — Santiago adelantó la creación del repositorio para versionar el trabajo antes de seleccionar contenidos. La preparación del sitio con Astro pasa al inicio de la fase 3.
+- 18/12/2026 — **Reemplazada por la entrada siguiente.** Santiago adelantó la creación del repositorio para versionar el trabajo antes de seleccionar contenidos. La preparación del sitio con Astro pasa al inicio de la fase 3.
 - 18/12/2026 — Se adelanta el entorno de Astro a la fase 1 por pedido de Santiago. Se incluye una página temporal con el encabezado aprobado. Quedan pendientes la comprobación en Windows y la sincronización con GitHub.
+- 18/12/2026 — Fase 1. Se configuran las dos rutas y el selector de idioma. Se conserva el terracota del CSS por su mayor contraste y se cierra la nota de la figura 10.
