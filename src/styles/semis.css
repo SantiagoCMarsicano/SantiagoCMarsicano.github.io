@@ -61,3 +61,47 @@
 .plot .ev.on .mark{stroke:var(--red);opacity:1;stroke-dasharray:none;stroke-width:1.5}
 .evbtn{border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:4px}.evbtn:hover,.evbtn.on{color:var(--red);text-decoration:underline}
 .events div{transition:background .2s,border-color .2s}.events div.on{border-left-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
+/* Semiconductores II */
+.semis2 header .answer{color:#fff;font-weight:bold;border-left:3px solid #efa78c;padding-left:12px}
+.plot .band{fill:color-mix(in srgb,var(--line) 30%,transparent)}
+.sticky-chart .story>.chart{position:sticky;top:16px}
+.plot .phase{font-weight:bold;fill:var(--ink);font-size:13px}
+.plot .tariff,.key.tariff-key{stroke:var(--red);opacity:1;stroke-dasharray:5 4;stroke-width:1.5}
+.legend-line{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0 0}
+.key{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.key.tariff-key{width:18px;height:0;border-radius:0;border-top:2px dashed var(--red)}
+.key.s-red{background:var(--red)}.key.s-ink{background:var(--ink)}.key.s-teal{background:var(--teal)}.key.s-gold{background:#b7791f}body.dark .key.s-gold{background:#e8b960}
+.plot .faint{opacity:.55}
+#q1info,#dinfo,#pinfo{display:block;margin-top:10px;font-size:14px;color:var(--ink);font-weight:bold;min-height:22px}
+/* 02 events */
+.plot .ev .mark{opacity:.35}.plot .ev .evdot{stroke:var(--paper);stroke-width:2}.plot .ev.s-red .evdot{fill:var(--red)}.plot .ev.s-ink .evdot{fill:var(--ink)}.plot .ev.s-teal .evdot{fill:var(--teal)}.plot .ev.s-gold .evdot{fill:#b7791f}body.dark .plot .ev.s-gold .evdot{fill:#e8b960}
+.plot .ev .mlab{fill:var(--paper);font-size:11px;font-weight:bold}.plot .ev{cursor:pointer;outline:none}
+.plot .ev.on .evdot,.plot .ev:focus-visible .evdot{stroke:var(--red);stroke-width:3}.plot .ev.on .mark{opacity:1;stroke-dasharray:none}
+.types{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted)}.types li{display:flex;align-items:center;gap:6px}
+.events .evbtn{font-weight:bold;color:var(--ink);display:flex;gap:8px;align-items:center}
+.num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:var(--paper);font-size:11px;flex:none}
+.num.s-red{background:var(--red)}.num.s-ink{background:var(--ink)}.num.s-teal{background:var(--teal)}.num.s-gold{background:#b7791f}body.dark .num.s-gold{background:#e8b960}
+.events dd a{color:var(--teal)}
+/* 03 forest plot */
+.forest{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:4px}
+.vrow{width:100%;display:grid;grid-template-columns:minmax(120px,32%) 1fr 74px;align-items:center;gap:10px;padding:7px 8px;border:1px solid transparent;border-radius:10px;background:none;font:inherit;font-size:14px;color:var(--muted);text-align:left;cursor:pointer}
+.vrow:hover{background:color-mix(in srgb,var(--line) 25%,transparent)}.vrow.on{border-color:var(--line);background:var(--paper);color:var(--ink)}.vrow.on .vname{font-weight:bold}
+.vtrack{position:relative;height:18px}
+.vtrack .zero{position:absolute;top:-6px;bottom:-6px;border-left:1px dashed var(--muted)}
+.vtrack .ci{position:absolute;top:8px;height:3px;background:#8a979e;border-radius:2px}
+.vtrack .pt{position:absolute;top:3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#8a979e}
+.vrow.on .ci,.vrow.on .pt{background:var(--teal)}.vrow.sig .vp{color:var(--teal)}
+.vp{text-align:right;font-variant-numeric:tabular-nums}
+.vaxis{display:grid;grid-template-columns:minmax(120px,32%) 1fr 74px;gap:10px;padding:0 8px;font-size:12.5px;color:var(--muted)}
+.vaxis .ticks{position:relative;height:18px}.vaxis i{position:absolute;transform:translateX(-50%);font-style:normal}
+#vinfo{display:grid;gap:4px;margin-top:12px;font-size:14px;min-height:64px}#vinfo b{color:var(--ink)}#vinfo span{color:var(--muted)}
+/* 04 break dates */
+.plot .bar{fill:#8a979e;opacity:.75}.plot .bar.hot{fill:var(--teal);opacity:1}
+.plot .thr{stroke:var(--red);opacity:1;stroke-dasharray:5 4}
+/* 05 power */
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;max-width:420px;margin:16px 0 4px}
+.dots span{aspect-ratio:1;border-radius:50%;border:2px solid #8a979e;transition:background .3s,border-color .3s}
+.dots span.hit-dot{background:var(--teal);border-color:var(--teal)}
+#pinfo strong{font:26px Fraunces,Georgia,serif}
+@media(max-width:780px){.sticky-chart .story>.chart{position:static}}
+@media(max-width:600px){.vtrack .zero{top:0;bottom:0}.plot .phase{font-size:17px}.plot .ev .mlab{font-size:13px}.vrow{grid-template-columns:1fr 64px;row-gap:4px}.vrow .vtrack{grid-column:1/3;grid-row:2}.vaxis{grid-template-columns:1fr;padding:0 8px}.vaxis>span:not(.ticks){display:none}}

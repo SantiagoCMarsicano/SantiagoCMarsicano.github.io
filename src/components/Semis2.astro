@@ -1,0 +1,158 @@
+---
+import Seo from './Seo.astro';
+import {seo} from '../i18n/seo';
+import '../styles/btyt.css';
+import '../styles/semis.css';
+import content from '../i18n/semis2.json';
+import lineI from '../i18n/semis1.json';
+import data from '../data/semis2.json';
+interface Props {locale:'en'|'es'}
+const {locale}=Astro.props;
+const en=locale==='en';
+const t=content[locale];
+const other=content[en?'es':'en'].slug;
+const home=en?'/en/':'/';
+const semisI=lineI[locale].slug;
+const repo='https://github.com/SantiagoCMarsicano/semiconductor-trade-policy-analysis';
+const pdf=repo+'/blob/main/reports/'+(en?'EN/Semiconductors_II_Final_Report.pdf':'ES/Semiconductores_II_Informe_Final.pdf');
+const num=(v:number,d=1)=>v.toLocaleString(en?'en-US':'es-UY',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(v:number,d=1)=>num(v,d)+(en?'%':'\u00a0%');
+const signed=(v:number,d=1)=>(v<0?'−':'+')+pct(Math.abs(v),d);
+const {quarters,variants,dates,power}=data as any;
+
+// Shared geometry for the quarterly charts (viewBox units)
+const W=560,H=320,L=40,R=24,T=34,B=34;
+const n=quarters.length;
+const x=(i:number)=>L+i*(W-L-R)/(n-1);
+const yQ=(v:number)=>T+(H-T-B)*(1-(v-45)/(60-45));
+const main=quarters.filter((q:any)=>!q.first).length;
+const path=(from:number,to:number)=>quarters.slice(from,to).map((q:any,k:number)=>(k?'L':'M')+x(from+k).toFixed(1)+' '+yQ(q.share).toFixed(1)).join(' ');
+const idx=(q:string)=>quarters.findIndex((r:any)=>r.q===q);
+const tariff=x(idx('2018Q3'))-(x(1)-x(0))/2;
+const phases=[[0,idx('2018Q3')],[idx('2018Q3'),idx('2022Q1')],[idx('2022Q1'),main]].map(([a,b],k)=>({x0:x(a)-(a?(x(1)-x(0))/2:0),x1:x(b)-(x(1)-x(0))/2,l:t.q1Phases[k]}));
+const yearTicks=quarters.map((q:any,i:number)=>({i,y:q.q.slice(0,4),show:q.q.endsWith('Q1')&&(+q.q.slice(0,4)-2015)%2===0}));
+const bn=(v:number)=>num(v);
+
+// 02 timeline: events on the same curve
+const evColor:Record<string,string>={trade:'s-red',tech:'s-ink',industry:'s-teal',shock:'s-gold'};
+const evs=t.events.map((e:any,k:number)=>({...e,k,x:x(idx(e.q)),y:yQ(quarters[idx(e.q)].share)}));
+
+// 03 forest plot: −25 % to +5 %
+const fx=(v:number)=>((v+25)/30*100).toFixed(2)+'%';
+const vlabel=(id:string)=>(t.variants as any)[id];
+
+// 04 break-date profile
+const DW=560,DH=280,DL=34,DR=12,DT=20,DB=36;
+const bw=(DW-DL-DR)/dates.length;
+const idx2=(arr:any[],q:string)=>arr.findIndex((r:any)=>r.q===q);
+const yT=(v:number)=>DT+(DH-DT-DB)*(1-v/2.4);
+
+// R figures
+const figFiles=['phase3/fig01_global_market','phase3/fig02_regional_shares','phase3/fig03_china_relative_position','phase3/fig04_growth_decomposition','phase3/fig05_intervention_estimates','phase3/fig06_date_sensitivity','phase3/fig07a_scenario_paths','phase3/fig07b_scenario_final_shares','phase4/fig01_integration_inspection','phase4/fig01_engle_granger_diagnostics'];
+const figSrc=(i:number)=>`/img/semis2/${locale}/${String(i+1).padStart(2,'0')}_${figFiles[i].split('/')[1]}.webp`;
+---
+<!doctype html>
+<html lang={locale}><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<Seo locale={locale} paths={{es:content.es.slug,en:content.en.slug}} title={t.metaTitle}
+  description={seo[locale].trade} image={'/img/og-semis2-'+locale+'.png'} imageAlt={seo[locale].tradeCover}/>
+</head><body class="semis semis2" data-unit={t.unitBn} data-dark={t.darkMode} data-light={t.lightMode} data-zoom={t.zoom} data-fit={t.fit} data-china={t.chinaLabel} data-other={t.otherLabel} data-t={t.tValue} data-change={t.impliedChange} data-detected={t.powerDetected} data-missed={t.powerMissed}>
+<main id="inicio">
+<nav><a href={home}>{t.home}</a><div class="controls links"><a href="#pregunta">{t.navResults}</a> · <a href="#alcance">{t.navScope}</a> · <a href="#proceso">{t.navProcess}</a></div><div class="preferences"><a href={other}>{en?'ES':'EN'}</a><button id="theme">{t.darkMode}</button></div></nav>
+<div class="line-nav" role="navigation" aria-label={t.lineLabel}><span>{t.lineLabel}</span><a href={semisI}>{t.lineI}</a><a aria-current="page" href={t.slug}>{t.lineII}</a></div>
+<header>
+<svg viewBox="0 0 400 400" aria-hidden="true"><rect x="110" y="110" width="180" height="180" rx="10" fill="none" stroke="#efa78c" stroke-width="1.5"/><rect x="150" y="150" width="100" height="100" rx="4" fill="none" stroke="#92ced3" stroke-width="1.2"/><path d="M150 230L185 195L215 215L250 170" fill="none" stroke="#efa78c" stroke-width="1.6"/>{Array.from({length:11},(_,i)=>{const p=125+i*15;return [<path d={`M${p} 110V40M${p} 290V360M110 ${p}H40M290 ${p}H360`} stroke="#92ced3" stroke-width="1"/>,<circle cx={p} cy="40" r="2.4" fill="#92ced3"/>,<circle cx={p} cy="360" r="2.4" fill="#92ced3"/>,<circle cx="40" cy={p} r="2.4" fill="#92ced3"/>,<circle cx="360" cy={p} r="2.4" fill="#92ced3"/>]})}</svg>
+<small>{t.kicker}</small>
+<h1 set:html={t.title}/>
+<p>{t.intro}</p>
+<p class="answer">{t.answer}</p>
+<div class="actions"><a href="#pregunta">{t.viewResults}</a><a href={pdf}>{t.report}</a><a href="#proceso">{t.howDone}</a></div>
+<div class="stats">{t.stats.map(([v,l])=><div><strong>{v}</strong>{l}</div>)}</div>
+</header>
+
+<section id="pregunta"><small>{t.q1Heading}</small><h2>{t.q1Title}</h2>
+<div class="split story"><div class="lead">{t.q1.map(p=><p>{p}</p>)}</div>
+<figure class="chart"><figcaption>{t.q1Caption}</figcaption>
+<svg class="plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.q1Title}>
+{phases.map((p,k)=><g>{k===1&&<rect class="band" x={p.x0} y={T} width={p.x1-p.x0} height={H-T-B}/>}<text class="phase" x={(p.x0+p.x1)/2} y={T-10} text-anchor="middle">{p.l}</text></g>)}
+{[45,50,55,60].map(v=><g><path class="grid" d={`M${L} ${yQ(v)}H${W-R}`}/><text class="tick" x={L-8} y={yQ(v)+4} text-anchor="end">{v}</text></g>)}
+<path class="mark tariff" d={`M${tariff} ${T}V${H-B}`}/>
+<path class="s-teal" d={path(0,main)}/>
+<path class="s-muted dash" d={path(main-1,n)}/>
+<text class="tick" x={x(n-1)} y={yQ(quarters[n-1].share)+20} text-anchor="end">{t.q1First}</text>
+{yearTicks.map(q=>q.show&&<text class="tick" x={x(q.i)} y={H-B+20} text-anchor="middle">{q.y}</text>)}
+{quarters.map((q:any,i:number)=><rect class="hit" x={x(i)-(x(1)-x(0))/2} y={T} width={x(1)-x(0)} height={H-T-B} tabindex="0" data-q={q.q} data-v={pct(q.share)} data-c={bn(q.china)} data-o={bn(q.other)} aria-label={`${q.q}: ${pct(q.share)}`}/>)}
+</svg>
+<output id="q1info" aria-live="polite">2018Q3 · {pct(quarters[idx('2018Q3')].share)} · {t.chinaLabel} {bn(quarters[idx('2018Q3')].china)} / {t.otherLabel} {bn(quarters[idx('2018Q3')].other)} {t.unitBn}</output>
+<p class="legend-line"><span class="key tariff-key"></span>{t.q1Line}</p>
+<p class="note">{t.q1Note}</p>
+</figure><div class="more"><h3 class="others-title">{t.q1ItemsTitle}</h3><dl class="others">{t.q1Items.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl></div></div>
+</section>
+
+<section id="cronologia" class="sticky-chart"><small>{t.tlHeading}</small><h2>{t.tlTitle}</h2>
+<div class="split story"><div class="lead">{t.tl.map(p=><p>{p}</p>)}</div>
+<figure class="chart"><figcaption>{t.tlCaption}</figcaption>
+<svg class="plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.tlTitle}>
+{[45,50,55,60].map(v=><g><path class="grid" d={`M${L} ${yQ(v)}H${W-R}`}/><text class="tick" x={L-8} y={yQ(v)+4} text-anchor="end">{v}</text></g>)}
+<path class="s-muted faint" d={path(0,main)}/>
+{yearTicks.map(q=>q.show&&<text class="tick" x={x(q.i)} y={H-B+20} text-anchor="middle">{q.y}</text>)}
+{evs.map((e:any)=><g class={'ev '+evColor[e.type]} data-ev={e.k} tabindex="0" role="button" aria-label={`${e.q}: ${e.name}`}><path class="mark" d={`M${e.x} ${T}V${H-B}`}/><circle class="evdot" cx={e.x} cy={e.y} r="9"/><text class="mlab" x={e.x} y={e.y+4.5} text-anchor="middle">{e.k+1}</text></g>)}
+</svg>
+<ul class="types">{Object.entries(t.tlTypes).map(([k,v])=><li><span class={'key '+evColor[k]}></span>{v}</li>)}</ul>
+</figure><div class="more"><dl class="others events">{evs.map((e:any)=><div data-ev={e.k}><dt><button class="evbtn" data-ev={e.k}><span class={'num '+evColor[e.type]}>{e.k+1}</span>{e.name} · {e.q}</button></dt><dd>{e.text}{e.url&&<> <a href={e.url}>{t.source}</a></>}</dd></div>)}</dl></div></div>
+</section>
+
+<section id="modelo"><small>{t.modelHeading}</small><h2>{t.modelTitle}</h2>
+<div class="split story"><div class="lead">{t.model.map(p=><p>{p}</p>)}</div>
+<figure class="chart"><figcaption>{t.modelCaption}</figcaption>
+<ol class="forest">{variants.map((v:any,k:number)=><li><button class={'vrow'+(k===0?' on':'')+(v.p<0.05?' sig':'')} aria-pressed={k===0?'true':'false'} data-k={k} data-desc={vlabel(v.id)[1]} data-sum={`${vlabel(v.id)[0]}: ${signed(v.est)} (${signed(v.lo)} ${en?'to':'a'} ${signed(v.hi)}) · p = ${num(v.p,3)}`}>
+<span class="vname">{vlabel(v.id)[0]}</span>
+<span class="vtrack" aria-hidden="true"><span class="zero" style={`left:${fx(0)}`}></span><span class="ci" style={`left:${fx(v.lo)};width:calc(${fx(v.hi)} - ${fx(v.lo)})`}></span><span class="pt" style={`left:${fx(v.est)}`}></span></span>
+<span class="vp">p = {num(v.p,3)}</span></button></li>)}</ol>
+<div class="vaxis" aria-hidden="true"><span></span><span class="ticks">{[-20,-10,0].map(v=><i style={`left:${fx(v)}`}>{v===0?'0':signed(v,0)}</i>)}</span><span></span></div>
+<output id="vinfo" aria-live="polite"><b>{vlabel('main')[0]}: {signed(variants[0].est)} ({signed(variants[0].lo)} {en?'to':'a'} {signed(variants[0].hi)}) · p = {num(variants[0].p,3)}</b><span>{vlabel('main')[1]}</span></output>
+</figure><div class="more"><h3 class="others-title">{t.modelItemsTitle}</h3><dl class="others">{t.modelItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl><p class="note">{t.modelNote}</p></div></div>
+</section>
+
+<section id="fecha"><small>{t.datesHeading}</small><h2>{t.datesTitle}</h2>
+<div class="split story"><div class="lead">{t.dates.map(p=><p>{p}</p>)}</div>
+<figure class="chart"><figcaption>{t.datesCaption}</figcaption>
+<svg class="plot" viewBox={`0 0 ${DW} ${DH}`} role="img" aria-label={t.datesTitle}>
+{[0,1,2].map(v=><g><path class="grid" d={`M${DL} ${yT(v)}H${DW-DR}`}/><text class="tick" x={DL-8} y={yT(v)+4} text-anchor="end">{v}</text></g>)}
+{dates.map((d:any,i:number)=><rect class={'bar'+(d.q.startsWith('2018Q3')||d.q.startsWith('2018Q4')?' hot':'')} x={DL+i*bw+2} y={yT(d.t)} width={bw-4} height={yT(0)-yT(d.t)}/>)}
+<path class="mark thr" d={`M${DL} ${yT(2.032)}H${DW-DR}`}/>
+<text class="tick" x={DW-DR} y={yT(2.032)-7} text-anchor="end">{t.datesThreshold}</text>
+{dates.map((d:any,i:number)=>d.q.endsWith('Q1')&&<text class="tick" x={DL+i*bw+bw/2} y={DH-DB+20} text-anchor="middle">{d.q.slice(0,4)}</text>)}
+{dates.map((d:any,i:number)=><rect class="hit" x={DL+i*bw} y={DT} width={bw} height={DH-DT-DB} tabindex="0" data-q={d.q} data-t={num(d.t,2)} data-p={signed(d.pct)} data-r={d.rank} aria-label={`${d.q}: t = ${num(d.t,2)}`}/>)}
+</svg>
+<output id="dinfo" aria-live="polite">2018Q4 · {t.tValue} = {num(dates[idx2(dates,'2018Q4')].t,2)} · {t.impliedChange} {signed(dates[idx2(dates,'2018Q4')].pct)} · #1/24</output>
+</figure><div class="more"><h3 class="others-title">{t.datesItemsTitle}</h3><dl class="others">{t.datesItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl></div></div>
+</section>
+
+<section id="potencia"><small>{t.powerHeading}</small><h2>{t.powerTitle}</h2>
+<div class="split story"><div class="lead">{t.power.map(p=><p>{p}</p>)}</div>
+<figure class="chart"><div class="controls" role="group">{power.map((p:any,k:number)=><button class="pbtn" aria-pressed={k===0?'true':'false'} data-n={Math.round(p.power*100)}>{t.powerOptions[k]}</button>)}</div>
+<figcaption>{t.powerCaption}</figcaption>
+<div class="dots" aria-hidden="true">{Array.from({length:100},(_,i)=><span class={i<Math.round(power[0].power*100)?'hit-dot':''}></span>)}</div>
+<output id="pinfo" aria-live="polite"><strong>{Math.round(power[0].power*100)}</strong> {t.powerDetected} · <strong>{100-Math.round(power[0].power*100)}</strong> {t.powerMissed}</output>
+</figure><div class="more"><h3 class="others-title">{t.powerItemsTitle}</h3><dl class="others">{t.powerItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl><p class="note">{t.powerNote}</p></div></div>
+</section>
+
+<section id="alcance"><small>{t.scopeHeading}</small><h2>{t.scopeTitle}</h2>
+<div class="claims"><div><h3>{t.canTitle}</h3><ul>{t.can.map(c=><li>{c}</li>)}</ul></div><div><h3>{t.cannotTitle}</h3><ul>{t.cannot.map(c=><li>{c}</li>)}</ul></div></div>
+<div class="next"><small>{t.nextTag}</small><h3>{t.nextTitle}</h3><p>{t.nextText}</p><a href={semisI}>{t.nextLink} →</a></div>
+</section>
+
+<section id="proceso"><small>{t.processHeading}</small><h2>{t.processTitle}</h2>
+{t.process.map(p=><p>{p}</p>)}
+<p class="links"><a href={repo+'/tree/main/R'}>{t.scripts}</a><a href={repo+'/tree/main/data/processed'}>{t.data}</a><a href={repo+'/blob/main/docs/'+(en?'EN/phase3c_protocol.md':'ES/phase3c_protocol_ES.md')}>{t.protocol}</a><a href={pdf}>{t.report}</a></p>
+<details><summary>{t.figuresTitle}</summary>
+<div class="figs">{t.figureNames.map((name:string,i:number)=><button class="fig" aria-label={`${t.enlarge} ${i+1}: ${name}`}><img src={figSrc(i)} alt={`${i+1}. ${name}`} loading="lazy" decoding="async"/><span>{i+1}. {name}</span></button>)}</div>
+<p class="note">{t.figuresNote}</p></details>
+</section>
+<footer><a href={repo}>{t.repo}</a><a href={pdf}>{t.report}</a><a href={home+'#contact'}>{t.contact}</a><a href="#inicio">{t.backTop}</a></footer>
+</main>
+<dialog aria-label={t.enlarge}><div class="row"><button id="zoom">{t.zoom}</button><button id="close">{t.close}</button></div><div id="pan"><img id="full" alt=""></div></dialog>
+<script src="../scripts/semis2.js"></script>
+</body></html>

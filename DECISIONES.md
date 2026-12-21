@@ -77,7 +77,7 @@ Rutas `/semiconductores-i/` y `/en/semiconductors-i/`, componente Semis. Los cua
 | 3. Portada | Dos idiomas, temas, cuatro proyectos, filtros y contacto | Implementada |
 | 4. BTYT I | Validar indicador y evidencia, aprobar narrativa y probar la primera ficha bilingüe | En curso |
 | 5. Semiconductores I | Seleccionar resultados y SVG, enlazar informe y repositorio | En revisión |
-| 6. Semiconductores II | Explicar resultados, robustez y límites en ambos idiomas | Pendiente |
+| 6. Semiconductores II | Explicar resultados, robustez y límites en ambos idiomas | En revisión |
 | 7. Tesis | Revisar texto, imagen y enlace institucional | Pendiente |
 | 8. Perfil | Incorporar retrato cuando esté disponible, revisar CV público y enlaces | Pendiente |
 | 9. Pruebas | Revisar teclado, contraste, celular, idiomas, rendimiento, SEO, licencias y archivos públicos sin uso | Pendiente |
@@ -96,3 +96,4 @@ Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a 
 - 21/12/2026 — BTYT I. Mapa por departamento con las 37 sucursales. Se utilizan los resultados netos acumulados de 2021 a 2026 redondeados en Power BI (Pag3.png). El catálogo público carece de coordenadas. Los colores distinguen el signo de los resultados individuales, sin sumar cifras redondeadas. Límites simplificados de Natural Earth.
 - 21/12/2026 — Mapa de BTYT I. Se reemplazan los valores transcritos por los del modelo Power BI (powerbi/BTYT_Banking_Analytics.pbix, Branch Performance, revisión e0c5dfb). Para cada sucursal se suman net_income y total_operating_cost de 2021–2026 convertidos al tipo anual de 08_usd_reporting_views.sql. Se usa active_customers de diciembre de 2026 según sucursal de referencia y no residencia. Controles de red sobre 2.664 registros mensuales: 71.293 clientes, USD 658,68 millones de resultado y USD 1.864,42 millones de costos operativos. Se corrigen Melo y Salto. Los cortes de color de clientes y costos facilitan la lectura y no son objetivos de desempeño.
 - 21/12/2026 — Fase 9. Se unifican los metadatos bilingües, se conservan las seis portadas sociales y se añade JSON-LD de perfil y autoría. Se generan sitemap.xml y robots.txt con las rutas de Astro sin dependencias nuevas. La verificación de la propiedad en Google se administra por separado.
+- 21/12/2026 — Fase 6. Página bilingüe de Semiconductores II, «¿La guerra comercial frenó a China?», aprobada por Santiago a partir de la propuesta. Gráficos dibujados desde las tablas del repositorio de investigación (commit 8b868b8); el modelo principal se reestimó por separado y coincide. Las trayectorias contrafactuales (figuras 7 y 8) quedan solo en el visor. Semiconductores I enlaza ahora a la página interna.

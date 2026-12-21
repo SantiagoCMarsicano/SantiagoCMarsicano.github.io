@@ -1,0 +1,623 @@
+{
+ "quarters": [
+  {
+   "q": "2015Q1",
+   "china": 23.49,
+   "other": 25.71,
+   "share": 47.74,
+   "first": false
+  },
+  {
+   "q": "2015Q2",
+   "china": 24.39,
+   "other": 26.82,
+   "share": 47.63,
+   "first": false
+  },
+  {
+   "q": "2015Q3",
+   "china": 25.35,
+   "other": 25.74,
+   "share": 49.62,
+   "first": false
+  },
+  {
+   "q": "2015Q4",
+   "china": 25.35,
+   "other": 24.24,
+   "share": 51.12,
+   "first": false
+  },
+  {
+   "q": "2016Q1",
+   "china": 23.85,
+   "other": 24.15,
+   "share": 49.69,
+   "first": false
+  },
+  {
+   "q": "2016Q2",
+   "china": 24.87,
+   "other": 23.85,
+   "share": 51.05,
+   "first": false
+  },
+  {
+   "q": "2016Q3",
+   "china": 28.41,
+   "other": 26.13,
+   "share": 52.09,
+   "first": false
+  },
+  {
+   "q": "2016Q4",
+   "china": 30.51,
+   "other": 26.58,
+   "share": 53.44,
+   "first": false
+  },
+  {
+   "q": "2017Q1",
+   "china": 30.18,
+   "other": 27.06,
+   "share": 52.73,
+   "first": false
+  },
+  {
+   "q": "2017Q2",
+   "china": 31.2,
+   "other": 28.5,
+   "share": 52.26,
+   "first": false
+  },
+  {
+   "q": "2017Q3",
+   "china": 34.08,
+   "other": 30.54,
+   "share": 52.74,
+   "first": false
+  },
+  {
+   "q": "2017Q4",
+   "china": 36.03,
+   "other": 31.23,
+   "share": 53.57,
+   "first": false
+  },
+  {
+   "q": "2018Q1",
+   "china": 35.97,
+   "other": 30.63,
+   "share": 54.01,
+   "first": false
+  },
+  {
+   "q": "2018Q2",
+   "china": 40.77,
+   "other": 30.96,
+   "share": 56.84,
+   "first": false
+  },
+  {
+   "q": "2018Q3",
+   "china": 43.59,
+   "other": 31.83,
+   "share": 57.8,
+   "first": false
+  },
+  {
+   "q": "2018Q4",
+   "china": 38.13,
+   "other": 30.99,
+   "share": 55.16,
+   "first": false
+  },
+  {
+   "q": "2019Q1",
+   "china": 33.09,
+   "other": 27.78,
+   "share": 54.36,
+   "first": false
+  },
+  {
+   "q": "2019Q2",
+   "china": 35.19,
+   "other": 27.0,
+   "share": 56.58,
+   "first": false
+  },
+  {
+   "q": "2019Q3",
+   "china": 37.89,
+   "other": 29.82,
+   "share": 55.96,
+   "first": false
+  },
+  {
+   "q": "2019Q4",
+   "china": 38.31,
+   "other": 28.8,
+   "share": 57.09,
+   "first": false
+  },
+  {
+   "q": "2020Q1",
+   "china": 34.56,
+   "other": 29.04,
+   "share": 54.34,
+   "first": false
+  },
+  {
+   "q": "2020Q2",
+   "china": 36.63,
+   "other": 27.12,
+   "share": 57.46,
+   "first": false
+  },
+  {
+   "q": "2020Q3",
+   "china": 40.44,
+   "other": 30.72,
+   "share": 56.83,
+   "first": false
+  },
+  {
+   "q": "2020Q4",
+   "china": 39.84,
+   "other": 32.64,
+   "share": 54.97,
+   "first": false
+  },
+  {
+   "q": "2021Q1",
+   "china": 43.05,
+   "other": 34.89,
+   "share": 55.23,
+   "first": false
+  },
+  {
+   "q": "2021Q2",
+   "china": 47.37,
+   "other": 36.75,
+   "share": 56.31,
+   "first": false
+  },
+  {
+   "q": "2021Q3",
+   "china": 50.58,
+   "other": 38.91,
+   "share": 56.52,
+   "first": false
+  },
+  {
+   "q": "2021Q4",
+   "china": 51.48,
+   "other": 39.96,
+   "share": 56.3,
+   "first": false
+  },
+  {
+   "q": "2022Q1",
+   "china": 50.49,
+   "other": 41.13,
+   "share": 55.11,
+   "first": false
+  },
+  {
+   "q": "2022Q2",
+   "china": 48.72,
+   "other": 40.14,
+   "share": 54.83,
+   "first": false
+  },
+  {
+   "q": "2022Q3",
+   "china": 43.23,
+   "other": 35.97,
+   "share": 54.58,
+   "first": false
+  },
+  {
+   "q": "2022Q4",
+   "china": 38.04,
+   "other": 33.21,
+   "share": 53.39,
+   "first": false
+  },
+  {
+   "q": "2023Q1",
+   "china": 33.3,
+   "other": 32.01,
+   "share": 50.99,
+   "first": false
+  },
+  {
+   "q": "2023Q2",
+   "china": 37.26,
+   "other": 32.37,
+   "share": 53.51,
+   "first": false
+  },
+  {
+   "q": "2023Q3",
+   "china": 39.15,
+   "other": 33.96,
+   "share": 53.55,
+   "first": false
+  },
+  {
+   "q": "2023Q4",
+   "china": 45.42,
+   "other": 36.96,
+   "share": 55.13,
+   "first": false
+  },
+  {
+   "q": "2024Q1",
+   "china": 42.96,
+   "other": 36.18,
+   "share": 54.28,
+   "first": false
+  },
+  {
+   "q": "2024Q2",
+   "china": 45.75,
+   "other": 36.39,
+   "share": 55.7,
+   "first": false
+  },
+  {
+   "q": "2024Q3",
+   "china": 48.78,
+   "other": 40.11,
+   "share": 54.88,
+   "first": false
+  },
+  {
+   "q": "2024Q4",
+   "china": 47.61,
+   "other": 39.66,
+   "share": 54.55,
+   "first": false
+  },
+  {
+   "q": "2025Q1",
+   "china": 46.23,
+   "other": 41.73,
+   "share": 52.56,
+   "first": true
+  },
+  {
+   "q": "2025Q2",
+   "china": 51.72,
+   "other": 48.84,
+   "share": 51.43,
+   "first": true
+  },
+  {
+   "q": "2025Q3",
+   "china": 56.07,
+   "other": 59.34,
+   "share": 48.58,
+   "first": true
+  },
+  {
+   "q": "2025Q4",
+   "china": 63.87,
+   "other": 69.93,
+   "share": 47.74,
+   "first": true
+  }
+ ],
+ "annual": [
+  {
+   "y": 2015,
+   "china": 98.58,
+   "other": 102.51,
+   "share": 49.02,
+   "first": false
+  },
+  {
+   "y": 2016,
+   "china": 107.64,
+   "other": 100.71,
+   "share": 51.66,
+   "first": false
+  },
+  {
+   "y": 2017,
+   "china": 131.49,
+   "other": 117.33,
+   "share": 52.85,
+   "first": false
+  },
+  {
+   "y": 2018,
+   "china": 158.46,
+   "other": 124.41,
+   "share": 56.02,
+   "first": false
+  },
+  {
+   "y": 2019,
+   "china": 144.48,
+   "other": 113.4,
+   "share": 56.03,
+   "first": false
+  },
+  {
+   "y": 2020,
+   "china": 151.47,
+   "other": 119.52,
+   "share": 55.9,
+   "first": false
+  },
+  {
+   "y": 2021,
+   "china": 192.48,
+   "other": 150.51,
+   "share": 56.12,
+   "first": false
+  },
+  {
+   "y": 2022,
+   "china": 180.48,
+   "other": 150.45,
+   "share": 54.54,
+   "first": false
+  },
+  {
+   "y": 2023,
+   "china": 155.13,
+   "other": 135.3,
+   "share": 53.41,
+   "first": false
+  },
+  {
+   "y": 2024,
+   "china": 185.1,
+   "other": 152.34,
+   "share": 54.85,
+   "first": false
+  },
+  {
+   "y": 2025,
+   "china": 217.89,
+   "other": 219.84,
+   "share": 49.78,
+   "first": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "main",
+   "est": -10.61,
+   "lo": -20.73,
+   "hi": 0.82,
+   "p": 0.0667,
+   "n": 39
+  },
+  {
+   "id": "classical",
+   "est": -10.61,
+   "lo": -21.77,
+   "hi": 2.15,
+   "p": 0.0967,
+   "n": 39
+  },
+  {
+   "id": "hc3",
+   "est": -10.61,
+   "lo": -22.2,
+   "hi": 2.71,
+   "p": 0.1101,
+   "n": 39
+  },
+  {
+   "id": "hac4",
+   "est": -10.61,
+   "lo": -18.06,
+   "hi": -2.48,
+   "p": 0.0131,
+   "n": 39
+  },
+  {
+   "id": "q4",
+   "est": -11.45,
+   "lo": -21.37,
+   "hi": -0.29,
+   "p": 0.045,
+   "n": 39
+  },
+  {
+   "id": "covid",
+   "est": -11.01,
+   "lo": -21.29,
+   "hi": 0.62,
+   "p": 0.0621,
+   "n": 39
+  },
+  {
+   "id": "ext2025",
+   "est": -13.71,
+   "lo": -23.9,
+   "hi": -2.15,
+   "p": 0.0227,
+   "n": 43
+  }
+ ],
+ "dates": [
+  {
+   "q": "2017Q2",
+   "t": 1.487,
+   "pct": -9.2,
+   "rank": 5
+  },
+  {
+   "q": "2017Q3",
+   "t": 0.621,
+   "pct": -4.53,
+   "rank": 21
+  },
+  {
+   "q": "2017Q4",
+   "t": 0.712,
+   "pct": -4.72,
+   "rank": 20
+  },
+  {
+   "q": "2018Q1",
+   "t": 0.968,
+   "pct": -6.01,
+   "rank": 18
+  },
+  {
+   "q": "2018Q2",
+   "t": 1.416,
+   "pct": -8.39,
+   "rank": 7
+  },
+  {
+   "q": "2018Q3",
+   "t": 1.895,
+   "pct": -10.61,
+   "rank": 2
+  },
+  {
+   "q": "2018Q4",
+   "t": 2.081,
+   "pct": -11.45,
+   "rank": 1
+  },
+  {
+   "q": "2019Q1",
+   "t": 1.079,
+   "pct": -6.85,
+   "rank": 15
+  },
+  {
+   "q": "2019Q2",
+   "t": 1.163,
+   "pct": -7.08,
+   "rank": 12
+  },
+  {
+   "q": "2019Q3",
+   "t": 1.423,
+   "pct": -8.35,
+   "rank": 6
+  },
+  {
+   "q": "2019Q4",
+   "t": 1.166,
+   "pct": -6.93,
+   "rank": 10
+  },
+  {
+   "q": "2020Q1",
+   "t": 1.516,
+   "pct": -8.58,
+   "rank": 4
+  },
+  {
+   "q": "2020Q2",
+   "t": 0.984,
+   "pct": -5.94,
+   "rank": 17
+  },
+  {
+   "q": "2020Q3",
+   "t": 1.582,
+   "pct": -8.75,
+   "rank": 3
+  },
+  {
+   "q": "2020Q4",
+   "t": 1.405,
+   "pct": -7.48,
+   "rank": 8
+  },
+  {
+   "q": "2021Q1",
+   "t": 0.764,
+   "pct": -4.52,
+   "rank": 19
+  },
+  {
+   "q": "2021Q2",
+   "t": 1.234,
+   "pct": -6.8,
+   "rank": 9
+  },
+  {
+   "q": "2021Q3",
+   "t": 1.157,
+   "pct": -6.54,
+   "rank": 13
+  },
+  {
+   "q": "2021Q4",
+   "t": 1.165,
+   "pct": -6.71,
+   "rank": 11
+  },
+  {
+   "q": "2022Q1",
+   "t": 1.114,
+   "pct": -6.52,
+   "rank": 14
+  },
+  {
+   "q": "2022Q2",
+   "t": 1.06,
+   "pct": -6.59,
+   "rank": 16
+  },
+  {
+   "q": "2022Q3",
+   "t": 0.58,
+   "pct": -3.59,
+   "rank": 22
+  },
+  {
+   "q": "2022Q4",
+   "t": 0.423,
+   "pct": -2.75,
+   "rank": 23
+  },
+  {
+   "q": "2023Q1",
+   "t": 0.008,
+   "pct": 0.05,
+   "rank": 24
+  }
+ ],
+ "power": [
+  {
+   "beta": "-0.03",
+   "pct": -11.3,
+   "power": 0.4302
+  },
+  {
+   "beta": "-0.05",
+   "pct": -18.1,
+   "power": 0.8326
+  }
+ ],
+ "powerRange": [
+  0.3972,
+  0.5862
+ ],
+ "mde": -17.7,
+ "decomp": {
+  "china": -12.8,
+  "other": -2.5
+ },
+ "eg": {
+  "stat": -2.09,
+  "crit5": -3.52,
+  "p": 0.4265,
+  "n": 40
+ },
+ "source": "semiconductor-trade-policy-analysis @ 8b868b8"
+}
