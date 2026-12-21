@@ -70,14 +70,28 @@
     "findingsTitle": "Las tensiones del trabajo académico",
     "findings": [
       {
-        "title": "La relación con el saber",
-        "text": "La tesis interpreta una tensión entre la transmisión eficiente de contenidos y la construcción reflexiva del conocimiento. La interacción, el cuestionamiento y el diálogo aparecen como dimensiones que los entornos virtuales ponen en disputa.",
-        "ref": "pp. 30–36, 50–51"
+        "title": "Transmitir contenidos no es lo mismo que construir saber",
+        "text": "Los docentes describieron dificultades para recrear la participación espontánea, percibir si los estudiantes comprendían y sostener el intercambio. La tesis interpreta estos relatos mediante la distinción entre el yo empírico, orientado a resultados inmediatos, y el yo epistémico, vinculado a la construcción del conocimiento. Las dudas sobre las evaluaciones ilustran esa tensión: mejores calificaciones percibidas por algunos docentes no equivalen necesariamente a mayor aprendizaje. También hubo experiencias de intercambio fluido en grupos pequeños de posgrado, lo que impide reducir la virtualidad a una experiencia uniforme.",
+        "ref": "pp. 30–37, 50–51",
+        "quotes": [
+          [
+            "La vida universitaria",
+            "la vida universitaria es todo eso, es la vida política, la vida gremial, la vida del cogobierno, la vida social y de la cultura en general.",
+            "p. 32"
+          ]
+        ]
       },
       {
-        "title": "Incertidumbre y malestares",
-        "text": "Los relatos muestran sobrecarga horaria, límites difusos entre trabajo y vida personal y dudas sobre cómo evaluar el aprendizaje y sostener el compromiso de los estudiantes. La coordinación remota no tuvo las mismas consecuencias en todos los equipos.",
-        "ref": "pp. 37–43, 51"
+        "title": "Cuando la flexibilidad desdibuja los límites",
+        "text": "La autonomía horaria convive con la extensión de la jornada, la dificultad de separar el trabajo de la vida doméstica y la presión por producir más. Las entrevistas también muestran incertidumbre sobre el lugar del docente ante la disponibilidad de contenidos en internet. El concepto ampliado de trabajo permite ver por qué transmitir una clase no agota la función docente. El aislamiento de la pandemia, sin embargo, no puede atribuirse exclusivamente al teletrabajo.",
+        "ref": "pp. 37–43, 51",
+        "quotes": [
+          [
+            "La elasticidad del tiempo",
+            "la vida cotidiana se vuelve un chicle, ya no sabés cuando estás trabajando, cuando estás cocinando",
+            "p. 41"
+          ]
+        ]
       },
       {
         "title": "¿Descentralización?",
@@ -97,9 +111,16 @@
         ]
       },
       {
-        "title": "Investigar y construir comunidad",
-        "text": "La coordinación internacional y la participación en congresos se volvieron más accesibles. Sin embargo, los entrevistados valoraron los encuentros informales, los vínculos previos y las oportunidades de colaboración que surgen en la presencialidad.",
-        "ref": "pp. 45–48"
+        "title": "La comunidad académica también produce conocimiento",
+        "text": "La coordinación remota facilitó proyectos internacionales y reuniones con colegas. Sin embargo, los vínculos construidos previamente, las conversaciones informales y la convivencia académica aparecen como condiciones importantes para esa cooperación. Los congresos virtuales ampliaron las oportunidades de participación, pero los relatos distinguen entre asistir a una sesión y participar plenamente en un encuentro académico.",
+        "ref": "pp. 43, 45–48",
+        "quotes": [
+          [
+            "Más allá de las sesiones",
+            "una de las riquezas que tiene el participar en congresos es el contacto personal",
+            "p. 47"
+          ]
+        ]
       },
       {
         "title": "De cara al futuro",
@@ -121,7 +142,34 @@
     "cannot": "La prevalencia de esas opiniones entre todos los docentes universitarios, ni los efectos causales de la virtualidad sobre el aprendizaje. El contexto de emergencia sanitaria también limita la extrapolación a otras modalidades.",
     "translation": "Los testimonios se reproducen de la tesis publicada.",
     "contact": "Contacto",
-    "top": "Volver arriba"
+    "top": "Volver arriba",
+    "theoryBridge": "Estas perspectivas no son independientes: Boltanski y Chiapello permiten preguntar cómo se justifica una modalidad de trabajo; De la Garza, qué dimensiones de ese trabajo quedan invisibilizadas; Charlot, qué relación con el saber se construye o se debilita. En conjunto, orientan la lectura de las experiencias.",
+    "tensionsLabel": "Cuatro tensiones para leer las entrevistas",
+    "tensions": [
+      [
+        "Eficiencia",
+        "Construcción reflexiva del saber"
+      ],
+      [
+        "Flexibilidad",
+        "Intensificación del trabajo"
+      ],
+      [
+        "Accesibilidad",
+        "Desigualdad educativa"
+      ],
+      [
+        "Conectividad",
+        "Socialización académica"
+      ]
+    ],
+    "tensionsNote": "La tecnología no elimina estas tensiones: las reconfigura.",
+    "conclusionTitle": "¿Qué universidad queremos construir?",
+    "conclusion": [
+      "La disputa no es simplemente entre presencialidad y virtualidad. Es también una disputa por el sentido del trabajo académico: si su valor se mide por los contenidos transmitidos y los productos acumulados, o si comprende además los vínculos, el debate y el tiempo necesario para construir conocimiento.",
+      "La investigación no propone volver sin más a la universidad anterior a la pandemia. Las herramientas digitales pueden ampliar el acceso y facilitar la cooperación; el desafío es incorporarlas sin reducir la formación universitaria a la transmisión de contenidos ni la actividad académica a la acumulación de resultados."
+    ],
+    "conclusionRef": "Lectura de las consideraciones finales · pp. 50–52"
   },
   "en": {
     "title": "The contested relationship with knowledge",
@@ -194,14 +242,28 @@
     "findingsTitle": "Tensions in academic work",
     "findings": [
       {
-        "title": "The relationship with knowledge",
-        "text": "The thesis interprets a tension between efficient content delivery and the reflective construction of knowledge. Interaction, questioning and dialogue are dimensions challenged by virtual environments.",
-        "ref": "pp. 30–36, 50–51"
+        "title": "Delivering content is not the same as building knowledge",
+        "text": "Teachers described difficulties recreating spontaneous participation, recognising whether students understood, and sustaining exchange. The thesis interprets these accounts through the distinction between the empirical self, oriented towards immediate outcomes, and the epistemic self, engaged in constructing knowledge. Concerns about assessment illustrate this tension: higher grades reported by some teachers do not necessarily imply greater learning. Small postgraduate groups also offered examples of fluid interaction, showing that online learning was not a uniform experience.",
+        "ref": "pp. 30–37, 50–51",
+        "quotes": [
+          [
+            "University life",
+            "university life is all of that: political life, student and staff collective life, university co-governance, social life and culture in general.",
+            "p. 32"
+          ]
+        ]
       },
       {
-        "title": "Uncertainty and distress",
-        "text": "Accounts describe longer working hours, blurred boundaries between work and personal life, and uncertainty about assessment and student engagement. Remote coordination did not affect all teams in the same way.",
-        "ref": "pp. 37–43, 51"
+        "title": "When flexibility blurs boundaries",
+        "text": "Autonomy over schedules coexists with longer working hours, difficulty separating work from domestic life, and pressure to produce more. Interviews also reveal uncertainty about the teacher's role when content is readily available online. An expanded concept of work helps explain why delivering a class does not exhaust that role. Pandemic isolation, however, cannot be attributed exclusively to remote work.",
+        "ref": "pp. 37–43, 51",
+        "quotes": [
+          [
+            "The elasticity of time",
+            "everyday life becomes like chewing gum, you no longer know when you are working, when you are cooking",
+            "p. 41"
+          ]
+        ]
       },
       {
         "title": "Decentralisation?",
@@ -221,9 +283,16 @@
         ]
       },
       {
-        "title": "Research and community",
-        "text": "International coordination and conference participation became more accessible. Yet interviewees valued informal encounters, existing relationships and collaboration opportunities arising from face-to-face interaction.",
-        "ref": "pp. 45–48"
+        "title": "Academic community also produces knowledge",
+        "text": "Remote coordination facilitated international projects and meetings with colleagues. Yet pre-existing relationships, informal conversations and shared academic life emerge as important conditions for cooperation. Online conferences widened opportunities for participation, but accounts distinguish between attending a session and taking part fully in an academic gathering.",
+        "ref": "pp. 43, 45–48",
+        "quotes": [
+          [
+            "Beyond the sessions",
+            "one of the great benefits of attending conferences is personal contact",
+            "p. 47"
+          ]
+        ]
       },
       {
         "title": "Looking ahead",
@@ -245,6 +314,33 @@
     "cannot": "The prevalence of these views among all university teachers or the causal effects of online learning. The emergency context also limits extrapolation to other arrangements.",
     "translation": "Interview excerpts are translated from the original Spanish thesis.",
     "contact": "Contact",
-    "top": "Back to top"
+    "top": "Back to top",
+    "theoryBridge": "These perspectives work together: Boltanski and Chiapello help ask how a form of work is justified; De la Garza, which dimensions of work become invisible; Charlot, which relationship with knowledge is fostered or weakened. Together they guide the interpretation of the accounts.",
+    "tensionsLabel": "Four tensions through which to read the interviews",
+    "tensions": [
+      [
+        "Efficiency",
+        "Reflective construction of knowledge"
+      ],
+      [
+        "Flexibility",
+        "Work intensification"
+      ],
+      [
+        "Accessibility",
+        "Educational inequality"
+      ],
+      [
+        "Connectivity",
+        "Academic socialisation"
+      ]
+    ],
+    "tensionsNote": "Technology does not eliminate these tensions: it reshapes them.",
+    "conclusionTitle": "What kind of university do we want to build?",
+    "conclusion": [
+      "The dispute is not simply between in-person and online work. It is also about the meaning of academic work: whether its value is measured by content delivered and outputs accumulated, or also encompasses relationships, debate and the time needed to build knowledge.",
+      "The study does not propose simply returning to the pre-pandemic university. Digital tools can widen access and facilitate cooperation; the challenge is to integrate them without reducing university education to content delivery or academic work to the accumulation of outputs."
+    ],
+    "conclusionRef": "Interpretation of the concluding remarks · pp. 50–52"
   }
 }
