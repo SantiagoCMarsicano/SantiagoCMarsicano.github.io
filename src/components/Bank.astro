@@ -14,11 +14,19 @@ const t=content[locale];
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>BTYT I · {t.title} 2026 | Santiago Castillo Marsicano</title>
 <meta name="description" content={t.introduction}/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="canonical" href={new URL(en?'/en/btyt/':'/btyt/',Astro.site)}/>
+<link rel="alternate" hreflang="es" href={new URL('/btyt/',Astro.site)}/><link rel="alternate" hreflang="en" href={new URL('/en/btyt/',Astro.site)}/><link rel="alternate" hreflang="x-default" href={new URL('/btyt/',Astro.site)}/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Santiago Castillo Marsicano"/>
+<meta property="og:title" content={`BTYT I · ${t.title} 2026`}/><meta property="og:description" content={t.introduction}/>
+<meta property="og:url" content={new URL(en?'/en/btyt/':'/btyt/',Astro.site)}/><meta property="og:locale" content={en?'en_US':'es_UY'}/>
+<meta property="og:image" content={new URL('/img/og-btyt-'+locale+'.png',Astro.site)}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
 </head><body>
 <main id="inicio"><nav><a href={home}>{en?"Home":"Inicio"}</a><div class="controls links"><a href="#cifras">{t.results}</a> · <a href="#visor">{t.dashboards}</a> · <a href="#red">{en?"Map":"Mapa"}</a> · <a href="#origen">{t.process}</a></div><div class="preferences"><a href={en?"/btyt/":"/en/btyt/"}>{en?"ES":"EN"}</a><button id="theme">{t.darkMode}</button></div></nav>
 <header>
 <svg viewBox="0 0 500 460" aria-hidden="true">{Array.from({length:114},(_,i)=><path d={`M250 265 L${250+Math.cos(i*.055)*218} ${265+Math.sin(i*.055)*218}`} stroke={i*.055>3.05?'#dc5166':'#45897d'} stroke-width="1.25"/>)}</svg>
-<img src="/img/btyt-dark.png" alt={t.alt0}>
+<img src="/img/btyt-dark.webp" alt={t.alt0}>
 <h1>{t.title} <em>2026</em></h1>
 <p>{t.introduction}</p>
 <div class="actions"><a href="#cifras">{t.viewResults}</a><a href="#origen">{t.howBuilt}</a></div>
@@ -67,7 +75,7 @@ const t=content[locale];
 <div class="step split" hidden><div><h3>{t.biTitle}</h3><p>{t.biDescription}</p><p>{t.branchExample}</p><a href="#visor" id="branch">{t.branchesLink}</a></div><button class="shot" aria-label={t.alt10}><img id="branchImg" alt={t.alt11}></button></div>
 <div class="step split" hidden><div><small>{t.extension}</small><h3>{t.excelTitle}</h3><p>{t.excelPlan}</p></div>
 <div class="chart"><strong>{t.checks}</strong><ol><li>{t.import}</li><li>{t.group}</li><li>{t.reconcile}</li></ol></div></div>
-</section><footer><a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics">{t.repo}</a><a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics/blob/main/docs/analytics/kpi_catalog.md">{t.catalog}</a><a href="#inicio">{t.backTop}</a></footer></main>
+</section><footer><a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics">{t.repo}</a><a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics/blob/main/docs/analytics/kpi_catalog.md">{t.catalog}</a><a href={home+"#contact"}>{en?"Contact":"Contacto"}</a><a href="#inicio">{t.backTop}</a></footer></main>
 <dialog aria-label={t.alt12}><div class="row"><button id="zoom">{t.zoom}</button><button id="close">{t.close}</button></div><div id="pan"><img id="full" alt=""></div></dialog>
 <script src="../scripts/btyt.js"></script>
 </body></html>
