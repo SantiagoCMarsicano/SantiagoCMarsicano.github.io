@@ -44,7 +44,7 @@
     "annualRevenue": "Ingresos anuales",
     "annualNet": "Resultado neto anual",
     "incomeTrend": "El resultado neto cayó en ambas monedas. En pesos pasó de 6.194 a 5.057 millones, después de cuatro años de crecimiento.",
-    "revenueQuestion": "¿Cayeron los ingresos?",
+    "revenueQuestion": "¿Por qué cayó el resultado neto?",
     "currencyNote": "Variaciones respecto de 2025. M indica millones y pp, puntos porcentuales. El selector cambia los dos importes y sus variaciones.",
     "yearSummary": "El año en cifras",
     "financeHeading": "01   /   Desempeño financiero",
@@ -92,6 +92,7 @@
     "analystNote": "Esta sección lee los datos como lo haría un analista que los recibe sin saber cómo se generaron. Al final de la página, en «Detrás del escenario», explico qué parte de este deterioro proviene de las reglas de la simulación.",
     "outlookHeading": "05   /   Perspectivas y desafíos",
     "outlookTitle": "Lo que debería evaluar la dirección",
+    "clientsLink": "Ver el tablero de clientes",
     "outlookIntro": "Cuatro problemas que deja el ejercicio 2021–2026 y la decisión que plantea cada uno.",
     "outlook": [
       [
@@ -107,7 +108,7 @@
       [
         "Eficiencia",
         "La relación entre costos e ingresos bajó del 73,6 % en 2021 al 61,6 % en 2024 y desde entonces se estancó (62,5 % en 2026).",
-        "Definir de dónde pueden salir nuevas ganancias de escala ahora que el crecimiento ya no las genera solo."
+        "Identificar nuevas oportunidades de eficiencia operativa, dado que el crecimiento reciente no estuvo acompañado de una mejora en la relación entre costos e ingresos."
       ],
       [
         "Vínculo con los clientes",
@@ -118,7 +119,7 @@
     "decision": "Decisión",
     "nextQuestion": "¿Era posible anticipar el deterioro de la cartera?",
     "nextText": "Esa es la pregunta de BTYT II. Con el mismo banco, desarrollaré modelos estadísticos y de aprendizaje automático para estimar el riesgo de cada préstamo antes de que entre en mora.",
-    "nextTag": "BTYT II · En desarrollo",
+    "nextTag": "BTYT II · Próxima etapa",
     "flowTitle": "Del generador al tablero",
     "flow": [
       "Python escribe archivos Parquet y CSV",
@@ -136,7 +137,7 @@
       "performance": 2
     },
     "behindTitle": "Detrás del escenario",
-    "behindText": "Como constructor del banco sé algo que el analista no ve en los datos. Para que el historial de pagos coincida con el estado final de cada préstamo, el generador obliga a los préstamos que terminan el período en incumplimiento a dejar de pagar en sus últimos meses. Esa regla concentra parte del deterioro crediticio en el segundo semestre de 2026 y explica que la pérdida de diciembre sea cero. Todavía no cuantifiqué su peso en la caída del resultado. Lo haré antes de BTYT II, porque un modelo de riesgo no debe aprender ese patrón.",
+    "behindText": "Como constructor del banco sé algo que el analista no ve en los datos. Para que el historial de pagos coincida con el estado final de cada préstamo, el generador obliga a los préstamos que terminan el período en incumplimiento a dejar de pagar en sus últimos meses. Esa regla concentra parte del deterioro crediticio en el segundo semestre de 2026 y explica que la pérdida de diciembre sea cero. Todavía no cuantifiqué su peso en la caída del resultado. Antes de BTYT II, evaluaré cuánto de este deterioro responde a las reglas del generador y si estas introducen patrones artificiales que puedan sesgar los modelos predictivos.",
     "behindLink": "Ver la regla en el generador"
   },
   "en": {
@@ -184,7 +185,7 @@
     "annualRevenue": "Annual revenue",
     "annualNet": "Annual net income",
     "incomeTrend": "Net income fell in both currencies. After four years of growth it dropped from 6,194 to 5,057 million Uruguayan pesos.",
-    "revenueQuestion": "Did revenue fall?",
+    "revenueQuestion": "Why did net income fall?",
     "currencyNote": "Changes from 2025. M stands for millions and pp for percentage points. The currency switch updates the two monetary amounts and their growth rates.",
     "yearSummary": "The year in figures",
     "financeHeading": "01 / Financial performance",
@@ -232,6 +233,7 @@
     "analystNote": "This section reads the data as an analyst who receives it without knowing how it was generated would. At the end of the page, under “Behind the scenes”, I explain which part of this deterioration comes from the simulation rules.",
     "outlookHeading": "05 / Outlook and challenges",
     "outlookTitle": "What management should assess",
+    "clientsLink": "See the customers dashboard",
     "outlookIntro": "Four issues raised by the 2021–2026 period and the decision each one calls for.",
     "outlook": [
       [
@@ -247,7 +249,7 @@
       [
         "Efficiency",
         "Cost-to-income fell from 73.6% in 2021 to 61.6% in 2024 and has stalled since (62.5% in 2026).",
-        "Determine where further economies of scale can come from now that growth alone no longer delivers them."
+        "Identify new opportunities for operating efficiency, since recent growth was not accompanied by an improvement in cost-to-income."
       ],
       [
         "Customer relationships",
@@ -258,7 +260,7 @@
     "decision": "Decision",
     "nextQuestion": "Could the portfolio deterioration have been anticipated?",
     "nextText": "That is the question for BTYT II. Using the same bank, I will build statistical and machine learning models to estimate each loan’s risk before it becomes delinquent.",
-    "nextTag": "BTYT II · In development",
+    "nextTag": "BTYT II · Next stage",
     "flowTitle": "From generator to dashboard",
     "flow": [
       "Python writes Parquet and CSV files",
@@ -276,7 +278,7 @@
       "performance": 2
     },
     "behindTitle": "Behind the scenes",
-    "behindText": "As the bank’s builder, I know something the analyst cannot see in the data. To make each loan’s payment history match its final status, the generator forces loans that end the period in default to stop paying in their last months. That rule concentrates part of the credit deterioration in the second half of 2026 and explains why December’s credit loss is zero. I have not yet quantified its share of the drop in net income. I will do so before BTYT II, because a risk model should not learn that pattern.",
+    "behindText": "As the bank’s builder, I know something the analyst cannot see in the data. To make each loan’s payment history match its final status, the generator forces loans that end the period in default to stop paying in their last months. That rule concentrates part of the credit deterioration in the second half of 2026 and explains why December’s credit loss is zero. I have not yet quantified its share of the drop in net income. Before BTYT II, I will assess how much of this deterioration stems from the generator’s rules and whether they introduce artificial patterns that could bias predictive models.",
     "behindLink": "See the rule in the generator"
   }
 }

@@ -1,6 +1,6 @@
 export const home={
- es:['Sobre mí','Proyectos','Contacto','Economista y sociólogo','Análisis de datos, investigación económica y social e inteligencia de negocios.','Me formé en Economía y Sociología en la Universidad de la República. En 2027 comenzaré la Maestría en Ciencia de Datos y Aprendizaje Automático en la Facultad de Ingeniería de la Udelar.','Herramientas','Elegí una herramienta para destacar proyectos.','Usé Excel para conciliar datos y preparar informes de auditoría de facturación sanitaria.','Tema','Automático','Claro','Oscuro','Ver todos','Iconos','En desarrollo'],
- en:['About me','Projects','Contact','Economist and sociologist','Data analysis, economic and social research, and business intelligence.','I hold degrees in Economics and Sociology from Universidad de la República. In 2027, I will begin a master’s in Data Science and Machine Learning at its Faculty of Engineering.','Tools','Select a tool to highlight projects.','I used Excel to reconcile data and prepare audit reports on healthcare billing.','Theme','System','Light','Dark','Show all','Icons','In development']
+ es:['Sobre mí','Proyectos','Contacto','Economista y sociólogo','Análisis de datos, investigación económica y social e inteligencia de negocios.','Me formé en Economía y Sociología en la Universidad de la República. En 2027 comenzaré la Maestría en Ciencia de Datos y Aprendizaje Automático en la Facultad de Ingeniería de la Udelar.','Herramientas','Elegí una herramienta para destacar proyectos.','Usé Excel para conciliar datos y preparar informes de auditoría de facturación sanitaria.','Tema','Automático','Claro','Oscuro','Ver todos','Iconos','Próxima etapa'],
+ en:['About me','Projects','Contact','Economist and sociologist','Data analysis, economic and social research, and business intelligence.','I hold degrees in Economics and Sociology from Universidad de la República. In 2027, I will begin a master’s in Data Science and Machine Learning at its Faculty of Engineering.','Tools','Select a tool to highlight projects.','I used Excel to reconcile data and prepare audit reports on healthcare billing.','Theme','System','Light','Dark','Show all','Icons','Next stage']
 }
 export const projects=[
  {img:'light.webp',tools:['PostgreSQL','Python','Power BI'],repo:'btyt-banking-analytics',
@@ -16,6 +16,6 @@ export const projects=[
  es:['Tesis de Sociología','La relación con el saber en disputa: Experiencias de teletrabajo en FCS','¿Cómo vivieron el teletrabajo los académicos de la Facultad de Ciencias Sociales de la Universidad de la República?','Investigación cualitativa · Entrevistas'],
  en:['Sociology thesis','The contested relationship with knowledge: Experiences of remote work at FCS','How did academics at Universidad de la República’s Faculty of Social Sciences experience remote work?','Qualitative research · Interviews · PDF in Spanish']},
  {img:'light.webp',tools:[],repo:'',soon:true,
- es:['Inteligencia de negocios','BTYT II','¿Era posible anticipar el deterioro de 2026? La continuación de BTYT I.','En desarrollo'],
- en:['Business intelligence','BTYT II','Could the 2026 deterioration have been anticipated? The follow-up to BTYT I.','In development']}
+ es:['Inteligencia de negocios','BTYT II','¿Era posible anticipar el deterioro de 2026? La continuación de BTYT I.','Próxima etapa'],
+ en:['Business intelligence','BTYT II','Could the 2026 deterioration have been anticipated? The follow-up to BTYT I.','Next stage']}
 ]
