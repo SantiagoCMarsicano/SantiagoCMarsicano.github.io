@@ -13,7 +13,7 @@
   "kicker": "Semiconductores I   /   Análisis exploratorio en R",
   "title": "¿Quién ganó el <em>crecimiento</em>?",
   "metaTitle": "Semiconductores I · ¿Quién ganó el crecimiento?",
-  "intro": "Entre 2010 y 2025, las ventas mundiales de semiconductores pasaron de 298 a 796 mil millones de dólares. Analicé hacia dónde se enviaron esos chips, qué empresas se quedaron con los ingresos y cuánto valora hoy la bolsa a cada una.",
+  "intro": "Entre 2010 y 2025, las ventas mundiales de semiconductores pasaron de 298 a 796 mil millones de dólares. Analicé hacia dónde se enviaron esos chips, qué empresas se quedaron con los ingresos y cuánto valía cada una en bolsa al cierre de 2025.",
   "viewResults": "Ver resultados ↓",
   "report": "Informe (PDF)",
   "howDone": "Cómo lo hice",
@@ -31,7 +31,7 @@
     "De los ingresos de las cinco empresas, de NVIDIA (2025)"
    ],
    [
-    "21×",
+    "21,5×",
     "Capitalización de NVIDIA sobre sus ingresos (2025)"
    ]
   ],
@@ -91,10 +91,10 @@
    "AMD": "Diseño de chips · Estados Unidos"
   },
   "valueHeading": "04   /   Las expectativas",
-  "valueTitle": "La bolsa valora a NVIDIA 21 veces sus ingresos",
+  "valueTitle": "Al cierre de 2025, NVIDIA valía 21,5 veces sus ingresos",
   "value": [
    "Dividí la capitalización bursátil de fin de 2025 por los ingresos de ese año. NVIDIA valía 21,5 veces lo que facturó; TSMC, 12,8 veces, e Intel, 3,3.",
-   "Un cociente alto indica que los inversores esperan que las ganancias sigan creciendo. La bolsa no solo mide lo que la empresa ya logró: también apuesta a quién seguirá ganando."
+   "Un cociente alto suele indicar que los inversores esperan que los ingresos y las ganancias sigan creciendo, aunque también refleja expectativas sobre márgenes, riesgo y tasas de interés. La bolsa no solo mide lo que la empresa ya logró: también apuesta a quién seguirá ganando."
   ],
   "valueCaption": "Capitalización bursátil a fin de 2025 dividida por los ingresos de 2025. Fuentes: CompaniesMarketCap, informes anuales y estados financieros.",
   "capLabel": "capitalización",
@@ -116,14 +116,14 @@
   ],
   "nextTag": "Semiconductores II",
   "nextTitle": "¿Cambió la posición de China dentro de Asia Pacífico?",
-  "nextText": "WSTS no separa a China del resto de Asia Pacífico. En Semiconductores II reconstruí series trimestrales para ambos y estudié si el crecimiento cambió en 2018, cuando se intensificó la rivalidad comercial con Estados Unidos.",
+  "nextText": "La serie agregada de WSTS que usé en este estudio no separa a China del resto de Asia Pacífico. En Semiconductores II reconstruí series trimestrales para ambos y estudié si el crecimiento cambió en 2018, cuando se intensificó la rivalidad comercial con Estados Unidos.",
   "nextLink": "Ver Semiconductores II",
   "processHeading": "06   /   El proceso",
   "processTitle": "Cómo lo hice",
   "process": [
    "Un script de R importa los archivos de WSTS, los ingresos de las empresas y la capitalización bursátil, unifica unidades y exporta las 12 figuras del informe en español y en inglés desde el mismo código, en PNG y SVG.",
    "Antes de exportar, el script verifica que cada serie tenga un dato por año y sin faltantes, que los destinos sumen el total mundial, que los índices partan de 100 y que las participaciones sumen 100 %.",
-   "En diciembre de 2026 regeneré todas las figuras desde el script, porque algunas versiones anteriores no coincidían con los datos. Desde entonces, cada figura sale directamente del código. Los gráficos de esta página usan los mismos archivos de datos."
+   "Todas las figuras se generan directamente desde el script, sin retoques posteriores, y pueden reproducirse a partir de los datos originales. En diciembre de 2026 las regeneré y sumé estas validaciones para que coincidan exactamente con los datos. Los gráficos de esta página usan los mismos archivos."
   ],
   "script": "Script en R",
   "data": "Datos originales",
@@ -173,7 +173,7 @@
   "marketItems": [
    [
     "A · Minería de criptomonedas (2017)",
-    "Entre fines de 2017 e inicios de 2018, la minería de Bitcoin alcanzó su mayor expansión y aumentó la demanda de procesadores gráficos (Küfeoğlu y Özkuran, 2019). Las ventas subieron un 21,6 % en 2017 y un 13,7 % en 2018, y cayeron un 12,1 % en 2019."
+    "Entre fines de 2017 e inicios de 2018, la minería de criptomonedas vivió su mayor expansión (Küfeoğlu y Özkuran, 2019) y aumentó la demanda de procesadores gráficos, usados sobre todo para minar monedas como Ethereum. Las ventas subieron un 21,6 % en 2017 y un 13,7 % en 2018, y cayeron un 12,1 % en 2019."
    ],
    [
     "B · COVID-19 y escasez de chips (2020)",
@@ -242,7 +242,7 @@
   "kicker": "Semiconductors I   /   Exploratory analysis in R",
   "title": "Who captured the <em>growth</em>?",
   "metaTitle": "Semiconductors I · Who captured the growth?",
-  "intro": "From 2010 to 2025, global semiconductor sales rose from USD 298 billion to USD 796 billion. I examined where those chips were shipped, which companies captured the revenue and how the stock market values each of them today.",
+  "intro": "From 2010 to 2025, global semiconductor sales rose from USD 298 billion to USD 796 billion. I examined where those chips were shipped, which companies captured the revenue and how much each was worth on the stock market at the end of 2025.",
   "viewResults": "See results ↓",
   "report": "Report (PDF)",
   "howDone": "How I built it",
@@ -260,7 +260,7 @@
     "Of the five companies’ revenue went to NVIDIA (2025)"
    ],
    [
-    "21×",
+    "21.5×",
     "NVIDIA’s market cap over its revenue (2025)"
    ]
   ],
@@ -301,7 +301,7 @@
   "firmsTitle": "NVIDIA went from 4.6% to 46.7% of the group’s revenue",
   "firms": [
    "I compared five companies at different stages of the value chain. Their combined revenue rose from USD 87 billion to USD 463 billion between 2011 and 2025.",
-   "NVIDIA, which designs chips for gaming, data centers and AI, multiplied its revenue 54 times. TSMC, which manufactures chips designed by other companies, multiplied it 8.4 times. Intel, which both designs and manufactures, earned slightly less in 2025 than in 2011."
+   "NVIDIA, which designs chips for gaming, data centers and AI, multiplied its revenue 54 times. TSMC, which manufactures chips designed by other companies, multiplied it 8.4 times. Intel, which both designs and manufactures, had slightly lower revenue in 2025 than in 2011."
   ],
   "firmsCaption": "Share of the five companies’ combined revenue, %. Sources: annual reports and financial statements.",
   "fiscalNote": "NVIDIA’s fiscal year ends in late January. I assigned each fiscal year to the calendar year it almost entirely covers (2025 = fiscal 2026).",
@@ -320,10 +320,10 @@
    "AMD": "Chip design · United States"
   },
   "valueHeading": "04   /   Expectations",
-  "valueTitle": "The market values NVIDIA at 21 times its revenue",
+  "valueTitle": "At the end of 2025, NVIDIA was worth 21.5 times its revenue",
   "value": [
-   "I divided year-end 2025 market capitalization by 2025 revenue. NVIDIA was worth 21.5 times what it earned; TSMC 12.8 times and Intel 3.3.",
-   "A high ratio means investors expect earnings to keep growing. The stock market does not only measure what a company has achieved: it also bets on who will keep winning."
+   "I divided year-end 2025 market capitalization by 2025 revenue. NVIDIA was worth 21.5 times its revenue; TSMC 12.8 times and Intel 3.3.",
+   "A high ratio usually means investors expect revenue and profits to keep growing, although it also reflects expectations about margins, risk and interest rates. The stock market does not only measure what a company has achieved: it also bets on who will keep winning."
   ],
   "valueCaption": "Year-end 2025 market capitalization divided by 2025 revenue. Sources: CompaniesMarketCap, annual reports and financial statements.",
   "capLabel": "market cap",
@@ -345,14 +345,14 @@
   ],
   "nextTag": "Semiconductors II",
   "nextTitle": "Did China’s position within Asia Pacific change?",
-  "nextText": "WSTS does not separate China from the rest of Asia Pacific. In Semiconductors II I rebuilt quarterly series for both and tested whether growth changed in 2018, when trade rivalry with the United States intensified.",
+  "nextText": "The aggregate WSTS series used in this study does not separate China from the rest of Asia Pacific. In Semiconductors II I rebuilt quarterly series for both and tested whether growth changed in 2018, when trade rivalry with the United States intensified.",
   "nextLink": "See Semiconductors II",
   "processHeading": "06   /   Process",
   "processTitle": "How I built it",
   "process": [
    "An R script imports the WSTS files, company revenue and market capitalization, harmonizes units and exports the report’s 12 figures in English and Spanish from the same code, as PNG and SVG.",
    "Before exporting, the script checks that each series has one value per year with no gaps, that destinations add up to the world total, that indices start at 100 and that shares add up to 100%.",
-   "In December 2026 I regenerated every figure from the script, because some earlier versions did not match the data. Since then, each figure comes straight from the code. The charts on this page use the same data files."
+   "Every figure is generated directly by the script, with no later edits, and can be reproduced from the raw data. In December 2026 I regenerated them and added these checks so they match the data exactly. The charts on this page use the same files."
   ],
   "script": "R script",
   "data": "Raw data",
@@ -383,7 +383,7 @@
   "others": [
    [
     "Intel",
-    "Until 2019 it earned more than the other four combined. Its revenue peaked in 2021 at USD 79.0 billion and has fallen 33% since. TSMC overtook it in 2022 and NVIDIA in 2023."
+    "Until 2019 its revenue exceeded that of the other four combined. Its revenue peaked in 2021 at USD 79.0 billion and has fallen 33% since. TSMC overtook it in 2022 and NVIDIA in 2023."
    ],
    [
     "TSMC",
@@ -402,7 +402,7 @@
   "marketItems": [
    [
     "A · Cryptocurrency mining (2017)",
-    "Between late 2017 and early 2018, Bitcoin mining reached its peak expansion and raised demand for graphics processors (Küfeoğlu and Özkuran, 2019). Sales rose 21.6% in 2017 and 13.7% in 2018, then fell 12.1% in 2019."
+    "Between late 2017 and early 2018, cryptocurrency mining reached its peak expansion (Küfeoğlu and Özkuran, 2019) and raised demand for graphics processors, used mainly to mine coins such as Ethereum. Sales rose 21.6% in 2017 and 13.7% in 2018, then fell 12.1% in 2019."
    ],
    [
     "B · COVID-19 and chip shortage (2020)",
