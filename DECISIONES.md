@@ -107,3 +107,5 @@ Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a 
 - 21/12/2026 — Fase 7. Segunda versión editorial aprobada: conexiones entre autores, mapa conceptual de cuatro tensiones, testimonios adicionales de pp. 32, 41 y 47, distinción entre percepciones y resultados de aprendizaje y cierre interpretativo basado en pp. 50–52. Sin estadísticas nuevas ni cambios al documento original.
 
 - 21/12/2026 — Tesis. Se sustituye el ornamento geométrico por una laptop con videoconferencia en SVG de trazo fino, sin marca comercial. Se explicita la definición de trabajador académico (docencia, investigación y/o extensión) y se incorpora la IA como fenómeno no abordado, distinguiendo el trabajo de campo de 2022 de la expansión posterior de la IA generativa. Ambos idiomas.
+
+- 21/12/2026 — Auditoría: Santiago incorpora el PDF original de la tesis en `public/TS_CastilloSantiago.pdf` (649173 bytes). Las dos páginas enlazan directamente al PDF y mantienen por separado el identificador permanente institucional de Colibrí, cuya redirección presentó un bloqueo. Sin modificaciones al PDF.
