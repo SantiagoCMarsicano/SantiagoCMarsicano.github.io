@@ -1,0 +1,67 @@
+---
+import '../styles/btyt.css';
+import content from '../i18n/btyt.json';
+interface Props {locale:'en'|'es'}
+const {locale}=Astro.props;
+const en=locale==='en';
+const home=en?'/en/':'/';
+const t=content[locale];
+---
+<!doctype html>
+<html lang={locale}><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>BTYT I · {t.title} 2026 | Santiago Castillo Marsicano</title>
+<meta name="description" content={t.introduction}/>
+</head><body>
+<main id="inicio"><nav><a href={home}>Santiago Castillo Marsicano</a><div class="controls links"><a href="#cifras">{t.results}</a> · <a href="#visor">{t.dashboards}</a> · <a href="#origen">{t.process}</a></div><a href={en?"/btyt/":"/en/btyt/"}>{en?"ES":"EN"}</a><button id="theme">{t.darkMode}</button></nav>
+<header>
+<svg viewBox="0 0 500 460" aria-hidden="true">{Array.from({length:114},(_,i)=><path d={`M250 265 L${250+Math.cos(i*.055)*218} ${265+Math.sin(i*.055)*218}`} stroke={i*.055>3.05?'#dc5166':'#45897d'} stroke-width="1.25"/>)}</svg>
+<img src="/img/btyt-dark.png" alt={t.alt0}><small>{t.subtitle}</small>
+<h1>{t.title} <em>2026</em></h1>
+<p>{t.introduction}</p>
+<div class="actions"><a href="#cifras">{t.viewResults}</a><a href="#origen">{t.howBuilt}</a></div>
+<div class="stats"><div><strong>{t.customersCount}</strong>{t.customers}</div><div><strong>37</strong>{t.branches}</div><div><strong>{t.transactionsCount}</strong>{t.transactions}</div><div><strong>2021–2026</strong>{t.periodLabel}</div></div>
+</header>
+<section id="cifras"><div class="row"><div><small>{t.financeHeading}</small><h2>{t.yearSummary}</h2></div><div class="controls" role="group" aria-label={t.alt1}><button id="usd" aria-pressed="true">USD</button><button id="uyu" aria-pressed="false">UYU</button></div></div>
+<div class="metrics" id="metrics"></div>
+<p class="note">{t.currencyNote}</p>
+<div class="split"><div><h3>{t.revenueQuestion}</h3><p id="explain" aria-live="polite"></p><p>{t.incomeTrend}</p></div>
+<figure class="chart"><select id="annual" aria-label={t.alt2}><option>{t.annualNet}</option><option>{t.annualRevenue}</option><option>{t.annualCost}</option></select><figcaption>{t.chartUnits}</figcaption>
+<div class="bars"></div><div class="years">{[2021,2022,2023,2024,2025,2026].map(y=><span>{y}</span>)}</div><output id="yearinfo" aria-live="polite"></output></figure></div>
+<details><summary>{t.calculationTitle}</summary><p>{t.calculationDetail}</p><a href="#origen" id="goSQL">{t.sqlLink}</a></details>
+</section>
+<section><small>{t.riskHeading}</small><h2>{t.riskTitle}</h2>
+<p>{t.incomeBridge}</p>
+<p>{t.creditTrend}</p>
+<h3>{t.decemberTitle}</h3><p>{t.decemberDetail}</p>
+<p class="note">{t.simulationNote}</p></section>
+<section id="visor"><small>03 &nbsp; / &nbsp; Power BI</small><h2>{t.explore}</h2>
+<div id="tabs" role="group" aria-label={t.alt3}></div>
+<button class="shot" aria-label={t.alt4}><img id="dashboard" alt=""></button>
+<div class="row caption"><span>{t.screenshots}</span><button id="expand">{t.expand}</button></div>
+<div id="reading" aria-live="polite"></div></section>
+<section id="origen"><small>{t.processHeading}</small><h2>{t.processTitle}</h2>
+<p>{t.processIntro}</p>
+<div class="steps" role="group" aria-label={t.alt5}>
+<button aria-pressed="true"><img src="/img/python.svg" alt="">Python</button>
+<button aria-pressed="false"><img src="/img/postgresql.svg" alt="">PostgreSQL</button>
+<button aria-pressed="false"><img src="/img/indicadores.svg" alt="">Power BI</button>
+<button aria-pressed="false"><img src="/img/planilla.svg" alt="">Excel <i>{t.planned}</i></button>
+</div>
+<div class="step split"><div><h3>{t.generatorsTitle}</h3>
+<p>{t.generators}</p>
+<p>{t.example} <code>generate_loan_monthly_snapshot.py</code> {t.snapshot}</p>
+<a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics/tree/main/scripts/generators/">{t.generatorsLink}</a></div>
+<button class="shot" aria-label={t.alt6}><img src="/img/btyt/python-world-builder.png" alt={t.alt7}></button></div>
+<div class="step split" hidden><div><h3>{t.postgresTitle}</h3><p>{t.postgresIntro}</p>
+<p>{t.queryDescription}</p>
+<a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics/tree/main/scripts/sql/views/">{t.viewsLink}</a></div>
+<button class="shot" aria-label={t.alt8}><img src="/img/btyt/postgresql-annual-performance.png" alt={t.alt9}></button></div>
+<div class="step split" hidden><div><h3>{t.biTitle}</h3><p>{t.biDescription}</p><p>{t.branchExample}</p><a href="#visor" id="branch">{t.branchesLink}</a></div><button class="shot" aria-label={t.alt10}><img id="branchImg" alt={t.alt11}></button></div>
+<div class="step split" hidden><div><small>{t.extension}</small><h3>{t.excelTitle}</h3><p>{t.excelPlan}</p></div>
+<div class="chart"><strong>{t.checks}</strong><ol><li>{t.import}</li><li>{t.group}</li><li>{t.reconcile}</li></ol></div></div>
+</section><footer><a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics">{t.repo}</a><a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics/blob/main/docs/analytics/kpi_catalog.md">{t.catalog}</a><a href="#inicio">{t.backTop}</a></footer></main>
+<dialog aria-label={t.alt12}><div class="row"><button id="zoom">{t.zoom}</button><button id="close">{t.close}</button></div><div id="pan"><img id="full" alt=""></div></dialog>
+<script src="../scripts/btyt.js"></script>
+</body></html>

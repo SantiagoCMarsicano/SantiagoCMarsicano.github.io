@@ -1,47 +1,47 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
-import { home } from '../i18n/home';
+import { existsSync } from 'node:fs';
+const hasPhoto = existsSync('public/img/retrato.webp');
+import {home,projects} from '../i18n/home';
 import '../styles/global.css';
-
-interface Props {
-  locale: keyof typeof home;
-}
-const { locale } = Astro.props;
-const t = home[locale];
-const languages = [
-  { id: 'es', name: 'Español' },
-  { id: 'en', name: 'English' },
-] as const;
+interface Props {locale:'es'|'en'}
+const {locale:l}=Astro.props;
+const t=home[l];
+const git='https://github.com/SantiagoCMarsicano';
+const tools=[['PostgreSQL','postgresql.svg'],['Python','python.svg'],['R','r.svg'],['Power BI','indicadores.svg'],['Excel','planilla.svg']];
 ---
-<!doctype html>
-<html lang={t.lang}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Santiago Castillo Marsicano · {t.title}</title>
-    {languages.map(({ id }) => (
-      <link rel="alternate" hreflang={id} href={new URL(getRelativeLocaleUrl(id), Astro.site)} />
-    ))}
-  </head>
-  <body>
-    <main>
-      <header>
-        <strong>SCM</strong>
-        <span>Montevideo, Uruguay</span>
-        <nav aria-label={t.language}>
-          {languages.map(({ id, name }) => (
-            <a href={getRelativeLocaleUrl(id)} lang={id} hreflang={id}
-               aria-current={locale === id ? 'page' : undefined}>{name}</a>
-          ))}
-        </nav>
-      </header>
-      <section>
-        <p class="role">{t.role}</p>
-        <h1>Santiago Castillo<br />Marsicano</h1>
-        <p class="intro">{t.intro}</p>
-      </section>
-      <footer><span>{import.meta.env.DEV ? t.dev : t.preview}</span><span>Astro · {t.page}</span></footer>
-    </main>
-  </body>
-</html>
+<!doctype html><html lang={l}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Santiago Castillo Marsicano · {t[3]}</title><meta name="description" content={t[4]}/></head>
+<body><main>
+<nav><div><a href="#bio">{t[0]}</a><a href="#projects">{t[1]}</a><a href="#contact">{t[2]}</a></div>
+<div><a class="lang" href={l==='es'?'/en/':'/'}>{l==='es'?'EN':'ES'}</a>
+<select aria-label={t[9]}>{['auto','light','dark'].map((s,i)=><option value={s}>{t[10+i]}</option>)}</select></div></nav>
+<header id="bio" class:list={[{portrait:hasPhoto}]}><small>Montevideo · Uruguay</small><h1><a href="#">Santiago Castillo&nbsp;Marsicano</a></h1>
+<div class="intro"><div><h2>{t[3]}</h2><p>{t[4]}</p></div><p>{t[5]}</p></div>{hasPhoto && <img class="photo" src="/img/retrato.webp" alt="Santiago Castillo Marsicano"/>}</header>
+<section id="projects">
+<div class="bar" aria-label={t[6]} role="group">{tools.map(([name,file])=><button aria-pressed="false" data-name={name}><img src={'/img/'+file} alt=""/>{name}</button>)}</div>
+<div class="title"><h2>{t[1]}</h2></div>
+<div class="grid">{projects.map((p,i)=><a class="card" data-tools={p.tools.join('|')} href={i===0?(l==='es'?'/btyt/':'/en/btyt/'):p.repo?git+'/'+p.repo+(l==='es'&&i>0?'/blob/main/README_ES.md':''):'https://www.colibri.udelar.edu.uy/jspui/handle/20.500.12008/46128'} target={i===0?'_self':'_blank'} rel="noopener">
+<figure><img src={'/img/'+p.img} alt=""/></figure>
+<small>{p[l][0]}</small><h3>{p[l][1]}<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17L17 3M4 3H17V16" stroke="currentColor" stroke-width="2" fill="none"/></svg></h3><p>{p[l][2]}</p><span>{p[l][3]}</span></a>)}</div></section>
+<footer id="contact"><h2>{t[2]}</h2><a href="mailto:santiagocmarsicano@gmail.com">{l==='es'?'Correo electrónico':'Email'}</a><a href="https://www.linkedin.com/in/santiago-castillo-marsicano/">LinkedIn</a><a href={git}>GitHub</a></footer>
+</main>
+<script is:inline>
+const theme=document.querySelector('select'),root=document.documentElement;theme.value=root.dataset.theme||"auto";
+try{theme.value=localStorage.getItem('portfolio-theme')||'auto'}catch{}
+root.dataset.theme=theme.value;
+theme.onchange=()=>{root.dataset.theme=theme.value;try{localStorage.setItem('portfolio-theme',theme.value)}catch{}};
+const buttons=[...document.querySelectorAll('.bar button')],cards=[...document.querySelectorAll('.card')];
+function highlight(name){
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.name===name)));
+ cards.forEach(c=>{let match=Boolean(name)&&c.dataset.tools.split('|').includes(name);c.classList.toggle('match',match);c.classList.toggle('dim',!!name&&name!=='Excel'&&!match)});
+}
+buttons.forEach(b=>b.onclick=()=>highlight(b.getAttribute('aria-pressed')==='true'?'':b.dataset.name));
+</script></body></html>
+
+<style>
+  footer { flex-wrap:wrap; gap:16px 26px; }
+  footer a { overflow-wrap:anywhere; }
+  @media(max-width:800px){
+    footer h2 { width:100%; }
+    footer a[href^="mailto:"] { width:100%; font-size:16px; }
+  }
+</style>

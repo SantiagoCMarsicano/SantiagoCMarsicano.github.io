@@ -1,22 +1,18 @@
-export const home = {
-  es: {
-    lang: 'es-UY',
-    title: 'Prueba de entorno',
-    role: 'Economista y sociólogo',
-    intro: 'Análisis de datos, investigación económica y social e inteligencia de negocios.',
-    dev: 'Desarrollo local',
-    preview: 'Vista previa',
-    page: 'Página de prueba',
-    language: 'Idioma',
-  },
-  en: {
-    lang: 'en',
-    title: 'Environment check',
-    role: 'Economist and Sociologist',
-    intro: 'Data Analytics, Economic and Social Research, and Business Intelligence.',
-    dev: 'Local development',
-    preview: 'Preview',
-    page: 'Test page',
-    language: 'Language',
-  },
-} as const;
+export const home={
+ es:['Sobre mí','Proyectos','Contacto','Economista y sociólogo','Análisis de datos, investigación económica y social e inteligencia de negocios.','Me formé en Economía y Sociología en la Universidad de la República. En 2027 comenzaré la Maestría en Ciencia de Datos y Aprendizaje Automático en la Facultad de Ingeniería de la Udelar.','Herramientas','Elegí una herramienta para destacar proyectos.','Usé Excel para conciliar datos y preparar informes de auditoría de facturación sanitaria.','Tema','Automático','Claro','Oscuro','Ver todos','Iconos'],
+ en:['About me','Projects','Contact','Economist and sociologist','Data analysis, economic and social research, and business intelligence.','I hold degrees in Economics and Sociology from Universidad de la República. In 2027, I will begin a master’s in Data Science and Machine Learning at its Faculty of Engineering.','Tools','Select a tool to highlight projects.','I used Excel to reconcile data and prepare audit reports on healthcare billing.','Theme','System','Light','Dark','Show all','Icons']
+}
+export const projects=[
+ {img:'light.png',tools:['PostgreSQL','Python','Power BI'],repo:'btyt-banking-analytics',
+ es:['Inteligencia de negocios','BTYT I','¿Qué explica los resultados de un banco? Construcción de un banco ficticio uruguayo y análisis de su rentabilidad, riesgo y calidad de datos.','PostgreSQL · Python · Power BI'],
+ en:['Business intelligence','BTYT I','What drives a bank’s results? Building a fictional Uruguayan bank and examining profitability, risk and data quality.','PostgreSQL · Python · Power BI']},
+ {img:'a0-000.jpg',tools:['R'],repo:'semiconductor-analysis',
+ es:['Investigación económica','Semiconductores I','¿Cómo cambió el mercado mundial de chips entre 2010 y 2025? Ventas por región y evolución de cinco empresas.','R · Análisis sectorial'],
+ en:['Economic research','Semiconductors I','How did the global chip market change from 2010 to 2025? Regional sales and the performance of five companies.','R · Industry analysis']},
+ {img:'a1-000.png',tools:['R'],repo:'semiconductor-trade-policy-analysis',
+ es:['Econometría aplicada','Semiconductores II','¿Cambió la trayectoria de las ventas de chips en 2018, en plena rivalidad tecnológica entre Estados Unidos y China?','R · Series temporales'],
+ en:['Applied econometrics','Semiconductors II','Did chip sales change course in 2018 as technological rivalry between the United States and China intensified?','R · Time series']},
+ {img:'aula.webp',tools:[],repo:'',
+ es:['Tesis de Sociología','La relación con el saber en disputa: Experiencias de teletrabajo en FCS','¿Cómo vivieron el teletrabajo los académicos de la Facultad de Ciencias Sociales de la Universidad de la República?','Investigación cualitativa · Entrevistas'],
+ en:['Sociology thesis','The contested relationship with knowledge: Experiences of remote work at FCS','How did academics at Universidad de la República’s Faculty of Social Sciences experience remote work?','Qualitative research · Interviews · PDF in Spanish']}
+]

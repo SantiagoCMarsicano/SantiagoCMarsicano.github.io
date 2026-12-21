@@ -1,6 +1,6 @@
 # Portafolio de Santiago Castillo Marsicano
 
-**18 de diciembre de 2026 · Fase 0 cerrada · Fase 1 en curso**
+**21 de diciembre de 2026 · Fase 4 · Primera versión de BTYT I**
 
 Este documento registra las decisiones de Santiago. Las pautas de trabajo para asistentes están en [AGENTS.md](AGENTS.md).
 
@@ -10,69 +10,80 @@ La portada debe permitir entender en un minuto quién es Santiago, qué pregunta
 
 **Encabezado aprobado**
 
-> Santiago Castillo Marsicano  
-> Economista y sociólogo  
+> Santiago Castillo Marsicano<br>
+> Economista y sociólogo<br>
 > Análisis de datos, investigación económica y social e inteligencia de negocios.
 
 **Versión en inglés**
 
-> Santiago Castillo Marsicano  
-> Economist and Sociologist  
-> Data Analytics, Economic and Social Research, and Business Intelligence.
+> Santiago Castillo Marsicano<br>
+> Economist and sociologist<br>
+> Data analysis, economic and social research, and business intelligence.
 
 Los pilares son Economía, Sociología y Análisis de datos. Revisar el uso de «Ciencia de Datos» cuando haya avances pertinentes en el posgrado o en BTYT II.
 
-## Alcance previsto para la primera versión
+La presentación menciona la formación en Economía y Sociología en la Udelar y el inicio previsto en 2027 de la Maestría en Ciencia de Datos y Aprendizaje Automático en la FING. Revisar el tiempo verbal al comenzar. Mantener fuera de la portada la Maestría en Economía por ahora.
 
-Navegación en español e inglés con Inicio, Proyectos, Sobre mí, Contacto y descarga del CV. El nombre vuelve al inicio. Incluir enlaces a GitHub y LinkedIn, selector de idioma y tema claro, oscuro o automático. Contacto puede ser una sección de la portada.
+## Portada aprobada
 
-| Trabajo | Tratamiento editorial | Fuente |
+La propuesta D combina el encabezado de la B con la tipografía y la numeración de la C. El nombre completo va en blanco sobre petróleo, con ambos apellidos juntos. La presentación ocupa el ancho disponible hasta incorporar el retrato.
+
+- Fraunces para títulos e IBM Plex Sans para texto y controles. Fuentes locales con sus licencias.
+- Fondo marfil, encabezado `#123F49`, grafito `#1C2933` y terracota `#A34A32`. En modo oscuro se usan fondo `#10171D` y acento `#EFA78C`.
+- Navegación por Sobre mí, Proyectos y Contacto. El nombre vuelve arriba. Español en `/` e inglés en `/en/`. Tema automático, claro u oscuro.
+- Cuatro tarjetas numeradas en dos columnas y una en celular. Imágenes horizontales con esquinas redondeadas. El logo de BTYT y el chip se integran al fondo de cada tema.
+- Al elegir R se destacan ambos estudios de semiconductores. PostgreSQL, Python y Power BI destacan BTYT I. Excel queda visible y solo cambia el estado del botón hasta que haya un proyecto que lo use. Volver a pulsar desactiva la selección. Sin instrucciones, contadores ni mensajes en pantalla.
+- Contacto incluye Correo electrónico o Email mediante `mailto:`, LinkedIn y GitHub. La dirección sigue presente en el HTML. Se conservan las licencias de Devicon y de las fuentes. Excel y Power BI usan símbolos propios.
+
+## Proyectos y fuentes
+
+BTYT I abre su memoria anual. Las otras tarjetas abren recursos externos. Sustituir cada enlace por la página bilingüe correspondiente cuando esté lista. Mantener el informe y el repositorio accesibles desde cada ficha.
+
+| Orden | Portada y fuente | Criterio editorial |
 |---|---|---|
-| BTYT Banking Analytics I | Abrir con el caso bancario. Identificar los datos sintéticos y mostrar cómo se valida un indicador antes de interpretarlo. | [Repositorio](https://github.com/SantiagoCMarsicano/btyt-banking-analytics) |
-| Semiconductores I | Mostrar cómo evolucionaron el mercado y las empresas seleccionadas. | [Repositorio](https://github.com/SantiagoCMarsicano/semiconductor-analysis) |
-| Semiconductores II | Explicar qué evidencia respalda la hipótesis de un cambio en 2018 y qué incertidumbre persiste. | [Repositorio](https://github.com/SantiagoCMarsicano/semiconductor-trade-policy-analysis) |
-| Tesis de Sociología | Presentar el trabajo sobre teletrabajo académico y enlazar la publicación institucional. Queda por definir su ubicación. | [Colibrí, Udelar](https://www.colibri.udelar.edu.uy/jspui/handle/20.500.12008/46128) |
+| 01 | [BTYT I](https://github.com/SantiagoCMarsicano/btyt-banking-analytics) | Logo del banco ficticio. Explicitar el uso de datos sintéticos. Reservar el nombre completo para la ficha. |
+| 02 | [Semiconductores I](https://github.com/SantiagoCMarsicano/semiconductor-analysis) | Chip de la portada del informe. Mostrar ventas por región y evolución empresarial. La figura 10 quedó corregida con el script bilingüe de R. |
+| 03 | [Semiconductores II](https://github.com/SantiagoCMarsicano/semiconductor-trade-policy-analysis) | Foto de portada con ambas banderas. Presentar la evidencia sobre 2018 y su incertidumbre, sin inferir causalidad. |
+| 04 | [La relación con el saber en disputa: Experiencias de teletrabajo en FCS](https://www.colibri.udelar.edu.uy/jspui/handle/20.500.12008/46128) | Conservar el título original en español y la imagen de aula en la maqueta. Confirmar su permiso de reutilización o reemplazarla antes de publicar. |
 
-Agrupar ambos estudios de semiconductores en la portada y conservar sus páginas individuales enlazadas. Usar textos breves, gráficos legibles y, cuando ayude, una muestra técnica real con su resultado. Reservar los proyectos futuros hasta que estén terminados.
+Cada ficha debe ofrecer una pregunta, un hallazgo verificable, una visualización y una interpretación breve. Indicar fuente, período, unidad, denominador y limitaciones cuando corresponda. Dejar la implementación extensa en GitHub. Admitir una salida SQL breve si aclara una decisión analítica.
 
-## Diseño y tecnología
+### BTYT I · Memoria anual 2026
 
-- Dirección C, editorial y analítica. Dar protagonismo a gráficos propios y espacio para leer. Evitar tarjetas repetitivas, barras de habilidades y animaciones decorativas.
-- Probar Source Serif 4, IBM Plex Sans e IBM Plex Mono. Paleta inicial marfil `#F8F9F7`, grafito `#1C2933`, petróleo `#175566`, terracota `#A34A32` y fondo oscuro `#10171D`. En modo oscuro usar el acento claro `#EFA78C` sobre `#10171D`.
-- Construir la primera versión visual directamente en Astro. Usar HTML, CSS, Markdown y TypeScript cuando aporte valor. Node.js y npm para desarrollo y compilación.
-- Priorizar SVG reproducibles para las figuras elegidas y capturas de Power BI. Mantener los gráficos sobre fondo claro en ambos temas. Postergar Plotly, MDX, dashboards incrustados y dominio propio.
-- Generar un sitio estático con español en `/` e inglés en `/en/`. Mantener el idioma por defecto sin prefijo. Publicar mediante GitHub Actions y GitHub Pages. Presupuesto inicial de alojamiento y dominio de USD 0.
+La memoria abre con resultados, compara UYU y USD y distingue exposición en mora de cantidad de préstamos. El deterioro de 2026 se conserva como caso de análisis. Una nota explica la concentración de impagos al final de la simulación. Su incidencia sigue sin cuantificarse. Revisarla antes de modelar el riesgo en BTYT II.
 
-## Repositorio y copia local
+Las rutas `/btyt/` y `/en/btyt/` comparten el componente Bank, con textos en español e inglés y capturas en español. Los gráficos web usan datos de la consulta SQL anual. El visor de siete páginas permite ampliar capturas. La integración de Power BI en vivo, el mapa y el gráfico de cascada siguen pendientes. La sección del proceso explica Python, PostgreSQL y Power BI. Excel es una ampliación prevista.
 
-El sitio tendrá su propio repositorio. Los proyectos de análisis conservan los suyos. La carpeta local y GitHub compartirán el historial de Git.
+## Entorno y publicación
 
-| Elemento | Acuerdo o propuesta |
-|---|---|
-| Repositorio previsto | `SantiagoCMarsicano/SantiagoCMarsicano.github.io` |
-| Sitio previsto | `https://santiagocmarsicano.github.io/` |
-| Carpeta sugerida en Windows | `C:\Users\santi\Proyectos\SantiagoCMarsicano.github.io` |
-| Organización sugerida | Rama principal `main`, remoto `origin`, ambos Markdown en la raíz junto a `package.json` |
-
-El repositorio inicial ya tiene un primer commit en `main` y la URL prevista de `origin`. Extraer la carpeta completa en Windows, incluida la carpeta oculta `.git`. Si ya existe una copia, comprobar su historial antes de integrar cambios. Crear el remoto vacío y enviar la rama local. No ejecutar `git init` otra vez. Astro se configura en la raíz. Instalar sus dependencias con `npm.cmd ci`.
+- Proyecto Astro estático en [SantiagoCMarsicano.github.io](https://github.com/SantiagoCMarsicano/SantiagoCMarsicano.github.io). Rama `main`, remoto `origin`, carpeta local `C:\Users\santi\Proyectos\SantiagoCMarsicano.github.io`.
+- Usar `npm.cmd run dev` para desarrollo y `npm.cmd run build` para compilar. Mantener `AGENTS.md` y `DECISIONES.md` en la raíz.
+- Presupuesto inicial de alojamiento y dominio de USD 0. Destino previsto en [GitHub Pages](https://santiagocmarsicano.github.io/). Comprobar el flujo de GitHub Actions antes del despliegue. Santiago autorizó publicar la portada y la primera memoria el 21 de diciembre.
+- Priorizar gráficos SVG exportados desde R y capturas verificadas de Power BI. Evaluar más adelante visualizaciones interactivas, integración de Power BI y dominio propio.
 
 ## Hoja de ruta
 
 | Fase | Criterio de cierre | Estado |
 |---|---|---|
-| 0. Estrategia | Decisiones y pautas de colaboración documentadas | Cerrada |
-| 1. Repositorio y entorno | Copia en Windows, Astro local probado y rama main sincronizada con GitHub | En curso |
-| 2. Contenidos | Fichas con fuentes, selección visual, textos base, tesis y CV revisados | Pendiente |
-| 3. Diseño funcional | Navegación, plantilla, temas e idiomas probados en móvil y escritorio | Pendiente |
-| 4. Integración | Contenidos bilingües y recursos verificados en cada página | Pendiente |
-| 5. Publicación | Pruebas superadas, sitio público verificado y mantenimiento documentado | Pendiente |
+| 0. Estrategia | Identidad, público y alcance definidos | Cerrada |
+| 1. Entorno | Repositorio local conectado a GitHub y Astro probado en Windows | Cerrada |
+| 2. Identidad visual | Dirección D seleccionada | Cerrada |
+| 3. Portada | Dos idiomas, temas, cuatro proyectos, filtros y contacto | Implementada |
+| 4. BTYT I | Validar indicador y evidencia, aprobar narrativa y probar la primera ficha bilingüe | En curso |
+| 5. Semiconductores I | Seleccionar resultados y SVG, enlazar informe y repositorio | Pendiente |
+| 6. Semiconductores II | Explicar resultados, robustez y límites en ambos idiomas | Pendiente |
+| 7. Tesis | Revisar texto, imagen y enlace institucional | Pendiente |
+| 8. Perfil | Incorporar retrato cuando esté disponible, revisar CV público y enlaces | Pendiente |
+| 9. Pruebas | Revisar teclado, contraste, celular, idiomas, rendimiento, SEO, licencias y archivos públicos sin uso | Pendiente |
+| 10. Publicación | Verificar Actions, sitio publicado y documentación de mantenimiento | Pendiente |
 
-Objetivo orientativo de 25 horas personales. Revisar el alcance a las 20 horas para preservar el tiempo del proyecto de ETL y Excel. En fase 2 falta elegir el gráfico de portada y las muestras de cada proyecto. Figura 10 de Semiconductores I resuelta con el script bilingüe de R (PNG y SVG).
-
-Al cambiar una decisión, registrar la fecha, el motivo y las fases afectadas.
+Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a las 20 para proteger el tiempo del proyecto ETL y Excel. Priorizar una versión funcional antes del 25 de enero de 2027. Documentar los cambios de decisión con fecha, motivo y fases afectadas.
 
 ## Registro de cambios
 
 - 18/12/2026 — **Reemplazada por la entrada siguiente.** Santiago adelantó la creación del repositorio para versionar el trabajo antes de seleccionar contenidos. La preparación del sitio con Astro pasa al inicio de la fase 3.
 - 18/12/2026 — Se adelanta el entorno de Astro a la fase 1 por pedido de Santiago. Se incluye una página temporal con el encabezado aprobado. Quedan pendientes la comprobación en Windows y la sincronización con GitHub.
 - 18/12/2026 — Fase 1. Se configuran las dos rutas y el selector de idioma. Se conserva el terracota del CSS por su mayor contraste y se cierra la nota de la figura 10.
+- 19/12/2026 — Fases 1 a 3. Se confirma Astro en Windows y se elige la propuesta D para combinar una presentación profesional con el carácter editorial de la investigación. Portada bilingüe guardada en `645e56f`.
+- 20/12/2026 — Fase 3. El commit `c35a2ef` simplifica la interacción y el contacto. Se reordena la hoja de ruta para trabajar una ficha a la vez y comenzar por BTYT I. Los dos commits de portada permanecen locales según el estado de Git compartido por Santiago.
+- 21/12/2026 — Fase 4. Primera versión bilingüe de la memoria anual con datos sintéticos. Se eligió la identidad híbrida y se autorizó el envío a GitHub.
