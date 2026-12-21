@@ -32,8 +32,8 @@ section{padding:48px 0;border-bottom:1px solid var(--line)}
 .split{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center;margin-top:35px}
 h3{font-size:29px}figure{margin:0}.chart{padding:20px;background:var(--panel);border-radius:18px;border:1px solid var(--line)}
 .bars{height:190px;display:flex;align-items:end;gap:4%;border-bottom:1px solid var(--line);margin-top:22px}
-.bar{flex:1;background:var(--teal);position:relative;border-radius:4px 4px 0 0}.bar:last-child{background:var(--red)}
-.bar span{position:absolute;bottom:100%;width:100%;text-align:center;font-size:13px;white-space:nowrap}
+.bar{flex:1;background:var(--teal);position:relative;border-radius:4px 4px 0 0;padding:0;border:0;min-width:0}.bar:last-child{background:var(--red)}
+.bar span{position:absolute;bottom:100%;left:0;width:100%;text-align:center;font-size:13px;white-space:nowrap}
 .years{display:flex;gap:4%;margin-top:6px}.years span{flex:1;text-align:center;font-size:13px}
 .note,figcaption{font-size:14px;color:var(--muted)}.note{margin:13px 0 0}
 details{margin-top:16px;padding:13px 0;border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--teal);font-weight:bold}details p{margin-top:14px}
