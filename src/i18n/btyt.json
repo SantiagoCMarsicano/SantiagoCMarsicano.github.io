@@ -28,7 +28,7 @@
     "planned": "Previsto",
     "processIntro": "Desde la generación de las operaciones hasta la lectura de los resultados del banco.",
     "processTitle": "Cómo construí BTYT",
-    "processHeading": "05   /   El proceso",
+    "processHeading": "06   /   El proceso",
     "expand": "Ampliar",
     "screenshots": "Capturas originales · Cada tablero conserva sus filtros y unidades.",
     "explore": "Rentabilidad y posición en el mercado",
@@ -88,7 +88,56 @@
       "performance": "Resultados mensuales del banco y de cada sucursal."
     },
     "analyticsRole": "Un esquema adicional, analytics, reúne las vistas SQL. Allí definí cómo combinar y resumir los datos para que Power BI pueda consultar, por ejemplo, la actividad mensual sin recorrer cada transacción.",
-    "modelLink": "Ver las 23 tablas en GitHub"
+    "modelLink": "Ver las 23 tablas en GitHub",
+    "analystNote": "Esta sección lee los datos como lo haría un analista que los recibe sin saber cómo se generaron. Al final de la página, en «Detrás del escenario», explico qué parte de este deterioro proviene de las reglas de la simulación.",
+    "outlookHeading": "05   /   Perspectivas y desafíos",
+    "outlookTitle": "Lo que debería evaluar la dirección",
+    "outlookIntro": "Cuatro problemas que deja el ejercicio 2021–2026 y la decisión que plantea cada uno.",
+    "outlook": [
+      [
+        "Riesgo de crédito",
+        "La exposición con 90 días o más de atraso pasó del 1,70 % al 3,71 % en 2026 y las pérdidas crediticias explican la caída del resultado.",
+        "Identificar en qué carteras se concentra el deterioro antes de volver a crecer en crédito."
+      ],
+      [
+        "Red de sucursales",
+        "Siete de las 37 sucursales cerraron el período con pérdidas. En Fray Bentos los costos operativos casi duplicaron los ingresos.",
+        "Separar los costos propios de cada sucursal de los costos centrales asignados antes de decidir un cierre."
+      ],
+      [
+        "Eficiencia",
+        "La relación entre costos e ingresos bajó del 73,6 % en 2021 al 61,6 % en 2024 y desde entonces se estancó (62,5 % en 2026).",
+        "Definir de dónde pueden salir nuevas ganancias de escala ahora que el crecimiento ya no las genera solo."
+      ],
+      [
+        "Vínculo con los clientes",
+        "El crédito es lo que más separa la relación vinculada de la profunda, pero los niveles más altos de relación no muestran menos mora.",
+        "Medir el riesgo antes de usar el crédito como herramienta para profundizar la relación."
+      ]
+    ],
+    "decision": "Decisión",
+    "nextQuestion": "¿Era posible anticipar el deterioro de la cartera?",
+    "nextText": "Esa es la pregunta de BTYT II. Con el mismo banco, desarrollaré modelos estadísticos y de aprendizaje automático para estimar el riesgo de cada préstamo antes de que entre en mora.",
+    "nextTag": "BTYT II · En desarrollo",
+    "flowTitle": "Del generador al tablero",
+    "flow": [
+      "Python escribe archivos Parquet y CSV",
+      "23 tablas en siete esquemas",
+      "Esquema analytics: vistas y vistas materializadas",
+      "Power BI importa 7 tablas de analytics y calcula 107 medidas DAX"
+    ],
+    "schemaTables": {
+      "core": 4,
+      "banking": 5,
+      "marketing": 3,
+      "reference": 2,
+      "market": 5,
+      "macro": 2,
+      "performance": 2
+    },
+    "behindTitle": "Detrás del escenario",
+    "behindText": "Como constructor del banco sé algo que el analista no ve en los datos. Para que el historial de pagos coincida con el estado final de cada préstamo, el generador obliga a los préstamos que terminan el período en incumplimiento a dejar de pagar en sus últimos meses. Esa regla concentra parte del deterioro crediticio en el segundo semestre de 2026 y explica que la pérdida de diciembre sea cero. Todavía no cuantifiqué su peso en la caída del resultado. Lo haré antes de BTYT II, porque un modelo de riesgo no debe aprender ese patrón.",
+    "behindLink": "Ver la regla en el generador"
   },
   "en": {
     "close": "Close",
@@ -119,7 +168,7 @@
     "planned": "Planned",
     "processIntro": "From generating transactions to interpreting the bank’s financial results.",
     "processTitle": "How I built BTYT",
-    "processHeading": "05 / Process",
+    "processHeading": "06 / Process",
     "expand": "Enlarge",
     "screenshots": "Original screenshots in Spanish · Each dashboard retains its own filters and units.",
     "explore": "Profitability and market position",
@@ -179,6 +228,55 @@
       "performance": "Monthly results for the bank and each branch."
     },
     "analyticsRole": "A separate schema, analytics, holds the SQL views. I defined how to combine and summarize the data so Power BI can query monthly activity without scanning individual transactions.",
-    "modelLink": "Explore all 23 tables on GitHub"
+    "modelLink": "Explore all 23 tables on GitHub",
+    "analystNote": "This section reads the data as an analyst who receives it without knowing how it was generated would. At the end of the page, under “Behind the scenes”, I explain which part of this deterioration comes from the simulation rules.",
+    "outlookHeading": "05 / Outlook and challenges",
+    "outlookTitle": "What management should assess",
+    "outlookIntro": "Four issues raised by the 2021–2026 period and the decision each one calls for.",
+    "outlook": [
+      [
+        "Credit risk",
+        "Exposure 90 or more days past due rose from 1.70% to 3.71% in 2026, and credit losses account for the drop in net income.",
+        "Identify which portfolios concentrate the deterioration before growing lending again."
+      ],
+      [
+        "Branch network",
+        "Seven of 37 branches lost money over the period. In Fray Bentos, operating costs were almost twice its revenue.",
+        "Separate each branch’s own costs from allocated central costs before deciding on a closure."
+      ],
+      [
+        "Efficiency",
+        "Cost-to-income fell from 73.6% in 2021 to 61.6% in 2024 and has stalled since (62.5% in 2026).",
+        "Determine where further economies of scale can come from now that growth alone no longer delivers them."
+      ],
+      [
+        "Customer relationships",
+        "Credit is what most separates linked from deep relationships, yet the deepest tiers show no lower delinquency.",
+        "Measure the risk before using credit as a tool to deepen relationships."
+      ]
+    ],
+    "decision": "Decision",
+    "nextQuestion": "Could the portfolio deterioration have been anticipated?",
+    "nextText": "That is the question for BTYT II. Using the same bank, I will build statistical and machine learning models to estimate each loan’s risk before it becomes delinquent.",
+    "nextTag": "BTYT II · In development",
+    "flowTitle": "From generator to dashboard",
+    "flow": [
+      "Python writes Parquet and CSV files",
+      "23 tables in seven schemas",
+      "analytics schema: views and materialized views",
+      "Power BI imports 7 analytics tables and computes 107 DAX measures"
+    ],
+    "schemaTables": {
+      "core": 4,
+      "banking": 5,
+      "marketing": 3,
+      "reference": 2,
+      "market": 5,
+      "macro": 2,
+      "performance": 2
+    },
+    "behindTitle": "Behind the scenes",
+    "behindText": "As the bank’s builder, I know something the analyst cannot see in the data. To make each loan’s payment history match its final status, the generator forces loans that end the period in default to stop paying in their last months. That rule concentrates part of the credit deterioration in the second half of 2026 and explains why December’s credit loss is zero. I have not yet quantified its share of the drop in net income. I will do so before BTYT II, because a risk model should not learn that pattern.",
+    "behindLink": "See the rule in the generator"
   }
 }

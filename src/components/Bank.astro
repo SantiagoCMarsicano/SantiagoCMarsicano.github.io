@@ -15,7 +15,7 @@ const t=content[locale];
 <title>BTYT I · {t.title} 2026 | Santiago Castillo Marsicano</title>
 <meta name="description" content={t.introduction}/>
 </head><body>
-<main id="inicio"><nav><a href={home}>{en?"Home":"Inicio"}</a><div class="controls links"><a href="#cifras">{t.results}</a> · <a href="#visor">{t.dashboards}</a> · <a href="#red">{en?"Map":"Mapa"}</a> · <a href="#origen">{t.process}</a></div><div class="preferences"><a href={en?"/btyt/":"/en/btyt/"}>{en?"ES":"EN"}</a><button id="theme">{t.darkMode}</button></div></nav>
+<main id="inicio"><nav><a href={home}>{en?"Home":"Inicio"}</a><div class="controls links"><a href="#cifras">{t.results}</a> · <a href="#visor">{t.dashboards}</a> · <a href="#red">{en?"Map":"Mapa"}</a> · <a href="#perspectivas">{en?"Outlook":"Perspectivas"}</a> · <a href="#origen">{t.process}</a></div><div class="preferences"><a href={en?"/btyt/":"/en/btyt/"}>{en?"ES":"EN"}</a><button id="theme">{t.darkMode}</button></div></nav>
 <header>
 <svg viewBox="0 0 500 460" aria-hidden="true">{Array.from({length:114},(_,i)=><path d={`M250 265 L${250+Math.cos(i*.055)*218} ${265+Math.sin(i*.055)*218}`} stroke={i*.055>3.05?'#dc5166':'#45897d'} stroke-width="1.25"/>)}</svg>
 <img src="/img/btyt-dark.png" alt={t.alt0}>
@@ -35,6 +35,7 @@ const t=content[locale];
 <section><small>{t.riskHeading}</small><h2>{t.riskTitle}</h2>
 <p>{t.incomeBridge}</p>
 <p>{t.creditTrend}</p>
+<p class="note">{t.analystNote} <a href="#detras">{t.behindTitle} ↓</a></p>
 </section>
 <section id="visor"><small>03 &nbsp; / &nbsp; Power BI</small><h2>{t.explore}</h2>
 <p>{t.marketIntro}</p>
@@ -43,6 +44,11 @@ const t=content[locale];
 <div class="row caption"><span>{t.screenshots}</span><button id="expand">{t.expand}</button></div>
 <div id="reading" aria-live="polite"></div></section>
 <BranchMap locale={locale} />
+<section id="perspectivas"><small>{t.outlookHeading}</small><h2>{t.outlookTitle}</h2>
+<p>{t.outlookIntro}</p>
+<ol class="outlook">{t.outlook.map(([area,issue,decision])=><li><h3>{area}</h3><p>{issue}</p><p><strong>{t.decision}</strong> · {decision}</p></li>)}</ol>
+<div class="next"><small>{t.nextTag}</small><h3>{t.nextQuestion}</h3><p>{t.nextText}</p></div>
+</section>
 <section id="origen"><small>{t.processHeading}</small><h2>{t.processTitle}</h2>
 <p>{t.processIntro}</p>
 <div class="steps" role="group" aria-label={t.alt5}>
@@ -57,6 +63,11 @@ const t=content[locale];
 <a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics/tree/main/scripts/generators/">{t.generatorsLink}</a></div>
 <button class="shot" aria-label={t.alt6}><img src="/img/btyt/python-world-builder.png" alt={t.alt7}></button></div>
 <div class="step split" hidden><div><h3>{t.postgresTitle}</h3><p>{t.postgresIntro}</p>
+<figure class="flow" aria-label={t.flowTitle}><figcaption>{t.flowTitle}</figcaption>
+<div class="node">{t.flow[0]}</div><span aria-hidden="true">↓</span>
+<div class="node"><div class="schemas">{Object.entries(t.schemaTables).map(([name,n])=><span title={t.schemas[name as keyof typeof t.schemas]}><b>{name}</b> {n}</span>)}</div>{t.flow[1]}</div><span aria-hidden="true">↓</span>
+<div class="node">{t.flow[2]}</div><span aria-hidden="true">↓</span>
+<div class="node">{t.flow[3]}</div></figure>
 <details><summary>{t.schemaTitle}</summary>
 <ul>{Object.entries(t.schemas).map(([name,description])=><li><strong>{name}</strong> · {description}</li>)}</ul>
 <p>{t.analyticsRole}</p>
@@ -67,6 +78,7 @@ const t=content[locale];
 <div class="step split" hidden><div><h3>{t.biTitle}</h3><p>{t.biDescription}</p><p>{t.branchExample}</p><a href="#visor" id="branch">{t.branchesLink}</a></div><button class="shot" aria-label={t.alt10}><img id="branchImg" alt={t.alt11}></button></div>
 <div class="step split" hidden><div><small>{t.extension}</small><h3>{t.excelTitle}</h3><p>{t.excelPlan}</p></div>
 <div class="chart"><strong>{t.checks}</strong><ol><li>{t.import}</li><li>{t.group}</li><li>{t.reconcile}</li></ol></div></div>
+<div id="detras" class="behind"><h3>{t.behindTitle}</h3><p>{t.behindText}</p><a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics/blob/e0c5dfb2c2fb87acd3d933481109a6c39b39bbe7/scripts/generators/generate_loan_monthly_snapshot.py#L1069-L1116">{t.behindLink}</a></div>
 </section><footer><a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics">{t.repo}</a><a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics/blob/main/docs/analytics/kpi_catalog.md">{t.catalog}</a><a href="#inicio">{t.backTop}</a></footer></main>
 <dialog aria-label={t.alt12}><div class="row"><button id="zoom">{t.zoom}</button><button id="close">{t.close}</button></div><div id="pan"><img id="full" alt=""></div></dialog>
 <script src="../scripts/btyt.js"></script>
