@@ -87,6 +87,8 @@ Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a 
 
 ## Registro de cambios
 
+- 21/12/2026 — Semiconductores II, sección 03. Intervalos bilaterales nominales al 90, 95 y 99 %. Referencia del estudio al 95 %. Fuente 8b868b8, output/tables/phase3/intervention20/07_intervention_results.csv, siete filas M0. Para cada nivel c en proporción, aplicar 100 × expm1(4 × (estimate ± qt((1+c)/2, df_residual) × standard_error)). Contrastar ambos límites al 95 % con la exportación de R. Los recuentos no representan pruebas independientes.
+
 - 21/12/2026 — Semiconductores II. Comparación interactiva por período y destino (informe, figura 6), prueba supF por serie (sección 3, valores p iid sin ajustar) y proceso en cinco pasos. Se explicitan el diseño retrospectivo, la incertidumbre y los supuestos de potencia en ambos idiomas.
 
 - 18/12/2026 — **Reemplazada por la entrada siguiente.** Santiago adelantó la creación del repositorio para versionar el trabajo antes de seleccionar contenidos. La preparación del sitio con Astro pasa al inicio de la fase 3.

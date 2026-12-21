@@ -8,10 +8,39 @@ readout('#fecha .hit',$('dinfo'),s=>s.q+' · '+d.t+' = '+s.t+' · '+d.change+' '
 const evEls=[...document.querySelectorAll('[data-ev]')];
 function event(k){const same=evEls.some(e=>e.dataset.ev===k&&e.classList.contains('on'));evEls.forEach(e=>e.classList.toggle('on',!same&&e.dataset.ev===k))}
 evEls.filter(e=>e.matches('.ev,.evbtn')).forEach(e=>{e.addEventListener('click',()=>event(e.dataset.ev));if(e.matches('.ev'))e.addEventListener('keydown',x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();event(e.dataset.ev)}})});
-// 03 model variants
-const rows=[...document.querySelectorAll('.vrow')],vinfo=$('vinfo');
-rows.forEach(r=>r.onclick=()=>{rows.forEach(o=>{o.classList.toggle('on',o===r);o.setAttribute('aria-pressed',o===r)});
- vinfo.innerHTML='';const b=document.createElement('b');b.textContent=r.dataset.sum;const s=document.createElement('span');s.textContent=r.dataset.desc;vinfo.append(b,s)});
+// 03: confidence level and selected specification are independent.
+const rows = [...document.querySelectorAll('.vrow')];
+const viewsByRow = rows.map(row => JSON.parse(row.dataset.views));
+const confidence = document.querySelector('.ci-controls');
+const levels = [...confidence.querySelectorAll('button')];
+const info = $('vinfo');
+let selected = 0;
+let level = 1;
+function selectRow(index) {
+  selected = index;
+  rows.forEach((row,i) => {
+    row.classList.toggle('on', i === index);
+    row.setAttribute('aria-pressed', String(i === index));
+  });
+  const view = viewsByRow[index][level];
+  info.querySelector('b').textContent = view.summary;
+  info.querySelector('strong').textContent = view.status;
+  info.querySelector('span').textContent = rows[index].dataset.desc;
+}
+rows.forEach((row,i) => row.addEventListener('click', () => selectRow(i)));
+levels.forEach((button,index) => button.addEventListener('click', () => {
+  level = index;
+  levels.forEach(el => el.setAttribute('aria-pressed', String(el === button)));
+  $('ci-count').textContent = button.dataset.count;
+  rows.forEach((row,i) => {
+    const view = viewsByRow[i][level];
+    Object.assign(row.querySelector('.ci').style, {left:view.left, width:view.width});
+    row.classList.toggle('sig', view.sig);
+    row.setAttribute('aria-label', [view.summary,row.querySelector('.vp').textContent,view.status].join(' · '));
+  });
+  selectRow(selected);
+}));
+confidence.hidden = false;
 // 05 power dots
 const dots=[...document.querySelectorAll('.dots span')],pbtn=[...document.querySelectorAll('.pbtn')];
 pbtn.forEach(b=>b.onclick=()=>{const n=+b.dataset.n;pbtn.forEach(o=>o.setAttribute('aria-pressed',o===b));dots.forEach((s,i)=>s.classList.toggle('hit-dot',i<n));

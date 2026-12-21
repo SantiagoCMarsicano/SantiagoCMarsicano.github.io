@@ -21,7 +21,7 @@
   "stats": [
    ["56,0 %", "De las ventas de la región con destino a China (2018), casi igual hasta 2021"],
    ["−10,6 %", "Cambio estimado en el factor de crecimiento anual de China frente al resto de Asia Pacífico"],
-   ["p = 0,067", "El valor p supera el umbral del 5 %"],
+   ["p = 0,067", "Significativo al 10 %, pero no al 5 %"],
    ["40", "Trimestres reconstruidos, de 2015 a 2024"]
   ],
   "q1Heading": "01   /   La pregunta",
@@ -76,7 +76,14 @@
    "Antes del tercer trimestre de 2018, el cociente entre las ventas a China y las del resto de Asia Pacífico crecía un 10,3 % anual. Desde ese trimestre, el modelo estima una caída del 1,4 % anual, una vez descontada la estacionalidad.",
    "Para comparar ambos períodos, dividí los factores de crecimiento anual (0,986 ÷ 1,103). El segundo es un 10,6 % menor. El intervalo de confianza del 95 % va de −20,7 % a +0,8 % e incluye el cero (p = 0,067)."
   ],
-  "modelCaption": "Cambio estimado en el crecimiento anual de China frente al resto de Asia Pacífico desde 2018, con intervalo de confianza del 95 %, en %. Tocá una fila para ver qué cambia.",
+  "modelCaption": "¿Cuánto depende el resultado de las decisiones metodológicas?",
+  "confidence": "Nivel de confianza",
+  "ciLegend": "El punto indica la estimación y la barra, su intervalo de confianza. La línea vertical marca el cero. Los valores p subrayados indican significación al nivel elegido. Seleccioná una fila para ver los detalles.",
+  "ciCount": "{n} de 7 significativas al {alpha}",
+  "ciYes": "Significativa al ",
+  "ciNo": "No significativa al ",
+  "ciGroups": ["Modelo de referencia", "Cálculo de los errores estándar", "Cambios de especificación o muestra"],
+  "ciLabel": "IC",
   "modelZero": "Sin cambio",
   "variants": {
    "main": ["Modelo principal", "El modelo principal usa errores estándar de Newey–West con un rezago trimestral."],
@@ -100,14 +107,14 @@
   "modelItems": [
    [
    "El signo no cambia",
-   "En las siete versiones el crecimiento relativo de China es menor después de 2018, entre −10,6 % y −13,7 % por año."
+   "En las siete versiones el crecimiento relativo de China es menor después de 2018, entre −10,6 % y −13,7 % por año. Las primeras cuatro filas comparten la misma estimación. Cambia la forma de calcular su incertidumbre."
   ],
    [
-   "La significación depende del modelo",
-   "Tres de las siete estimaciones tienen un valor p inferior a 0,05. La principal está entre las cuatro que quedan por encima de ese umbral."
+   "¿Qué cambia al elegir otro nivel?",
+   "Seis estimaciones son significativas al 10 %, tres al 5 % y ninguna al 1 %. El modelo principal (p = 0,067) solo alcanza el 10 %. El criterio de referencia del estudio sigue siendo el 5 %."
   ]
   ],
-  "modelNote": "El diseño es retrospectivo: elegí la fecha sabiendo lo que pasó después. El resultado describe una diferencia entre períodos, no el efecto de los aranceles.",
+  "modelNote": "Al subir el nivel de confianza, los intervalos se ensanchan. Las estimaciones y los valores p siguen iguales. Las siete variantes usan datos en común, por lo que no son pruebas independientes.\n\nEl diseño es retrospectivo: elegí la fecha sabiendo lo que pasó después. El resultado describe una diferencia entre períodos, no el efecto de los aranceles.",
   "datesHeading": "04   /   La fecha",
   "datesTitle": "Sin imponer una fecha, la señal más fuerte aparece en 2018",
   "dates": [
@@ -240,7 +247,7 @@
   "stats": [
    ["56.0%", "Of regional sales shipped to China (2018), almost unchanged until 2021"],
    ["−10.6%", "Estimated change in China’s annual growth factor relative to the rest of Asia Pacific"],
-   ["p = 0.067", "Above the 5% significance threshold"],
+   ["p = 0.067", "Significant at 10% but not at 5%"],
    ["40", "Quarters rebuilt, 2015 to 2024"]
   ],
   "q1Heading": "01   /   The question",
@@ -289,7 +296,14 @@
    "Before the third quarter of 2018, the ratio of sales to China to sales to the rest of Asia Pacific grew by 10.3% a year. From that quarter onward, the model estimates a 1.4% annual decline after adjusting for seasonality.",
    "I compared the two annual growth factors (0.986 ÷ 1.103). The second was 10.6% lower. The 95% confidence interval runs from −20.7% to +0.8% and includes zero (p = 0.067)."
   ],
-  "modelCaption": "Estimated change in China’s annual growth relative to the rest of Asia Pacific since 2018, with 95% confidence interval, %. Tap a row to see what changes.",
+  "modelCaption": "How sensitive is the result to methodological choices?",
+  "confidence": "Confidence level",
+  "ciLegend": "The dot marks the estimate and the bar shows its confidence interval. The vertical line marks zero. Underlined p-values indicate significance at the selected level. Select a row for details.",
+  "ciCount": "{n} of 7 significant at {alpha}",
+  "ciYes": "Significant at ",
+  "ciNo": "Not significant at ",
+  "ciGroups": ["Reference model", "Standard error methods", "Changes to specification or sample"],
+  "ciLabel": "CI",
   "modelZero": "No change",
   "variants": {
    "main": ["Main model", "The main specification uses Newey–West standard errors with one quarterly lag."],
@@ -307,14 +321,14 @@
   "modelItems": [
    [
    "The sign holds",
-   "In all seven versions China’s relative growth is lower after 2018, between −10.6% and −13.7% a year."
+   "In all seven versions China’s relative growth is lower after 2018, between −10.6% and −13.7% a year. The first four rows share the same estimate but measure uncertainty differently."
   ],
    [
-   "Statistical significance varies",
-   "Three of the seven estimates have p-values below 0.05. The main estimate is one of the four above that threshold."
+   "What changes with the confidence level?",
+   "Six estimates are significant at 10%, three at 5% and none at 1%. The main estimate (p = 0.067) is significant only at 10%. The study retains 5% as its reference threshold."
   ]
   ],
-  "modelNote": "The design is retrospective: I chose the date knowing what happened afterwards. The result describes a difference between periods, not the effect of the tariffs.",
+  "modelNote": "Higher confidence levels widen the intervals. Estimates and p-values stay the same. The seven variants share data, so they are not independent tests.\n\nThe design is retrospective: I chose the date knowing what happened afterwards. The result describes a difference between periods, not the effect of the tariffs.",
   "datesHeading": "04   /   The date",
   "datesTitle": "The strongest signal points to 2018 even without a fixed date",
   "dates": [

@@ -37,8 +37,12 @@ const bn=(v:number)=>num(v);
 const evColor:Record<string,string>={trade:'s-red',tech:'s-ink',industry:'s-teal',shock:'s-gold'};
 const evs=t.events.map((e:any,k:number)=>({...e,k,x:x(idx(e.q)),y:yQ(quarters[idx(e.q)].share)}));
 
-// 03 forest plot: −25 % to +5 %
-const fx=(v:number)=>((v+25)/30*100).toFixed(2)+'%';
+// Fixed scale across all confidence levels. Bounds from R model output (DECISIONES.md).
+const fx=(v:number)=>((v+30)/40*100).toFixed(3)+'%';
+const levels=[90,95,99] as const;
+const counts=levels.map(level=>t.ciCount
+  .replace('{n}',String(data.variants.filter(v=>v.p<(100-level)/100).length))
+  .replace('{alpha}',pct(100-level,0)));
 const vlabel=(id:string)=>(t.variants as any)[id];
 
 // 04 break-date profile
@@ -105,13 +109,43 @@ const figSrc=(i:number)=>`/img/semis2/${locale}/${String(i+1).padStart(2,'0')}_$
 
 <section id="modelo"><small>{t.modelHeading}</small><h2>{t.modelTitle}</h2>
 <div class="split story"><div class="lead">{t.model.map(p=><p>{p}</p>)}</div>
-<figure class="chart"><figcaption>{t.modelCaption}</figcaption>
-<ol class="forest">{variants.map((v:any,k:number)=><li><button class={'vrow'+(k===0?' on':'')+(v.p<0.05?' sig':'')} aria-pressed={k===0?'true':'false'} data-k={k} data-desc={vlabel(v.id)[1]} data-sum={`${vlabel(v.id)[0]}: ${signed(v.est)} (${signed(v.lo)} ${en?'to':'a'} ${signed(v.hi)}) · p = ${num(v.p,3)}`}>
-<span class="vname">{vlabel(v.id)[0]}</span>
-<span class="vtrack" aria-hidden="true"><span class="zero" style={`left:${fx(0)}`}></span><span class="ci" style={`left:${fx(v.lo)};width:calc(${fx(v.hi)} - ${fx(v.lo)})`}></span><span class="pt" style={`left:${fx(v.est)}`}></span></span>
-<span class="vp">p = {num(v.p,3)}</span></button></li>)}</ol>
-<div class="vaxis" aria-hidden="true"><span></span><span class="ticks">{[-20,-10,0].map(v=><i style={`left:${fx(v)}`}>{v===0?'0':signed(v,0)}</i>)}</span><span></span></div>
-<output id="vinfo" aria-live="polite"><b>{vlabel('main')[0]}: {signed(variants[0].est)} ({signed(variants[0].lo)} {en?'to':'a'} {signed(variants[0].hi)}) · p = {num(variants[0].p,3)}</b><span>{vlabel('main')[1]}</span></output>
+<figure class="chart sensitivity">
+  <figcaption>{t.modelCaption}</figcaption>
+  <p class="note">{t.ciLegend}</p>
+  <div class="ci-controls" role="group" aria-label={t.confidence} hidden>
+    <span>{t.confidence}</span>
+    {levels.map((level,i)=><button type="button" aria-controls="ci-rows"
+      data-count={counts[i]} aria-pressed={level===95?'true':'false'}>{pct(level,0)}</button>)}
+  </div>
+  <p id="ci-count" role="status">{counts[1]}</p>
+  <ol class="forest" id="ci-rows">{data.variants.map((v,k)=>{
+    const label=vlabel(v.id)[0];
+    const group=[0,1,4].indexOf(k);
+    const views=levels.map(level=>{
+      const [lo,hi]=v.intervals[level];
+      const sig=v.p<(100-level)/100;
+      const interval=en ? level+'% CI' : t.ciLabel+' '+pct(level,0);
+      const status=(sig?t.ciYes:t.ciNo)+pct(100-level,0);
+      const summary=label+' · '+signed(v.est)+' · '+interval+' ('+signed(lo)+(en?' to ':' a ')+signed(hi)+')';
+      return {left:fx(lo),width:((hi-lo)/40*100).toFixed(3)+'%',sig,status,summary};
+    });
+    const initial=views[1];
+    return <li>
+      {group>=0&&<div class="ci-group">{t.ciGroups[group]}</div>}
+      <button type="button" class:list={['vrow',{on:k===0,sig:initial.sig}]} aria-pressed={k===0?'true':'false'}
+        data-views={JSON.stringify(views)} data-desc={vlabel(v.id)[1]}
+        aria-label={initial.summary+' · p = '+num(v.p,3)+' · '+initial.status}>
+        <span class="vname">{label}</span>
+        <span class="vtrack" aria-hidden="true"><span class="zero" style={{left:fx(0)}}></span>
+          <span class="ci" style={{left:initial.left,width:initial.width}}></span>
+          <span class="pt" style={{left:fx(v.est)}}></span>
+        </span>
+        <span class="vp">p = {num(v.p,3)}</span>
+      </button>
+    </li>
+  })}</ol>
+  <div class="vaxis" aria-hidden="true"><span></span><span class="ticks">{[-20,-10,0].map(v=><i style={{left:fx(v)}}>{v===0?'0':signed(v,0)}</i>)}</span><span></span></div>
+  <output id="vinfo" aria-live="polite"><b>{vlabel('main')[0]} · {signed(variants[0].est)} · {en?'95% CI':'IC 95 %'} ({signed(variants[0].intervals[95][0])} {en?'to':'a'} {signed(variants[0].intervals[95][1])})</b><strong>{t.ciNo}{pct(5,0)}</strong><span>{vlabel('main')[1]}</span></output>
 </figure><div class="more"><h3 class="others-title">{t.modelItemsTitle}</h3><dl class="others">{t.modelItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl><p class="note">{t.modelNote}</p></div></div>
 <div class="split research-detail">
   <div>

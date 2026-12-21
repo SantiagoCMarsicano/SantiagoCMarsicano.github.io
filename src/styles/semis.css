@@ -104,7 +104,7 @@
 .dots span.hit-dot{background:var(--teal);border-color:var(--teal)}
 #pinfo strong{font:26px Fraunces,Georgia,serif}
 @media(max-width:780px){.sticky-chart .story>.chart{position:static}}
-@media(max-width:600px){.vtrack .zero{top:0;bottom:0}.plot .phase{font-size:17px}.plot .ev .mlab{font-size:13px}.vrow{grid-template-columns:1fr 64px;row-gap:4px}.vrow .vtrack{grid-column:1/3;grid-row:2}.vaxis{grid-template-columns:1fr;padding:0 8px}.vaxis>span:not(.ticks){display:none}}
+@media(max-width:600px),(min-width:781px) and (max-width:1100px){.vtrack .zero{top:0;bottom:0}.plot .phase{font-size:17px}.plot .ev .mlab{font-size:13px}.vrow{grid-template-columns:1fr 64px;row-gap:4px}.vrow .vtrack{grid-column:1/3;grid-row:2}.vaxis{grid-template-columns:1fr;padding:0 8px}.vaxis>span:not(.ticks){display:none}}
 
 /* Semiconductores II: regional growth, break tests and research process */
 .research-detail {padding-top:30px;border-top:1px solid var(--line)}
@@ -141,4 +141,24 @@
   .research-detail .chart {padding:14px}
   .break-tests {font-size:14px}
   .break-tests th:first-child {width:40%}
+}
+
+/* Semiconductores II · intervalos de confianza */
+.sensitivity figcaption {font: 400 23px/1.14 Fraunces,Georgia,serif;color:var(--ink);text-wrap:balance}
+.ci-controls:not([hidden]) {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:18px;font-size:14px}
+.ci-controls span {margin-right:auto}
+.ci-controls button {padding:7px 10px}
+.sensitivity #ci-count {font-weight:bold;color:var(--teal);margin:9px 0;font-size:15px}
+.ci-group {border-top:1px solid var(--line);padding:10px 8px 4px;font-size:13px;font-weight:bold;color:var(--muted)}
+.vrow.sig .vp {font-weight:bold;text-decoration:underline;text-underline-offset:3px}
+.sensitivity .vrow.on {color:var(--ink);background:var(--paper);border-color:var(--line)}
+.sensitivity .vrow.on .vp {color:inherit}
+.sensitivity #vinfo {border-top:1px solid var(--line);padding-top:12px}
+.sensitivity #vinfo strong {color:var(--teal)}
+#modelo .more .note {white-space:pre-line}
+@media(max-width:1000px) and (min-width:781px),(max-width:470px){
+  .ci-controls span {flex-basis:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .sensitivity .ci {transition:left .2s,width .2s}
 }
