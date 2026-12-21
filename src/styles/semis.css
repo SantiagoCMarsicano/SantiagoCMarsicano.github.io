@@ -49,3 +49,15 @@
 .others dt{font-weight:bold;color:var(--ink);font-size:15px}.others dd{margin:2px 0 0;color:var(--muted);font-size:15px}
 .stack .depth{margin-top:20px}
 .hook{margin-top:22px}.hook p{margin:6px 0 8px}
+/* Story layout: lead and details on the left, chart on the right; on phones the chart follows the lead */
+.split.story{grid-template-rows:auto 1fr;row-gap:0}
+.story>.lead{grid-column:1;grid-row:1}.story>.more{grid-column:1;grid-row:2}
+.story>.chart,.story>.stack{grid-column:2;grid-row:1/3}
+@media(max-width:780px){.split.story{grid-template-columns:1fr;row-gap:18px}.story>.lead,.story>.more,.story>.chart,.story>.stack{grid-column:1;grid-row:auto}.story .more .others-title{margin-top:6px}}
+/* Highlighted event (A, B, C) */
+.plot .ev{cursor:pointer;outline:none}.plot .evhit{fill:transparent}.plot .evdot{fill:transparent}
+.plot .ev:hover .mlab,.plot .ev:focus-visible .mlab,.plot .ev.on .mlab{fill:var(--paper)}
+.plot .ev:hover .evdot,.plot .ev:focus-visible .evdot,.plot .ev.on .evdot{fill:var(--red)}
+.plot .ev.on .mark{stroke:var(--red);opacity:1;stroke-dasharray:none;stroke-width:1.5}
+.evbtn{border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:4px}.evbtn:hover,.evbtn.on{color:var(--red);text-decoration:underline}
+.events div{transition:background .2s,border-color .2s}.events div.on{border-left-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}

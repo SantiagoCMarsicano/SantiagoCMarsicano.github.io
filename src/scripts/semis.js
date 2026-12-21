@@ -18,3 +18,7 @@ function theme(dark){body.classList.toggle('dark',dark);$('theme').textContent=d
 let choice='auto';try{choice=localStorage.getItem('portfolio-theme')||'auto'}catch{}
 theme(choice==='dark'||(choice==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches));
 $('theme').onclick=()=>{const dark=!body.classList.contains('dark');theme(dark);try{localStorage.setItem('portfolio-theme',dark?'dark':'light')}catch{}};
+// A, B, C: highlight the event in the chart, the legend and the text
+const evEls=[...document.querySelectorAll('[data-ev]')];
+function event(k){const same=evEls.some(e=>e.dataset.ev===k&&e.classList.contains('on'));evEls.forEach(e=>e.classList.toggle('on',!same&&e.dataset.ev===k))}
+evEls.filter(e=>e.matches('.ev,.evbtn,.events div')).forEach(e=>{e.addEventListener('click',()=>event(e.dataset.ev));if(e.matches('.ev'))e.addEventListener('keydown',x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();event(e.dataset.ev)}})});
