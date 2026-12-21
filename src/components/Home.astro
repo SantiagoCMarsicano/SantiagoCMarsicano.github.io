@@ -1,4 +1,6 @@
 ---
+import Seo from './Seo.astro';
+import {seo} from '../i18n/seo';
 import { existsSync } from 'node:fs';
 const hasPhoto = existsSync('public/img/retrato.webp');
 import {home,projects} from '../i18n/home';
@@ -11,15 +13,9 @@ const mail='santiagocmarsicano@gmail.com';
 const linkedin='https://www.linkedin.com/in/santiago-castillo-marsicano/';
 const tools=[['PostgreSQL','postgresql.svg'],['Python','python.svg'],['R','r.svg'],['Power BI','indicadores.svg'],['Excel','planilla.svg']];
 ---
-<!doctype html><html lang={l}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Santiago Castillo Marsicano · {t[3]}</title><meta name="description" content={t[4]}/>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
-<link rel="canonical" href={new URL(l==='es'?'/':'/en/',Astro.site)}/>
-<link rel="alternate" hreflang="es" href={new URL('/',Astro.site)}/><link rel="alternate" hreflang="en" href={new URL('/en/',Astro.site)}/><link rel="alternate" hreflang="x-default" href={new URL('/',Astro.site)}/>
-<meta property="og:type" content="website"/><meta property="og:site_name" content="Santiago Castillo Marsicano"/>
-<meta property="og:title" content={'Santiago Castillo Marsicano · '+t[3]}/><meta property="og:description" content={t[4]}/>
-<meta property="og:url" content={new URL(l==='es'?'/':'/en/',Astro.site)}/><meta property="og:locale" content={l==='es'?'es_UY':'en_US'}/>
-<meta property="og:image" content={new URL('/img/og-'+l+'.png',Astro.site)}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
-<meta name="twitter:card" content="summary_large_image"/></head>
+<!doctype html><html lang={l}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><Seo locale={l} paths={{es:'/',en:'/en/'}} title={'Santiago Castillo Marsicano · '+t[3]}
+  description={seo[l].profile} image={'/img/og-'+l+'.png'} imageAlt={seo[l].cover} profiles={[git,linkedin]}/>
+</head>
 <body><main>
 <nav><div><a href="#bio">{t[0]}</a><a href="#projects">{t[1]}</a><a href="#contact">{t[2]}</a></div>
 <div><a class="lang" href={l==='es'?'/en/':'/'}>{l==='es'?'EN':'ES'}</a>

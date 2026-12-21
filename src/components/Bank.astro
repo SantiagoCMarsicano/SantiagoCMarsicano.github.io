@@ -1,4 +1,6 @@
 ---
+import Seo from './Seo.astro';
+import {seo} from '../i18n/seo';
 import BranchMap from "./BranchMap.astro";
 import '../styles/btyt.css';
 import content from '../i18n/btyt.json';
@@ -12,16 +14,8 @@ const t=content[locale];
 <html lang={locale}><head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>BTYT I · {t.title} 2026 | Santiago Castillo Marsicano</title>
-<meta name="description" content={t.introduction}/>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
-<link rel="canonical" href={new URL(en?'/en/btyt/':'/btyt/',Astro.site)}/>
-<link rel="alternate" hreflang="es" href={new URL('/btyt/',Astro.site)}/><link rel="alternate" hreflang="en" href={new URL('/en/btyt/',Astro.site)}/><link rel="alternate" hreflang="x-default" href={new URL('/btyt/',Astro.site)}/>
-<meta property="og:type" content="article"/><meta property="og:site_name" content="Santiago Castillo Marsicano"/>
-<meta property="og:title" content={`BTYT I · ${t.title} 2026`}/><meta property="og:description" content={t.introduction}/>
-<meta property="og:url" content={new URL(en?'/en/btyt/':'/btyt/',Astro.site)}/><meta property="og:locale" content={en?'en_US':'es_UY'}/>
-<meta property="og:image" content={new URL('/img/og-btyt-'+locale+'.png',Astro.site)}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
-<meta name="twitter:card" content="summary_large_image"/>
+<Seo locale={locale} paths={{es:'/btyt/',en:'/en/btyt/'}} title={`BTYT I · ${t.title} 2026`}
+  description={seo[locale].bank} image={'/img/og-btyt-'+locale+'.png'} imageAlt={seo[locale].bankCover}/>
 </head><body>
 <main id="inicio"><nav><a href={home}>{en?"Home":"Inicio"}</a><div class="controls links"><a href="#cifras">{t.results}</a> · <a href="#visor">{t.dashboards}</a> · <a href="#red">{en?"Map":"Mapa"}</a> · <a href="#perspectivas">{en?"Outlook":"Perspectivas"}</a> · <a href="#origen">{t.process}</a></div><div class="preferences"><a href={en?"/btyt/":"/en/btyt/"}>{en?"ES":"EN"}</a><button id="theme">{t.darkMode}</button></div></nav>
 <header>

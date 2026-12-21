@@ -33,4 +33,10 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-La compilación genera `dist/`. La vista previa es local. La publicación mediante GitHub Pages se configurará más adelante. Mantener `node_modules/`, `.astro/` y `dist/` fuera del historial.
+La compilación genera `dist/`. La vista previa es local. GitHub Actions publica en GitHub Pages al actualizar main. Mantener `node_modules/`, `.astro/` y `dist/` fuera del historial.
+
+## Buscadores y vistas previas
+
+Cada página usa `src/components/Seo.astro` con sus rutas en español e inglés. Al sumar un proyecto, agregar sus textos en `src/i18n/seo.ts` y una portada PNG de 1200 × 630 por idioma en `public/img/`. La portada personal declara un perfil y cada estudio identifica al autor.
+
+`search-files.mjs` genera el mapa del sitio y las instrucciones para rastreadores al compilar. Comprobar con `npm.cmd run build` y `npm.cmd run preview` que las rutas de `/sitemap.xml` coincidan con las URL canónicas y que `/robots.txt` apunte al mapa. Si se cambia el dominio, actualizar `site` en `astro.config.mjs` y verificar la nueva propiedad en Search Console.

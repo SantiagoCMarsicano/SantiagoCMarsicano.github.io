@@ -1,0 +1,63 @@
+---
+interface Props {
+  locale: 'es' | 'en';
+  paths: { es: string; en: string };
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  profiles?: string[];
+}
+const {locale, paths, title, description, image, imageAlt, profiles} = Astro.props;
+const en = locale === 'en';
+const name = 'Santiago Castillo Marsicano';
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const url = absolute(paths[locale]);
+const preview = absolute(image);
+const person = {
+  '@type': 'Person',
+  '@id': absolute('/#person'),
+  name,
+  url: absolute(en ? '/en/' : '/'),
+  ...(profiles && {
+    sameAs: profiles,
+    jobTitle: en ? ['Economist', 'Sociologist'] : ['Economista', 'Sociólogo'],
+    alumniOf: {'@type':'CollegeOrUniversity', name:'Universidad de la República'},
+    knowsAbout: en ? ['Data analysis','Economic and social research','Business intelligence']
+                   : ['Análisis de datos','Investigación económica y social','Inteligencia de negocios']
+  })
+};
+const graph = {
+  '@context': 'https://schema.org',
+  '@type': profiles ? 'ProfilePage' : 'Article',
+  '@id': url + '#page',
+  name: title, url, description, inLanguage: locale, image: preview,
+  ...(profiles ? {mainEntity: person} : {headline: title, author: person, mainEntityOfPage: url})
+};
+---
+<title>{profiles ? title : title + ' | ' + name}</title>
+<meta name="description" content={description}/>
+<meta name="author" content={name}/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="canonical" href={url}/>
+<link rel="alternate" hreflang="es" href={absolute(paths.es)}/>
+<link rel="alternate" hreflang="en" href={absolute(paths.en)}/>
+<link rel="alternate" hreflang="x-default" href={absolute(paths.es)}/>
+<meta property="og:type" content={profiles ? 'website' : 'article'}/>
+<meta property="og:site_name" content={name}/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/>
+<meta property="og:url" content={url}/>
+<meta property="og:locale" content={en ? 'en_US' : 'es_UY'}/>
+<meta property="og:locale:alternate" content={en ? 'es_UY' : 'en_US'}/>
+<meta property="og:image" content={preview}/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content={imageAlt}/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content={title}/>
+<meta name="twitter:description" content={description}/>
+<meta name="twitter:image" content={preview}/>
+<meta name="twitter:image:alt" content={imageAlt}/>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')}></script>

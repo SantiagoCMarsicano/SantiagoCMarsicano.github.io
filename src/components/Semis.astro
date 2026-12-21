@@ -1,4 +1,6 @@
 ---
+import Seo from './Seo.astro';
+import {seo} from '../i18n/seo';
 import '../styles/btyt.css';
 import '../styles/semis.css';
 import content from '../i18n/semis1.json';
@@ -64,16 +66,8 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 <html lang={locale}><head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>{t.metaTitle} | Santiago Castillo Marsicano</title>
-<meta name="description" content={t.intro}/>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
-<link rel="canonical" href={new URL(t.slug,Astro.site)}/>
-<link rel="alternate" hreflang="es" href={new URL(content.es.slug,Astro.site)}/><link rel="alternate" hreflang="en" href={new URL(content.en.slug,Astro.site)}/><link rel="alternate" hreflang="x-default" href={new URL(content.es.slug,Astro.site)}/>
-<meta property="og:type" content="article"/><meta property="og:site_name" content="Santiago Castillo Marsicano"/>
-<meta property="og:title" content={t.metaTitle}/><meta property="og:description" content={t.intro}/>
-<meta property="og:url" content={new URL(t.slug,Astro.site)}/><meta property="og:locale" content={en?'en_US':'es_UY'}/>
-<meta property="og:image" content={new URL('/img/og-semis1-'+locale+'.png',Astro.site)}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
-<meta name="twitter:card" content="summary_large_image"/>
+<Seo locale={locale} paths={{es:content.es.slug,en:content.en.slug}} title={t.metaTitle}
+  description={seo[locale].chips} image={'/img/og-semis1-'+locale+'.png'} imageAlt={seo[locale].chipsCover}/>
 </head><body class="semis" data-unit={t.unitBn} data-prev={t.vsPrev} data-dark={t.darkMode} data-light={t.lightMode} data-zoom={t.zoom} data-fit={t.fit}>
 <main id="inicio">
 <nav><a href={home}>{t.home}</a><div class="controls links"><a href="#mercado">{t.navResults}</a> · <a href="#alcance">{t.navScope}</a> · <a href="#proceso">{t.navProcess}</a></div><div class="preferences"><a href={other}>{en?'ES':'EN'}</a><button id="theme">{t.darkMode}</button></div></nav>
