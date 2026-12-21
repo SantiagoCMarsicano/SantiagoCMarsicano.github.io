@@ -8,43 +8,46 @@ const labels: Record<string,string[]> = {
  'Cerro Largo':['Cerro','Largo'], 'Treinta y Tres':['Treinta','y Tres'],
  'San José':['San','José']
 };
-const metrics = ['net','clients','cost'] as const;
+const metrics = ['net','clients','cost','eff'] as const;
 type Metric = typeof metrics[number];
-const titles = en ? {net:'Net income',clients:'Active customers',cost:'Operating costs'} :
- {net:'Resultado neto',clients:'Clientes activos',cost:'Costos operativos'};
-const periods = {net:'2021–2026 · USD M',cost:'2021–2026 · USD M',clients:en?'Dec 2026':'Dic. 2026'};
-const fmt = (v:number,m:Metric) => v.toLocaleString(en?'en-US':'es-UY',{minimumFractionDigits:m==='clients'?0:1,maximumFractionDigits:m==='clients'?0:1});
-const network = departments.map(d => {
+const titles = en ? {net:'Net income',clients:'Active customers',cost:'Operating costs',eff:'Cost-to-income'} :
+ {net:'Resultado neto',clients:'Clientes activos',cost:'Costos operativos',eff:'Costos / ingresos'};
+const periods = {net:'2021–2026 · USD M',cost:'2021–2026 · USD M',clients:en?'Dec 2026':'Dic. 2026',eff:'2021–2026 · %'};
+const fmt = (v:number,m:Metric) => v.toLocaleString(en?'en-US':'es-UY',{minimumFractionDigits:m==='clients'?0:1,maximumFractionDigits:m==='clients'?0:1})+(m==='eff'?(en?'%':'\u00a0%'):'');
+const network = departments.map(d0 => {
+ const d = {...d0,branches:d0.branches.map(b=>({...b,eff:100*b.cost/b.rev}))};
  const gains = d.branches.filter(b=> b.net>0).length;
  const sum = (m:Metric) => d.branches.reduce((n,b)=>n+b[m],0);
- const total = {net:sum('net'),cost:sum('cost'),clients:sum('clients')};
+ const total = {net:sum('net'),cost:sum('cost'),clients:sum('clients'),eff:100*sum('cost')/sum('rev' as Metric)};
  const level = (value:number,low:number,high:number) => value<low?'low':value<high?'mid':'high';
- const colors = {net:gains===0?'loss':gains===d.branches.length?'gain':'mixed',clients:level(total.clients,1500,5000),cost:level(total.cost,50,150)};
+ const colors = {net:gains===0?'loss':gains===d.branches.length?'gain':'mixed',clients:level(total.clients,1500,5000),cost:level(total.cost,50,150),eff:total.eff<50?'gain':total.eff<100?'mixed':'loss'};
  return {...d,total,colors};
 });
 const max = (m:Metric) => Math.max(...network.flatMap(d=>d.branches.map(b=>Math.abs(b[m]))));
-const limits = {net:max('net'),clients:max('clients'),cost:max('cost')};
+const limits = {net:max('net'),clients:max('clients'),cost:max('cost'),eff:max('eff')};
 const legend = {
  net:en ? ['Profits only','Mixed results','Losses only'] : ['Solo ganancias','Resultados mixtos','Solo pérdidas'],
  clients:['< '+fmt(1500,'clients'),fmt(1500,'clients')+' – '+fmt(4999,'clients'),'≥ '+fmt(5000,'clients')],
- cost:['< 50',en?'50 to under 150':'50 a menos de 150','≥ 150']
+ cost:['< 50',en?'50 to under 150':'50 a menos de 150','≥ 150'],
+ eff:en?['Under 50%','50% to under 100%','100% or more']:['Menos del 50 %','50 % a menos del 100 %','100 % o más']
 };
 ---
 <section id="red" aria-labelledby="map-title">
  <small>04 &nbsp; / &nbsp; {en?'Branch network':'Red de sucursales'} · 2021–2026</small>
  <h2 id="map-title">{en?'How do departments compare?':'¿Cómo se distribuye la actividad del banco?'}</h2>
  <p>{en?'30 of 37 branches turned a profit. Select a department to compare branches.':'30 de las 37 sucursales dieron ganancias. Elegí un departamento para comparar sus sucursales.'}</p>
+ <p>{en?'Efficiency does not follow size. Montevideo Centro, the branch with the highest revenue, spent 90% of it on operating costs; Cerro Chato spent 18%. In Fray Bentos, costs were almost twice its revenue.':'La eficiencia no depende del tamaño. Montevideo Centro, la sucursal con más ingresos, destinó el 90 % a costos operativos; Cerro Chato, el 18 %. En Fray Bentos, los costos casi duplicaron los ingresos.'}</p>
  <div class="switcher" role="group" aria-label={en?'Map indicator':'Indicador del mapa'}>
   {metrics.map(m=><button data-metric={m} aria-pressed={String(m==='net')}>{titles[m]}</button>)}
  </div>
  <div class="atlas">
   <div class="sheet">
    {metrics.map(m=><div data-view={m} hidden={m!=='net'}>
-    <div class="key">{legend[m].map((label,i)=><span><i class={(m==='net'?['gain','mixed','loss']:['low','mid','high'])[i]}></i>{label}</span>)}</div>
+    <div class="key">{legend[m].map((label,i)=><span><i class={(m==='net'||m==='eff'?['gain','mixed','loss']:['low','mid','high'])[i]}></i>{label}</span>)}</div>
     <div class="caption-map">{m==='net'?(en?'Branch results · 2021–2026':'Resultados por sucursal · 2021–2026'):titles[m]+' · '+periods[m]}</div>
    </div>)}
    <svg viewBox="0 0 430 478" aria-hidden="true">
-    {network.map(d=><g class={d.colors.net} data-net={d.colors.net} data-cost={d.colors.cost} data-clients={d.colors.clients} data-dept={d.name} data-active={String(d.name===initial)}>
+    {network.map(d=><g class={d.colors.net} data-net={d.colors.net} data-cost={d.colors.cost} data-clients={d.colors.clients} data-eff={d.colors.eff} data-dept={d.name} data-active={String(d.name===initial)}>
      <title>{d.name}</title><path d={d.path}/>
      {d.name==='Maldonado' ? <>
       <path class="leader" d="M278 421 L303 452 H323"/>
@@ -67,17 +70,17 @@ const legend = {
       <dt>{titles[m]}<span>{periods[m]}</span></dt><dd>{fmt(d.total[m],m)}</dd>
      </div>)}</dl>
      {metrics.map(m=><div data-view={m} hidden={m!=='net'}>
-      <div class="unit">{titles[m]} {en?'by branch':'por sucursal'}{m==='clients'?'':' · USD M'}</div>
+      <div class="unit">{titles[m]} {en?'by branch':'por sucursal'}{m==='clients'?'':m==='eff'?' · %':' · USD M'}</div>
       {[...d.branches].sort((a,b)=>b[m]-a[m]).map(b=><div class="entry">
-       <div>{b.name} <strong class:list={{negative:b[m]<0}}>{fmt(b[m],m)}</strong></div>
-       <div class:list={['axis',{single:m!=='net'}]}><div class:list={{negative:b[m]<0}} style={`width:${Math.abs(b[m])*(m==='net'?50:100)/limits[m]}%`}></div></div>
+       <div>{b.name} <strong class:list={{negative:b[m]<0||(m==='eff'&&b[m]>=100)}}>{fmt(b[m],m)}</strong></div>
+       <div class:list={['axis',{single:m!=='net'}]}><div class:list={{negative:b[m]<0,over:m==='eff'&&b[m]>=100}} style={`width:${Math.abs(b[m])*(m==='net'?50:100)/limits[m]}%`}></div></div>
       </div>)}
      </div>)}
     </div>)}
    </div>
   </div>
  </div>
- <p class="credit">{en?'Active customers are counted once at their primary branch in December 2026. Net income and operating costs are cumulative, in USD millions. Totals are calculated before rounding.':'Cada cliente activo se cuenta una vez en su sucursal de referencia en diciembre de 2026. El resultado neto y los costos operativos se acumulan en millones de USD. Los totales se calculan antes de redondear.'}</p>
+ <p class="credit">{en?'Active customers are counted once at their primary branch in December 2026. Net income and operating costs are cumulative, in USD millions. Cost-to-income divides cumulative operating costs by cumulative revenue and excludes credit losses. Totals are calculated before rounding.':'Cada cliente activo se cuenta una vez en su sucursal de referencia en diciembre de 2026. El resultado neto y los costos operativos se acumulan en millones de USD. Costos / ingresos divide los costos operativos acumulados entre los ingresos acumulados y no incluye las pérdidas crediticias. Los totales se calculan antes de redondear.'}</p>
  <p class="credit">{en?'Synthetic data':'Datos sintéticos'} ·
  <a href={source+'powerbi/BTYT_Banking_Analytics.pbix'}>Power BI</a> ·
  <a href={source+'scripts/sql/views/08_usd_reporting_views.sql'}>{en?'Exchange rates':'Tipos de cambio'}</a> ·
@@ -145,7 +148,7 @@ dl div{border-bottom:1px solid var(--line);display:flex;align-items:center;justi
 dl [data-current=true]{color:var(--teal);background:color-mix(in srgb,var(--teal) 8%,var(--panel));font-weight:bold}
 dt span{font-weight:400;display:block;color:var(--muted);font-size:12px}
 dd{margin:0;font-size:21px;font-variant-numeric:tabular-nums}
-.axis.single:after{display:none}.axis.single div{left:0}
+.axis.single:after{display:none}.axis.single div{left:0}.axis.single .over{background:var(--red)}
 .entry{margin-top:9px}
-@media(max-width:760px){.switcher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:clamp(12px,3.3vw,14px)}.switcher button{padding:6px 8px}.reader{font-size:15px}}
+@media(max-width:760px){.switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:clamp(12px,3.3vw,14px)}.switcher button{padding:6px 8px}.reader{font-size:15px}}
 </style>

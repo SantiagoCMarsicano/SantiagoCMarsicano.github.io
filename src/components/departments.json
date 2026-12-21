@@ -9,7 +9,8 @@
         "name": "Artigas",
         "net": 15.859855,
         "cost": 30.096934,
-        "clients": 1024
+        "clients": 1024,
+        "rev": 53.250998
       }
     ]
   },
@@ -23,25 +24,29 @@
         "name": "Pando",
         "net": 40.895091,
         "cost": 44.279667,
-        "clients": 3193
+        "clients": 3193,
+        "rev": 100.744894
       },
       {
         "name": "Las Piedras",
         "net": 36.63739,
         "cost": 46.577035,
-        "clients": 3024
+        "clients": 3024,
+        "rev": 97.158546
       },
       {
         "name": "Ciudad de la Costa",
         "net": 36.302579,
         "cost": 14.981841,
-        "clients": 2444
+        "clients": 2444,
+        "rev": 63.780597
       },
       {
         "name": "Canelones",
         "net": 11.322426,
         "cost": 67.069531,
-        "clients": 2949
+        "clients": 2949,
+        "rev": 86.92532
       }
     ]
   },
@@ -55,19 +60,22 @@
         "name": "Melo",
         "net": 34.032622,
         "cost": 77.850433,
-        "clients": 1915
+        "clients": 1915,
+        "rev": 126.128874
       },
       {
         "name": "Aceguá",
         "net": 30.757125,
         "cost": 22.862713,
-        "clients": 1138
+        "clients": 1138,
+        "rev": 65.688472
       },
       {
         "name": "Río Branco",
         "net": 18.384234,
         "cost": 17.68982,
-        "clients": 1307
+        "clients": 1307,
+        "rev": 43.952806
       }
     ]
   },
@@ -81,7 +89,8 @@
         "name": "Colonia del Sacramento",
         "net": 32.795084,
         "cost": 30.011742,
-        "clients": 2176
+        "clients": 2176,
+        "rev": 75.101426
       }
     ]
   },
@@ -95,7 +104,8 @@
         "name": "Durazno",
         "net": 25.826559,
         "cost": 39.109526,
-        "clients": 1241
+        "clients": 1241,
+        "rev": 75.119794
       }
     ]
   },
@@ -109,7 +119,8 @@
         "name": "Trinidad",
         "net": 6.092624,
         "cost": 36.798778,
-        "clients": 545
+        "clients": 545,
+        "rev": 47.306197
       }
     ]
   },
@@ -123,7 +134,8 @@
         "name": "Florida",
         "net": 9.460594,
         "cost": 44.77863,
-        "clients": 1032
+        "clients": 1032,
+        "rev": 59.491213
       }
     ]
   },
@@ -137,13 +149,15 @@
         "name": "José Pedro Varela",
         "net": -9.128714,
         "cost": 65.027433,
-        "clients": 1343
+        "clients": 1343,
+        "rev": 59.352518
       },
       {
         "name": "Minas",
         "net": -21.705515,
         "cost": 86.680497,
-        "clients": 1231
+        "clients": 1231,
+        "rev": 68.347266
       }
     ]
   },
@@ -157,19 +171,22 @@
         "name": "Piriápolis",
         "net": 32.102496,
         "cost": 29.139681,
-        "clients": 1458
+        "clients": 1458,
+        "rev": 74.418115
       },
       {
         "name": "Punta del Este",
         "net": 31.58533,
         "cost": 38.479616,
-        "clients": 1494
+        "clients": 1494,
+        "rev": 82.121734
       },
       {
         "name": "Maldonado",
         "net": -37.182153,
         "cost": 124.152027,
-        "clients": 1822
+        "clients": 1822,
+        "rev": 91.76707
       }
     ]
   },
@@ -183,31 +200,36 @@
         "name": "Carrasco",
         "net": 47.673793,
         "cost": 19.695091,
-        "clients": 3844
+        "clients": 3844,
+        "rev": 84.291048
       },
       {
         "name": "Prado",
         "net": 39.764333,
         "cost": 29.898304,
-        "clients": 4082
+        "clients": 4082,
+        "rev": 84.560202
       },
       {
         "name": "Colón",
         "net": 36.146221,
         "cost": 16.985503,
-        "clients": 2560
+        "clients": 2560,
+        "rev": 65.844754
       },
       {
         "name": "Montevideo Centro",
         "net": 7.652114,
         "cost": 161.754752,
-        "clients": 6445
+        "clients": 6445,
+        "rev": 179.34204
       },
       {
         "name": "WTC",
         "net": 6.337511,
         "cost": 109.356345,
-        "clients": 5484
+        "clients": 5484,
+        "rev": 124.894103
       }
     ]
   },
@@ -221,7 +243,8 @@
         "name": "Paysandú",
         "net": -20.586107,
         "cost": 74.831249,
-        "clients": 1412
+        "clients": 1412,
+        "rev": 57.557058
       }
     ]
   },
@@ -235,7 +258,8 @@
         "name": "Rivera",
         "net": -24.463644,
         "cost": 100.881673,
-        "clients": 1913
+        "clients": 1913,
+        "rev": 79.848699
       }
     ]
   },
@@ -249,19 +273,22 @@
         "name": "Chuy",
         "net": 36.758245,
         "cost": 23.398302,
-        "clients": 1115
+        "clients": 1115,
+        "rev": 73.476674
       },
       {
         "name": "La Paloma",
         "net": 33.955713,
         "cost": 12.762509,
-        "clients": 921
+        "clients": 921,
+        "rev": 58.899032
       },
       {
         "name": "Rocha",
         "net": -4.002648,
         "cost": 78.039383,
-        "clients": 1307
+        "clients": 1307,
+        "rev": 77.383102
       }
     ]
   },
@@ -275,7 +302,8 @@
         "name": "Fray Bentos",
         "net": -50.463401,
         "cost": 98.209477,
-        "clients": 766
+        "clients": 766,
+        "rev": 50.267188
       }
     ]
   },
@@ -289,7 +317,8 @@
         "name": "Salto",
         "net": 15.990672,
         "cost": 24.275783,
-        "clients": 1727
+        "clients": 1727,
+        "rev": 47.570018
       }
     ]
   },
@@ -303,7 +332,8 @@
         "name": "San José de Mayo",
         "net": 29.862588,
         "cost": 40.3615,
-        "clients": 1651
+        "clients": 1651,
+        "rev": 82.578218
       }
     ]
   },
@@ -317,7 +347,8 @@
         "name": "Mercedes",
         "net": 17.755513,
         "cost": 35.55454,
-        "clients": 1279
+        "clients": 1279,
+        "rev": 61.447825
       }
     ]
   },
@@ -331,7 +362,8 @@
         "name": "Tacuarembó",
         "net": 14.623684,
         "cost": 60.087638,
-        "clients": 1709
+        "clients": 1709,
+        "rev": 82.146174
       }
     ]
   },
@@ -345,31 +377,36 @@
         "name": "Cerro Chato",
         "net": 45.241828,
         "cost": 13.47723,
-        "clients": 921
+        "clients": 921,
+        "rev": 74.073114
       },
       {
         "name": "Vergara",
         "net": 41.050346,
         "cost": 21.209534,
-        "clients": 1127
+        "clients": 1127,
+        "rev": 75.774437
       },
       {
         "name": "La Charqueada",
         "net": 41.176588,
         "cost": 15.215432,
-        "clients": 1005
+        "clients": 1005,
+        "rev": 70.019901
       },
       {
         "name": "Santa Clara de Olimar",
         "net": 36.097348,
         "cost": 21.614341,
-        "clients": 966
+        "clients": 966,
+        "rev": 70.26974
       },
       {
         "name": "Treinta y Tres",
         "net": 14.074427,
         "cost": 91.222294,
-        "clients": 1723
+        "clients": 1723,
+        "rev": 113.335466
       }
     ]
   }
