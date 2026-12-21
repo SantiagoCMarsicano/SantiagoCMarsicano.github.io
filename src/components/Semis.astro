@@ -32,7 +32,7 @@ const marks=[2017,2020,2023].map((yr,k)=>({x:x(years.indexOf(yr)),l:'ABC'[k]}));
 const salesPts=world.map((v:number,i:number)=>({x:x(i),y:yS(v),yr:years[i],v,ch:i?(v/world[i-1]-1)*100:null}));
 
 // 02 Regional shares
-const yR=scale(0,80);
+const yR=scale(0,70);
 const total=world;
 const share=(arr:number[])=>arr.map((v,i)=>v/total[i]*100);
 const blocs=[
@@ -41,9 +41,9 @@ const blocs=[
 const four=[
  {key:'Asia Pacific',vals:share(regions['Asia Pacific']),cls:'s-ink'},
  {key:'Americas',vals:share(regions['Americas']),cls:'s-teal'},
- {key:'Japan',vals:share(regions['Japan']),cls:'s-red dash'},
+ {key:'Japan',vals:share(regions['Japan']),cls:'s-gold'},
  {key:'Europe',vals:share(regions['Europe']),cls:'s-red'}];
-const lines=(set:any[])=>spread(set.map(s=>({...s,d:path(s.vals,yR),y:yR(s.vals.at(-1))-8})),42,262);
+const lines=(set:any[])=>spread(set.map(s=>({...s,d:path(s.vals,yR),y:yR(s.vals.at(-1))-8})),46,262);
 
 // 03 Slope chart of revenue shares
 const order=['NVIDIA','TSMC','Intel','ASML','AMD'];
@@ -111,10 +111,11 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 <figure class="chart"><div class="controls" role="group" aria-label={t.groupLabel}><button id="blocs" aria-pressed="false">{t.twoBlocs}</button><button id="four" aria-pressed="true">{t.fourRegions}</button></div>
 <figcaption>{t.regionsCaption}</figcaption>
 <svg class="plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.regionsTitle}>
-{[0,20,40,60,80].map(v=><g><path class="grid" d={`M${L} ${yR(v)}H${W-R+6}`}/><text class="tick" x={L-8} y={yR(v)+4} text-anchor="end">{v}</text></g>)}
+{[0,10,20,30,40,50,60,70].map(v=><g><path class="grid" d={`M${L} ${yR(v)}H${W-R+6}`}/><text class="tick" x={L-8} y={yR(v)+4} text-anchor="end">{v}</text></g>)}
 {years.map((yr:number,i:number)=>i%5===0&&<text class="tick" x={x(i)} y={H-B+20} text-anchor="middle">{yr}</text>)}
 {[['blocs',lines(blocs),true],['four',lines(four),false]].map(([id,set,hide]:any)=><g id={'g-'+id} class="set" hidden={hide}>
 {set.map((s:any)=><g><path class={s.cls} d={s.d}/><circle class={'end '+s.cls} cx={x(0)} cy={yR(s.vals[0])} r="3.5"/><circle class={'end '+s.cls} cx={x(years.length-1)} cy={yR(s.vals.at(-1))} r="3.5"/>
+{Math.abs(s.y+8-yR(s.vals.at(-1)))>4&&<path class="leader" d={`M${x(years.length-1)+4} ${yR(s.vals.at(-1))}L${x(years.length-1)+10} ${s.y}`}/>}
 <text class="lab" x={x(years.length-1)+12} y={s.y+4}><tspan class="name">{t.regionNames[s.key as keyof typeof t.regionNames]}</tspan><tspan x={x(years.length-1)+12} dy="1.15em">{pct(s.vals.at(-1))}</tspan></text></g>)}</g>)}
 </svg>
 <p class="note">{t.regionsNote}</p>
