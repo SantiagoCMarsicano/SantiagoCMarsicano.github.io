@@ -54,7 +54,7 @@ const t=content[locale];
 <BranchMap locale={locale} />
 <section id="perspectivas"><small>{t.outlookHeading}</small><h2>{t.outlookTitle}</h2>
 <p>{t.outlookIntro}</p>
-<ol class="outlook">{t.outlook.map(([area,issue,decision])=><li><h3>{area}</h3><p>{issue}</p><p><strong>{t.decision}</strong> · {decision}</p></li>)}</ol>
+<ol class="outlook">{t.outlook.map(([area,issue,decision],i)=><li><h3>{area}</h3><p>{issue}</p><p><strong>{t.decision}</strong> · {decision}</p>{i===3&&<a href="#visor" data-tab="3">{t.clientsLink}</a>}</li>)}</ol>
 <div class="next"><small>{t.nextTag}</small><h3>{t.nextQuestion}</h3><p>{t.nextText}</p></div>
 </section>
 <section id="origen"><small>{t.processHeading}</small><h2>{t.processTitle}</h2>

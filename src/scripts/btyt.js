@@ -257,3 +257,4 @@ values.forEach((v,i)=>{
 });pick(selected)
 }
 $('annual').onchange=annualChart;annualChart()
+document.querySelectorAll('a[data-tab]').forEach(a=>a.addEventListener('click',()=>show(+a.dataset.tab)));
