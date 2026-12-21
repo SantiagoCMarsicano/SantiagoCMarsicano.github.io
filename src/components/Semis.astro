@@ -61,6 +61,7 @@ const ratios=order.map(f=>({f,r:firms[f].cap2025/firms[f]['2025'],cap:firms[f].c
 const maxR=Math.ceil(ratios[0].r);
 const figs=t.figureNames.map((n:string,i:number)=>{const id=String(i+1).padStart(2,'0');return {n,id}});
 const files=['global_semiconductor_sales','regional_semiconductor_sales','regional_market_share','regional_growth_index','regional_market_share_comparison','semiconductors_smartphones_gaming_index','scatter_semiconductors_related_markets','company_revenue_index','company_revenues_2011_2025','company_revenue_share','market_cap_2025','market_cap_vs_revenue'];
+import '../styles/motion.css';
 ---
 <!doctype html>
 <html lang={locale}><head>

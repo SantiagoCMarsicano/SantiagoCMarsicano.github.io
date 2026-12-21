@@ -54,6 +54,7 @@ const yT=(v:number)=>DT+(DH-DT-DB)*(1-v/2.4);
 // R figures
 const figFiles=['phase3/fig01_global_market','phase3/fig02_regional_shares','phase3/fig03_china_relative_position','phase3/fig04_growth_decomposition','phase3/fig05_intervention_estimates','phase3/fig06_date_sensitivity','phase3/fig07a_scenario_paths','phase3/fig07b_scenario_final_shares','phase4/fig01_integration_inspection','phase4/fig01_engle_granger_diagnostics'];
 const figSrc=(i:number)=>`/img/semis2/${locale}/${String(i+1).padStart(2,'0')}_${figFiles[i].split('/')[1]}.webp`;
+import '../styles/motion.css';
 ---
 <!doctype html>
 <html lang={locale}><head>

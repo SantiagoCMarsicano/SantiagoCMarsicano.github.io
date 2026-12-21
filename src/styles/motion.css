@@ -1,0 +1,10 @@
+/* Respect the operating system's reduced-motion setting across all pages. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .card:is(:hover, :focus-visible) img { transform: none; }
+  .card:hover svg { translate: none; }
+}

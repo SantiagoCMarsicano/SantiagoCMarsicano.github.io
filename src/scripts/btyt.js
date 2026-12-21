@@ -134,7 +134,7 @@ function panel(o){
  box.innerHTML='<h4>'+o.title+'</h4>'+(o.opts?'<div class="controls" role="group">'+o.opts.map(([k,t])=>'<button data-k="'+k+'" aria-pressed="'+(k===o.key)+'">'+t+'</button>').join('')+'</div>':'')+'<p class="note" id="panelcap">'+o.cap+'</p>'+o.body+(o.find||[]).map(p=>'<p>'+p+'</p>').join('')+(o.links?goLinks(o.links):'')+(o.notes||[]).map(p=>'<p class="note">'+p+'</p>').join('');
  const old=$('reading').querySelector('.depth');old?old.replaceWith(box):$('reading').append(box);
  box.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>o.redraw(b.dataset.k));
- box.querySelectorAll('button[data-go]').forEach(b=>b.onclick=()=>{show(+b.dataset.go);$('tabs').scrollIntoView({behavior:'smooth',block:'start'})});
+ box.querySelectorAll('button[data-go]').forEach(b=>b.onclick=()=>{show(+b.dataset.go);$('tabs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 }
 const tbl=(head,rows,min)=>'<div class="scroll"><table aria-describedby="panelcap"'+(min?' style="min-width:'+min+'px"':'')+'><thead><tr>'+head.map((h,i)=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
 

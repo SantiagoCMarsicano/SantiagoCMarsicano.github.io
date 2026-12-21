@@ -9,6 +9,7 @@ const {locale}=Astro.props;
 const en=locale==='en';
 const home=en?'/en/':'/';
 const t=content[locale];
+import '../styles/motion.css';
 ---
 <!doctype html>
 <html lang={locale}><head>

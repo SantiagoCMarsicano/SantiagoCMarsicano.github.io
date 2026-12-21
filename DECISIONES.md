@@ -1,6 +1,6 @@
 # Portafolio de Santiago Castillo Marsicano
 
-**21 de diciembre de 2026 · Fase 4 · Primera versión de BTYT I**
+**21 de diciembre de 2026 · Auditoría de cierre de la versión inicial**
 
 Este documento registra las decisiones de Santiago. Las pautas de trabajo para asistentes están en [AGENTS.md](AGENTS.md).
 
@@ -37,14 +37,14 @@ La propuesta D combina el encabezado de la B con la tipografía y la numeración
 
 ## Proyectos y fuentes
 
-BTYT I abre su memoria anual. Las otras tarjetas abren recursos externos. Sustituir cada enlace por la página bilingüe correspondiente cuando esté lista. Mantener el informe y el repositorio accesibles desde cada ficha.
+Las cuatro tarjetas de proyectos terminados abren sus páginas bilingües internas. Mantener el informe y el repositorio accesibles desde cada ficha.
 
 | Orden | Portada y fuente | Criterio editorial |
 |---|---|---|
 | 01 | [BTYT I](https://github.com/SantiagoCMarsicano/btyt-banking-analytics) | Logo del banco ficticio. Explicitar el uso de datos sintéticos. Reservar el nombre completo para la ficha. |
 | 02 | [Semiconductores I](https://github.com/SantiagoCMarsicano/semiconductor-analysis) | Chip de la portada del informe. Mostrar ventas por región y evolución empresarial. La figura 10 quedó corregida con el script bilingüe de R. |
 | 03 | [Semiconductores II](https://github.com/SantiagoCMarsicano/semiconductor-trade-policy-analysis) | Foto de portada con ambas banderas. Presentar la evidencia sobre 2018 y su incertidumbre, sin inferir causalidad. |
-| 04 | [La relación con el saber en disputa: Experiencias de teletrabajo en FCS](https://www.colibri.udelar.edu.uy/jspui/handle/20.500.12008/46128) | Conservar el título original en español y la imagen de aula en la maqueta. Confirmar su permiso de reutilización o reemplazarla antes de publicar. |
+| 04 | [La relación con el saber en disputa: Experiencias de teletrabajo en FCS](https://www.colibri.udelar.edu.uy/jspui/handle/20.500.12008/46128) | Conservar el título original en español. Santiago decide mantener por ahora la imagen de aula; su permiso de reutilización sigue sin verificar. |
 
 Cada ficha debe ofrecer una pregunta, un hallazgo verificable, una visualización y una interpretación breve. Indicar fuente, período, unidad, denominador y limitaciones cuando corresponda. Dejar la implementación extensa en GitHub. Admitir una salida SQL breve si aclara una decisión analítica.
 
@@ -52,7 +52,7 @@ Cada ficha debe ofrecer una pregunta, un hallazgo verificable, una visualizació
 
 La memoria abre con resultados, compara UYU y USD y distingue exposición en mora de cantidad de préstamos. El deterioro de 2026 se conserva como caso de análisis. Una nota explica la concentración de impagos al final de la simulación. Su incidencia sigue sin cuantificarse. Revisarla antes de modelar el riesgo en BTYT II.
 
-Las rutas `/btyt/` y `/en/btyt/` comparten el componente Bank, con textos en español e inglés y capturas en español. Los gráficos web usan datos de la consulta SQL anual. El visor de siete páginas permite ampliar capturas. La integración de Power BI en vivo, el mapa y el gráfico de cascada siguen pendientes. La sección del proceso explica Python, PostgreSQL y Power BI. Excel es una ampliación prevista.
+Las rutas `/btyt/` y `/en/btyt/` comparten el componente Bank, con textos en español e inglés y capturas en español. Los gráficos web usan datos de la consulta SQL anual. El visor de siete páginas permite ampliar capturas. El mapa por departamentos está implementado. La integración de Power BI en vivo y el gráfico de cascada quedan fuera del cierre inicial. La sección del proceso explica Python, PostgreSQL y Power BI. Excel es una ampliación prevista.
 
 ### Semiconductores I · ¿Quién ganó el crecimiento?
 
@@ -74,14 +74,14 @@ Rutas `/semiconductores-i/` y `/en/semiconductors-i/`, componente Semis. Los cua
 | 0. Estrategia | Identidad, público y alcance definidos | Cerrada |
 | 1. Entorno | Repositorio local conectado a GitHub y Astro probado en Windows | Cerrada |
 | 2. Identidad visual | Dirección D seleccionada | Cerrada |
-| 3. Portada | Dos idiomas, temas, cuatro proyectos, filtros y contacto | Implementada |
-| 4. BTYT I | Validar indicador y evidencia, aprobar narrativa y probar la primera ficha bilingüe | En curso |
-| 5. Semiconductores I | Seleccionar resultados y SVG, enlazar informe y repositorio | En revisión |
-| 6. Semiconductores II | Explicar resultados, robustez y límites en ambos idiomas | Publicada |
-| 7. Tesis | Revisar texto, imagen y enlace institucional | Implementada; pendiente revisión visual |
-| 8. Perfil | Incorporar retrato cuando esté disponible, revisar CV público y enlaces | Pendiente |
-| 9. Pruebas | Revisar teclado, contraste, celular, idiomas, rendimiento, SEO, licencias y archivos públicos sin uso | Pendiente |
-| 10. Publicación | Verificar Actions, sitio publicado y documentación de mantenimiento | Pendiente |
+| 3. Portada | Dos idiomas, temas, cuatro proyectos, filtros y contacto | Cerrada en contenido |
+| 4. BTYT I | Validar indicador y evidencia, aprobar narrativa y probar la primera ficha bilingüe | Cerrada en contenido |
+| 5. Semiconductores I | Seleccionar resultados y SVG, enlazar informe y repositorio | Cerrada en contenido |
+| 6. Semiconductores II | Explicar resultados, robustez y límites en ambos idiomas | Cerrada en contenido |
+| 7. Tesis | Revisar texto, imagen y enlace institucional | Cerrada en contenido; PDF confirmado por Santiago |
+| 8. Perfil | Incorporar retrato cuando esté disponible, revisar CV público y enlaces | Diferida: retrato y CV |
+| 9. Pruebas | Revisar teclado, contraste, celular, idiomas, rendimiento, SEO, licencias y archivos públicos sin uso | Auditoría estática realizada; prueba visual y contraste pendientes |
+| 10. Publicación | Verificar Actions, sitio publicado y documentación de mantenimiento | Sitio publicado; verificar último despliegue y revisión móvil |
 
 Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a las 20 para proteger el tiempo del proyecto ETL y Excel. Priorizar una versión funcional antes del 25 de enero de 2027. Documentar los cambios de decisión con fecha, motivo y fases afectadas.
 
@@ -109,3 +109,5 @@ Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a 
 - 21/12/2026 — Tesis. Se sustituye el ornamento geométrico por una laptop con videoconferencia en SVG de trazo fino, sin marca comercial. Se explicita la definición de trabajador académico (docencia, investigación y/o extensión) y se incorpora la IA como fenómeno no abordado, distinguiendo el trabajo de campo de 2022 de la expansión posterior de la IA generativa. Ambos idiomas.
 
 - 21/12/2026 — Auditoría: Santiago incorpora el PDF original de la tesis en `public/TS_CastilloSantiago.pdf` (649173 bytes). Las dos páginas enlazan directamente al PDF y mantienen por separado el identificador permanente institucional de Colibrí, cuya redirección presentó un bloqueo. Sin modificaciones al PDF.
+
+- 21/12/2026 — Auditoría de cierre. Los cuatro proyectos quedan cerrados en contenido. Se actualiza el README, se documentan las diez rutas y se aplica una regla común de movimiento reducido a todos los componentes, incluido el desplazamiento de BTYT. Santiago compartirá únicamente la portada general, por lo que no se crean imágenes OG adicionales de la tesis. Se mantienen las imágenes actuales por decisión de Santiago; la autorización de la imagen de aula no se ha verificado. La revisión estática confirma metadatos viewport y reglas adaptables, pero queda pendiente comprobar visualmente en celular, contraste e interacciones. Retrato y CV quedan diferidos.
