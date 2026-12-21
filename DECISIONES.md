@@ -54,6 +54,12 @@ La memoria abre con resultados, compara UYU y USD y distingue exposición en mor
 
 Las rutas `/btyt/` y `/en/btyt/` comparten el componente Bank, con textos en español e inglés y capturas en español. Los gráficos web usan datos de la consulta SQL anual. El visor de siete páginas permite ampliar capturas. La integración de Power BI en vivo, el mapa y el gráfico de cascada siguen pendientes. La sección del proceso explica Python, PostgreSQL y Power BI. Excel es una ampliación prevista.
 
+### Semiconductores I · ¿Quién ganó el crecimiento?
+
+Aprobado el 21 de diciembre de 2026. Semiconductores I y II quedan como dos páginas enlazadas bajo el encabezado «Línea de investigación · Semiconductores», sin fusionarse. La página responde en tres planos: destinos, empresas y expectativas. Usar «América» en español y «the Americas» en inglés.
+
+Rutas `/semiconductores-i/` y `/en/semiconductors-i/`, componente Semis. Los cuatro gráficos se dibujan en SVG al compilar, con los valores de `src/data/semis1.json`, que reproduce `data/raw/` de semiconductor-analysis (commit e73a8dc). El desglose en cuatro destinos no figura en el informe y lo indica una nota. Las 12 figuras de R se ofrecen en un visor con fondo blanco. Las figuras 6 y 7 (smartphones y videojuegos) quedan solo en GitHub y en el informe. Pendiente: agregar el desglose por destinos al README del repositorio de investigación.
+
 ## Entorno y publicación
 
 - Proyecto Astro estático en [SantiagoCMarsicano.github.io](https://github.com/SantiagoCMarsicano/SantiagoCMarsicano.github.io). Rama `main`, remoto `origin`, carpeta local `C:\Users\santi\Proyectos\SantiagoCMarsicano.github.io`.
@@ -70,7 +76,7 @@ Las rutas `/btyt/` y `/en/btyt/` comparten el componente Bank, con textos en esp
 | 2. Identidad visual | Dirección D seleccionada | Cerrada |
 | 3. Portada | Dos idiomas, temas, cuatro proyectos, filtros y contacto | Implementada |
 | 4. BTYT I | Validar indicador y evidencia, aprobar narrativa y probar la primera ficha bilingüe | En curso |
-| 5. Semiconductores I | Seleccionar resultados y SVG, enlazar informe y repositorio | Pendiente |
+| 5. Semiconductores I | Seleccionar resultados y SVG, enlazar informe y repositorio | En revisión |
 | 6. Semiconductores II | Explicar resultados, robustez y límites en ambos idiomas | Pendiente |
 | 7. Tesis | Revisar texto, imagen y enlace institucional | Pendiente |
 | 8. Perfil | Incorporar retrato cuando esté disponible, revisar CV público y enlaces | Pendiente |
