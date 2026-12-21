@@ -29,17 +29,17 @@ p{margin:0;color:var(--text)}.intro div p{font:21px/1.35 Georgia,serif;margin-to
 .match figure{outline:3px solid var(--red);outline-offset:3px}
 figure{margin:0 0 20px;aspect-ratio:16/9;overflow:hidden;isolation:isolate;border-radius:18px;background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);transition:opacity .22s}
 figure img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.card:first-child img{object-fit:contain;padding:8%}
+.card:first-child img,.soon img{object-fit:contain;padding:8%}
 .card:nth-child(2) img{height:auto;display:block;position:relative;top:50%;translate:4% -58%;scale:1.12;mix-blend-mode:multiply}
 .card:is(:hover,:focus-visible) img{transform:scale(1.045)}
 h3{margin:8px 0 10px;font-size:clamp(25px,3vw,34px);justify-content:space-between;gap:8px}
-.card:last-child h3{font-size:clamp(22px,2.5vw,29px)}
+.card:nth-child(4) h3{font-size:clamp(22px,2.5vw,29px)}
 svg{flex:none;color:var(--teal)}span{display:block;font-size:14px;color:var(--teal);margin-top:10px}
 footer{border-top:1px solid var(--line);padding:30px 0;margin-top:48px}footer h2{margin-right:auto}
 aside{color:var(--text);font-size:12px;margin-bottom:20px}
 @media(max-width:900px){.bar button{padding:6px;gap:5px}.bar img{width:28px}.intro{gap:4%}}
 @media(max-width:720px){
-nav,nav div{font-size:13px;gap:10px}nav{flex-wrap:wrap;padding:13px 0}select{max-width:82px;padding:4px}
+nav,nav div{font-size:13px;gap:10px}nav{flex-wrap:wrap;padding:13px 0}select{padding:4px}
 header{padding:32px 0 26px}h1{font-size:clamp(39px,10vw,58px);margin-bottom:20px}
 .intro,.title{display:block}.intro h2{font-size:26px}.intro div p{font-size:19px}.intro>p{margin-top:16px;font-size:15px}
 .bar{gap:0;padding:10px 0}.bar button{flex-direction:column;font-size:clamp(10px,2.8vw,13px);padding:5px 2px;gap:2px}
@@ -50,16 +50,16 @@ h2{font-size:34px}figure{margin-bottom:16px}footer{gap:12px;flex-wrap:wrap;font-
 /* La foto original del chip tiene fondo blanco. En modo oscuro
    se recorta por su contorno, sin modificar el archivo del informe. */
 :root[data-theme=dark] {
-  --bank-logo: url('/img/btyt-dark.png');
+  --bank-logo: url('/img/btyt-dark.webp');
   --chip-blend: normal;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme=light]) {
-    --bank-logo: url('/img/btyt-dark.png');
+    --bank-logo: url('/img/btyt-dark.webp');
     --chip-blend: normal;
   }
 }
-.card:first-child figure img { content:var(--bank-logo,normal) }
+.card:first-child figure img,.soon figure img { content:var(--bank-logo,normal) }
 .card:nth-child(2) figure img {
   mix-blend-mode:var(--chip-blend,multiply);
   clip-path:var(--chip-cut,none);
@@ -100,7 +100,7 @@ h1{font-size:clamp(36px,6.45vw,76px);letter-spacing:-.046em;margin:15px 0 29px}
 .card small{display:flex;align-items:center;gap:10px;font-size:11px}
 .card small:before{content:counter(project,decimal-leading-zero);font:italic 20px Fraunces,serif;border-right:1px solid var(--red);padding-right:10px}
 h3{font-size:clamp(24px,2.7vw,32px)}
-.card:last-child h3{font-size:clamp(22px,2.4vw,28px)}
+.card:nth-child(4) h3{font-size:clamp(22px,2.4vw,28px)}
 h3 svg{transition:translate .2s}
 .card:hover svg{translate:2px -2px}
 @media(max-width:860px){
@@ -133,3 +133,9 @@ header.portrait{display:grid;grid-template-columns:minmax(0,1fr) 25%;column-gap:
  .portrait h1{font-size:clamp(26px,8.6vw,55px)}
  .portrait .photo{display:block;width:110px;margin-top:20px}
 }
+/* Nota de herramientas y proyecto en desarrollo */
+.toolnote{margin:12px 2px 0;font-size:14px;min-height:1.5em}
+.soon figure{border-style:dashed}.soon figure img{filter:grayscale(1);opacity:.55}
+.badge{flex:none;font:italic 14px Fraunces,serif;letter-spacing:0;color:var(--red);border:1px solid var(--red);border-radius:99px;padding:3px 12px}
+.soon:hover img{transform:none}
+@media(max-width:720px){.toolnote{font-size:13px}}
