@@ -35,11 +35,11 @@ const t=content[locale];
 <section id="cifras"><div class="row"><div><small>{t.financeHeading}</small><h2>{t.yearSummary}</h2></div><div class="controls" role="group" aria-label={t.alt1}><button id="usd" aria-pressed="true">USD</button><button id="uyu" aria-pressed="false">UYU</button></div></div>
 <div class="metrics" id="metrics"></div>
 <p class="note">{t.currencyNote}</p>
-<div class="split"><div><h3>{t.revenueQuestion}</h3><p>{t.revenueTrend}</p><p>{t.incomeTrend}</p></div>
+<div class="split"><div><h3>{t.revenueQuestion}</h3><p>{t.incomeTrend}</p><p>{t.revenueTrend}</p><p>{t.earningsDriver}</p><a href="#riesgo">{t.riskLink} ↓</a></div>
 <figure class="chart"><select id="annual" aria-label={t.alt2}><option>{t.annualNet}</option><option>{t.annualRevenue}</option><option>{t.annualCost}</option></select><figcaption>{t.chartUnits}</figcaption>
 <div class="bars"></div><div class="years">{[2021,2022,2023,2024,2025,2026].map(y=><span>{y}</span>)}</div><output id="yearinfo" aria-live="polite"></output></figure></div>
 </section>
-<section><small>{t.riskHeading}</small><h2>{t.riskTitle}</h2>
+<section id="riesgo"><small>{t.riskHeading}</small><h2>{t.riskTitle}</h2>
 <p>{t.incomeBridge}</p>
 <p>{t.creditTrend}</p>
 </section>
