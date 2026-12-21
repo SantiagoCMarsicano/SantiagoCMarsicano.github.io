@@ -13,7 +13,7 @@ const other=content[en?'es':'en'].slug;
 const home=en?'/en/':'/';
 const repo='https://github.com/SantiagoCMarsicano/semiconductor-analysis';
 const pdf=repo+'/blob/main/report/semiconductor_industry_2010_2025'+(en?'':'_ES')+'.pdf';
-const semisII='https://github.com/SantiagoCMarsicano/semiconductor-trade-policy-analysis'+(en?'':'/blob/main/README_ES.md');
+const semisII=en?'/en/semiconductors-ii/':'/semiconductores-ii/';
 const num=(v:number,d=1)=>v.toLocaleString(en?'en-US':'es-UY',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(v:number,d=1)=>num(v,d)+(en?'%':'\u00a0%');
 const {years,world,regions,firms}=data as any;
@@ -71,7 +71,7 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 </head><body class="semis" data-unit={t.unitBn} data-prev={t.vsPrev} data-dark={t.darkMode} data-light={t.lightMode} data-zoom={t.zoom} data-fit={t.fit}>
 <main id="inicio">
 <nav><a href={home}>{t.home}</a><div class="controls links"><a href="#mercado">{t.navResults}</a> · <a href="#alcance">{t.navScope}</a> · <a href="#proceso">{t.navProcess}</a></div><div class="preferences"><a href={other}>{en?'ES':'EN'}</a><button id="theme">{t.darkMode}</button></div></nav>
-<div class="line-nav" role="navigation" aria-label={t.lineLabel}><span>{t.lineLabel}</span><a aria-current="page" href={t.slug}>{t.lineI}</a><a href={semisII}>{t.lineII} ↗</a></div>
+<div class="line-nav" role="navigation" aria-label={t.lineLabel}><span>{t.lineLabel}</span><a aria-current="page" href={t.slug}>{t.lineI}</a><a href={semisII}>{t.lineII}</a></div>
 <header>
 <svg viewBox="0 0 400 400" aria-hidden="true"><rect x="110" y="110" width="180" height="180" rx="10" fill="none" stroke="#efa78c" stroke-width="1.5"/><rect x="150" y="150" width="100" height="100" rx="4" fill="none" stroke="#92ced3" stroke-width="1.2"/>{Array.from({length:11},(_,i)=>{const p=125+i*15;return [<path d={`M${p} 110V40M${p} 290V360M110 ${p}H40M290 ${p}H360`} stroke="#92ced3" stroke-width="1"/>,<circle cx={p} cy="40" r="2.4" fill="#92ced3"/>,<circle cx={p} cy="360" r="2.4" fill="#92ced3"/>,<circle cx="40" cy={p} r="2.4" fill="#92ced3"/>,<circle cx="360" cy={p} r="2.4" fill="#92ced3"/>]})}</svg>
 <small>{t.kicker}</small>
@@ -95,7 +95,7 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 <output id="salesinfo" aria-live="polite">2025 · {num(world.at(-1))} {t.unitBn} · +{num((world.at(-1)/world.at(-2)-1)*100)}{en?'%':' %'} {t.vsPrev}</output>
 <ol class="legend" type="A">{t.markers.map((m,k)=><li><button class="evbtn" data-ev={k}>{m}</button></li>)}</ol>
 </figure><div class="more"><h3 class="others-title">{t.marketItemsTitle}</h3><dl class="others events">{t.marketItems.map(([f,txt],k)=><div data-ev={k}><dt>{f}</dt><dd>{txt}</dd></div>)}</dl><p class="note">{t.marketNote}</p></div></div>
-<div class="next hook"><small>{t.marketHookTitle}</small><p>{t.marketHook}</p><a href={semisII}>{t.marketHookLink} ↗</a></div>
+<div class="next hook"><small>{t.marketHookTitle}</small><p>{t.marketHook}</p><a href={semisII}>{t.marketHookLink} →</a></div>
 </section>
 
 <section id="destinos"><small>{t.regionsHeading}</small><h2>{t.regionsTitle}</h2>
@@ -141,7 +141,7 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 
 <section id="alcance"><small>{t.scopeHeading}</small><h2>{t.scopeTitle}</h2>
 <div class="claims"><div><h3>{t.canTitle}</h3><ul>{t.can.map(c=><li>{c}</li>)}</ul></div><div><h3>{t.cannotTitle}</h3><ul>{t.cannot.map(c=><li>{c}</li>)}</ul></div></div>
-<div class="next"><small>{t.nextTag}</small><h3>{t.nextTitle}</h3><p>{t.nextText}</p><a href={semisII}>{t.nextLink} ↗</a></div>
+<div class="next"><small>{t.nextTag}</small><h3>{t.nextTitle}</h3><p>{t.nextText}</p><a href={semisII}>{t.nextLink} →</a></div>
 </section>
 
 <section id="proceso"><small>{t.processHeading}</small><h2>{t.processTitle}</h2>
