@@ -77,7 +77,7 @@ Rutas `/semiconductores-i/` y `/en/semiconductors-i/`, componente Semis. Los cua
 | 3. Portada | Dos idiomas, temas, cuatro proyectos, filtros y contacto | Implementada |
 | 4. BTYT I | Validar indicador y evidencia, aprobar narrativa y probar la primera ficha bilingüe | En curso |
 | 5. Semiconductores I | Seleccionar resultados y SVG, enlazar informe y repositorio | En revisión |
-| 6. Semiconductores II | Explicar resultados, robustez y límites en ambos idiomas | En revisión |
+| 6. Semiconductores II | Explicar resultados, robustez y límites en ambos idiomas | Publicada |
 | 7. Tesis | Revisar texto, imagen y enlace institucional | Pendiente |
 | 8. Perfil | Incorporar retrato cuando esté disponible, revisar CV público y enlaces | Pendiente |
 | 9. Pruebas | Revisar teclado, contraste, celular, idiomas, rendimiento, SEO, licencias y archivos públicos sin uso | Pendiente |
@@ -86,6 +86,8 @@ Rutas `/semiconductores-i/` y `/en/semiconductors-i/`, componente Semis. Los cua
 Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a las 20 para proteger el tiempo del proyecto ETL y Excel. Priorizar una versión funcional antes del 25 de enero de 2027. Documentar los cambios de decisión con fecha, motivo y fases afectadas.
 
 ## Registro de cambios
+
+- 21/12/2026 — Semiconductores II. Comparación interactiva por período y destino (informe, figura 6), prueba supF por serie (sección 3, valores p iid sin ajustar) y proceso en cinco pasos. Se explicitan el diseño retrospectivo, la incertidumbre y los supuestos de potencia en ambos idiomas.
 
 - 18/12/2026 — **Reemplazada por la entrada siguiente.** Santiago adelantó la creación del repositorio para versionar el trabajo antes de seleccionar contenidos. La preparación del sitio con Astro pasa al inicio de la fase 3.
 - 18/12/2026 — Se adelanta el entorno de Astro a la fase 1 por pedido de Santiago. Se incluye una página temporal con el encabezado aprobado. Quedan pendientes la comprobación en Windows y la sincronización con GitHub.

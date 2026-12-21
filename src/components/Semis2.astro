@@ -113,6 +113,39 @@ const figSrc=(i:number)=>`/img/semis2/${locale}/${String(i+1).padStart(2,'0')}_$
 <div class="vaxis" aria-hidden="true"><span></span><span class="ticks">{[-20,-10,0].map(v=><i style={`left:${fx(v)}`}>{v===0?'0':signed(v,0)}</i>)}</span><span></span></div>
 <output id="vinfo" aria-live="polite"><b>{vlabel('main')[0]}: {signed(variants[0].est)} ({signed(variants[0].lo)} {en?'to':'a'} {signed(variants[0].hi)}) · p = {num(variants[0].p,3)}</b><span>{vlabel('main')[1]}</span></output>
 </figure><div class="more"><h3 class="others-title">{t.modelItemsTitle}</h3><dl class="others">{t.modelItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl><p class="note">{t.modelNote}</p></div></div>
+<div class="split research-detail">
+  <div>
+    <h3>{t.growthTitle}</h3>
+    <p>{t.growthText}</p>
+    <p class="note">{t.growthNote}</p>
+  </div>
+  <figure class="chart growth-chart">
+    <figcaption>{t.growthCaption}</figcaption>
+    <div class="controls" role="group" aria-label={t.groupBy} hidden>
+      {t.groups.map((label,i) => <button type="button" aria-controls="growth-bars" aria-pressed={i===0?'true':'false'}>{label}</button>)}
+    </div>
+    <div id="growth-bars" aria-live="polite">
+      {[t.regions,t.periods].map((labels,mode) => (
+        <div data-growth-view hidden={mode!==0}>
+          {labels.map((label,i) => (
+            <div class="rate-group">
+              <b>{label}</b>
+              {(mode===0?t.periods:t.regions).map((sub,j) => {
+                const rate=mode===0?data.annualGrowth[i][j]:data.annualGrowth[j][i];
+                return <div class="rate-row">
+                  <span>{sub}</span>
+                  <span class="rate-track" aria-hidden="true"><i style={'width:'+rate/20*100+'%'}></i></span>
+                  <strong>{signed(rate)}</strong>
+                </div>
+              })}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+    <p class="note">{t.growthSource}</p>
+  </figure>
+</div>
 </section>
 
 <section id="fecha"><small>{t.datesHeading}</small><h2>{t.datesTitle}</h2>
@@ -128,6 +161,27 @@ const figSrc=(i:number)=>`/img/semis2/${locale}/${String(i+1).padStart(2,'0')}_$
 </svg>
 <output id="dinfo" aria-live="polite">2018Q4 · {t.tValue} = {num(dates[idx2(dates,'2018Q4')].t,2)} · {t.impliedChange} {signed(dates[idx2(dates,'2018Q4')].pct)} · #1/24</output>
 </figure><div class="more"><h3 class="others-title">{t.datesItemsTitle}</h3><dl class="others">{t.datesItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl></div></div>
+<div class="split research-detail">
+  <div>
+    <h3>{t.breakTitle}</h3>
+    <p>{t.breakText}</p>
+    <p>{t.breakNote}</p>
+  </div>
+  <figure class="chart">
+    <table class="break-tests">
+      <caption>{t.breakCaption}</caption>
+      <thead><tr>{t.breakCols.map(label=><th scope="col">{label}</th>)}</tr></thead>
+      <tbody>{data.breakTests.map((row,i)=>(
+        <tr>
+          <th scope="row">{t.breakLabels[i]}<span>{row.period}</span></th>
+          <td>{row.date}</td>
+          <td>{num(row.p,3)}</td>
+        </tr>
+      ))}</tbody>
+    </table>
+    <p class="note">{t.breakSource}</p>
+  </figure>
+</div>
 </section>
 
 <section id="potencia"><small>{t.powerHeading}</small><h2>{t.powerTitle}</h2>
@@ -145,6 +199,11 @@ const figSrc=(i:number)=>`/img/semis2/${locale}/${String(i+1).padStart(2,'0')}_$
 </section>
 
 <section id="proceso"><small>{t.processHeading}</small><h2>{t.processTitle}</h2>
+<ol class="research-process">
+  {t.steps.map(([title,text],i)=>(
+    <li><span aria-hidden="true">0{i+1}</span><b>{title}</b>{text}</li>
+  ))}
+</ol>
 {t.process.map(p=><p>{p}</p>)}
 <p class="links"><a href={repo+'/tree/main/R'}>{t.scripts}</a><a href={repo+'/tree/main/data/processed'}>{t.data}</a><a href={repo+'/blob/main/docs/'+(en?'EN/phase3c_protocol.md':'ES/phase3c_protocol_ES.md')}>{t.protocol}</a><a href={pdf}>{t.report}</a></p>
 <details><summary>{t.figuresTitle}</summary>

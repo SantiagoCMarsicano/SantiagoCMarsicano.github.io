@@ -105,3 +105,40 @@
 #pinfo strong{font:26px Fraunces,Georgia,serif}
 @media(max-width:780px){.sticky-chart .story>.chart{position:static}}
 @media(max-width:600px){.vtrack .zero{top:0;bottom:0}.plot .phase{font-size:17px}.plot .ev .mlab{font-size:13px}.vrow{grid-template-columns:1fr 64px;row-gap:4px}.vrow .vtrack{grid-column:1/3;grid-row:2}.vaxis{grid-template-columns:1fr;padding:0 8px}.vaxis>span:not(.ticks){display:none}}
+
+/* Semiconductores II: regional growth, break tests and research process */
+.research-detail {padding-top:30px;border-top:1px solid var(--line)}
+.research-detail h3 {margin-top:0}
+.growth-chart .controls[hidden] {display:none}
+.growth-chart .controls {margin:15px 0}
+.growth-chart button {padding:6px 10px}
+.rate-group {margin:16px 0;font-size:15px}
+.rate-row {display:grid;grid-template-columns:36% 1fr 66px;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.rate-row strong {text-align:right;font-variant-numeric:tabular-nums}
+.rate-track {height:10px;border-radius:3px;background:color-mix(in srgb,var(--muted) 13%,transparent)}
+.rate-track i {display:block;height:100%;background:var(--teal);border-radius:3px}
+.rate-row:last-child i {background:var(--muted)}
+.break-tests {border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.break-tests caption {font-weight:bold;text-align:left;margin-bottom:8px}
+.break-tests :is(th,td) {text-align:right;padding:10px 0 10px 8px;border-bottom:1px solid var(--line)}
+.break-tests th:first-child {text-align:left;padding-left:0;width:45%}
+.break-tests th span {display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.break-tests thead {font-size:14px;color:var(--muted)}
+.research-process {display:grid;grid-template-columns:repeat(5,1fr);list-style:none;margin:32px 0;padding:0;font-size:15px}
+.research-process li {padding:0 16px 0 0;color:var(--muted)}
+.research-process span {display:flex;align-items:center;gap:10px;color:var(--teal);font:24px Fraunces,Georgia,serif}
+.research-process span::after {content:'';height:1px;flex:1;background:var(--line)}
+.research-process b {display:block;margin:9px 0 6px;color:var(--ink);font-size:16px}
+@media(max-width:920px){
+  .research-process {grid-template-columns:1fr;gap:16px}
+  .research-process li {position:relative;padding:0 0 0 48px}
+  .research-process span {position:absolute;left:0;top:0;font-size:21px}
+  .research-process b {margin:0 0 3px}
+}
+@media(max-width:520px){
+  .rate-row {grid-template-columns:1fr auto;gap:2px 8px;margin-top:10px}
+  .rate-track {grid-area:2/1/3/3;height:7px}
+  .research-detail .chart {padding:14px}
+  .break-tests {font-size:14px}
+  .break-tests th:first-child {width:40%}
+}

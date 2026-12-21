@@ -14,20 +14,20 @@
   "title": "¿La guerra comercial <em>frenó</em> a China?",
   "metaTitle": "Semiconductores II · ¿La guerra comercial frenó a China?",
   "intro": "En Semiconductores I, Asia Pacífico aparecía como un solo bloque. Para ver qué pasó con China reconstruí sus ventas trimestre a trimestre desde 120 informes mensuales de la SIA y puse a prueba una pregunta concreta: ¿cambió su crecimiento cuando Estados Unidos impuso los aranceles de 2018?",
-  "answer": "Respuesta corta: los datos señalan a 2018, pero no alcanzan para afirmarlo.",
+  "answer": "Las ventas a China perdieron impulso frente al resto de Asia Pacífico en torno a 2018. Los datos no permiten atribuir el cambio a los aranceles.",
   "viewResults": "Ver resultados ↓",
   "report": "Informe (PDF)",
   "howDone": "Cómo lo hice",
   "stats": [
    ["56,0 %", "De las ventas de la región con destino a China (2018), casi igual hasta 2021"],
-   ["−10,6 %", "Frenazo anual estimado en el crecimiento relativo de China desde 2018"],
-   ["p = 0,067", "No alcanza el umbral habitual del 5 %"],
+   ["−10,6 %", "Cambio estimado en el factor de crecimiento anual de China frente al resto de Asia Pacífico"],
+   ["p = 0,067", "El valor p supera el umbral del 5 %"],
    ["40", "Trimestres reconstruidos, de 2015 a 2024"]
   ],
   "q1Heading": "01   /   La pregunta",
   "q1Title": "China dejó de ganar terreno justo en 2018",
   "q1": [
-   "Comparé las ventas con destino a China con las del resto de Asia Pacífico. Las dos regiones viven el mismo ciclo del mercado, así que el cociente entre ambas aísla lo que le pasó a China en particular.",
+   "Comparé las ventas de chips con destino a China con las del resto de Asia Pacífico. El cociente entre ambas permite ver si las ventas a China crecieron más rápido o más lento que las del resto de la región.",
    "Entre 2015 y 2018, China pasó del 49,0 % al 56,0 % de esas ventas. Desde los aranceles quedó clavada cerca del 56 % hasta 2021 y bajó al 54,9 % en 2024."
   ],
   "q1Caption": "Participación de China en las ventas de China + resto de Asia Pacífico, por trimestre, en %. Fuente: Semiconductor Industry Association (SIA), datos revisados a 12 meses.",
@@ -36,8 +36,14 @@
   "q1Phases": ["Sube", "Se estanca", "Baja un poco"],
   "q1ItemsTitle": "Tres momentos",
   "q1Items": [
-   ["2015–2018", "China creció un 17,1 % por año y el resto de Asia Pacífico, un 6,7 %. Su participación subió 7 puntos."],
-   ["2018–2021", "Los dos crecieron casi igual (6,7 % y 6,6 % por año). La participación quedó entre 56,0 % y 56,1 %."],
+   [
+   "2015–2018",
+   "China creció un 17,1 % por año y el resto de Asia Pacífico, un 6,7 %. Su participación subió 7 puntos."
+  ],
+   [
+   "2018–2021",
+   "Las ventas crecieron a ritmos similares (6,7 % y 6,6 % al año). La participación de China se mantuvo cerca del 56 %."
+  ],
    ["2021–2024", "La participación bajó 1,3 puntos, hasta el 54,9 %. La diferencia se concentra en 2022 y 2023."]
   ],
   "q1Note": "«China» incluye China continental, Hong Kong y Macao. Las ventas se asignan al destino del envío, no al lugar donde se fabrica ni donde se usa el chip.",
@@ -65,52 +71,69 @@
   ],
   "source": "Fuente",
   "modelHeading": "03   /   Lo que estima el modelo",
-  "modelTitle": "Un frenazo del 10,6 % por año, con un intervalo que toca el cero",
+  "modelTitle": "Una desaceleración relativa estimada del 10,6 % anual",
   "model": [
-   "Medí cuánto crecía cada trimestre el cociente entre China y el resto de Asia Pacífico, antes y después de 2018Q3, descontando la estacionalidad. Antes de los aranceles crecía un 10,3 % por año a favor de China; después, cayó un 1,4 % por año.",
-   "La diferencia equivale a un crecimiento relativo 10,6 % menor por año. Pero el intervalo de confianza va de −20,7 % a +0,8 %: incluye la posibilidad de que no haya cambiado nada (p = 0,067)."
+   "Antes del tercer trimestre de 2018, el cociente entre las ventas a China y las del resto de Asia Pacífico crecía un 10,3 % anual. Desde ese trimestre, el modelo estima una caída del 1,4 % anual, una vez descontada la estacionalidad.",
+   "Para comparar ambos períodos, dividí los factores de crecimiento anual (0,986 ÷ 1,103). El segundo es un 10,6 % menor. El intervalo de confianza del 95 % va de −20,7 % a +0,8 % e incluye el cero (p = 0,067)."
   ],
   "modelCaption": "Cambio estimado en el crecimiento anual de China frente al resto de Asia Pacífico desde 2018, con intervalo de confianza del 95 %, en %. Tocá una fila para ver qué cambia.",
   "modelZero": "Sin cambio",
   "variants": {
-   "main": ["Modelo principal", "Errores estándar robustos a autocorrelación de un trimestre (Newey–West). Es la especificación que fijé en el protocolo antes de estimar."],
-   "classical": ["Errores clásicos", "Supone que los errores no están correlacionados en el tiempo. Mismo efecto, intervalo un poco más ancho."],
+   "main": ["Modelo principal", "El modelo principal usa errores estándar de Newey–West con un rezago trimestral."],
+   "classical": [
+   "Errores clásicos",
+   "Supone que los errores no están correlacionados en el tiempo. Mismo efecto, intervalo un poco más ancho."
+  ],
    "hc3": ["Errores HC3", "Corrige por observaciones influyentes. Es la variante más conservadora."],
-   "hac4": ["Newey–West, 4 trimestres", "Admite autocorrelación de hasta un año. El intervalo se angosta, pero con 39 datos este error estándar suele quedar corto: no calibré su tamaño."],
+   "hac4": [
+   "Newey–West, 4 trimestres",
+   "Admite autocorrelación de hasta un año. El intervalo se angosta, pero con 39 datos este error estándar suele quedar corto: no calibré su tamaño."
+  ],
    "q4": ["Fecha en 2018Q4", "Corre la fecha un trimestre, a cuando ya regían las tres listas de aranceles."],
-   "covid": ["Aislando la pandemia", "Agrega un indicador para 2020. El efecto casi no cambia."],
-   "ext2025": ["Sumando 2025", "Agrega los cuatro trimestres de 2025, que son una primera publicación con otro horizonte de revisión."]
+   "covid": ["Indicador para 2020", "Agrega un indicador para 2020. El efecto casi no cambia."],
+   "ext2025": [
+   "Sumando 2025",
+   "Agrega los cuatro trimestres de 2025, que son una primera publicación con otro horizonte de revisión."
+  ]
   },
   "modelItemsTitle": "Cómo leer este resultado",
   "modelItems": [
-   ["El signo no cambia", "En las siete versiones el crecimiento relativo de China es menor después de 2018, entre −10,6 % y −13,7 % por año."],
-   ["La significación sí", "Tres versiones superan el umbral del 5 % y cuatro no. La principal, la que fijé antes de estimar, no lo supera."],
-   ["El frenazo es de China", "Por separado, las ventas a China crecen un 12,8 % menos por año y las del resto, un 2,5 % menos. Las dos estimaciones son imprecisas."]
+   [
+   "El signo no cambia",
+   "En las siete versiones el crecimiento relativo de China es menor después de 2018, entre −10,6 % y −13,7 % por año."
+  ],
+   [
+   "La significación depende del modelo",
+   "Tres de las siete estimaciones tienen un valor p inferior a 0,05. La principal está entre las cuatro que quedan por encima de ese umbral."
+  ]
   ],
   "modelNote": "El diseño es retrospectivo: elegí la fecha sabiendo lo que pasó después. El resultado describe una diferencia entre períodos, no el efecto de los aranceles.",
   "datesHeading": "04   /   La fecha",
-  "datesTitle": "Si el modelo elige la fecha, también elige 2018",
+  "datesTitle": "Sin imponer una fecha, la señal más fuerte aparece en 2018",
   "dates": [
-   "¿Y si 2018Q3 fuera una fecha cómoda elegida a posteriori? Para comprobarlo, repetí el modelo con cada trimestre entre 2017Q2 y 2023Q1 como fecha de corte.",
-   "2018Q4 queda primera y 2018Q3, segunda entre 24 fechas. Pero cuando se busca la fecha en los datos, el umbral para declarar un quiebre es más alto. La prueba formal (supF con bootstrap) no lo encuentra: p ≈ 0,35 a 0,40."
+   "¿Cuánto depende el resultado de elegir el tercer trimestre de 2018? Repetí el modelo con cada trimestre entre 2017Q2 y 2023Q1 como posible inicio del cambio.",
+   "En 23 de las 24 fechas el cambio estimado es negativo. La señal más fuerte corresponde al último trimestre de 2018 y la segunda, al trimestre anterior."
   ],
   "datesCaption": "Fuerza de la señal (valor absoluto del estadístico t) para cada fecha de corte posible.",
   "datesThreshold": "Umbral con fecha fija (2,03)",
   "datesItemsTitle": "Qué muestra",
   "datesItems": [
-   ["La señal apunta al lugar correcto", "Las dos fechas más fuertes son el segundo semestre de 2018, cuando entraron en vigor las tres listas de aranceles."],
-   ["Pero es débil", "Solo 2018Q4 supera el umbral que valdría si la fecha estuviera fijada de antemano. Elegirla después de mirar este gráfico sería hacer trampa."]
+   ["La cronología coincide", "Las tres listas de aranceles entraron en vigor en el segundo semestre de 2018."],
+   [
+   "¿Por qué no elegir el último trimestre?",
+   "Solo 2018Q4 supera el umbral para una fecha fija. Tras comparar 24 fechas, usar ese mismo umbral para la más favorable exageraría la evidencia."
+  ]
   ],
-  "tValue": "t",
+  "tValue": "|t|",
   "impliedChange": "cambio anual",
   "powerHeading": "05   /   Por qué no alcanza",
   "powerTitle": "Con 40 trimestres, un efecto así es difícil de detectar",
   "power": [
-   "Antes de estimar, simulé miles de series con las características de estos datos para saber qué podía detectar el modelo. Es la potencia estadística.",
-   "Si el frenazo fuera real y de un tamaño parecido al estimado, el modelo lo detectaría en unas 43 de cada 100 muestras (entre 40 y 59, según los supuestos). Para detectarlo casi siempre haría falta un efecto de alrededor de −18 % por año."
+   "¿Con qué frecuencia detectaría el modelo una desaceleración real? Para estimar esa probabilidad, conocida como potencia estadística, simulé 5.000 muestras por escenario.",
+   "Con una caída del 11,3 % en el factor de crecimiento relativo, cercana a la estimación, el modelo la detectó en 43 de cada 100 muestras del escenario base. Una calibración con errores independientes y el método clásico sitúa el 80 % de potencia cerca de una caída del 18 %."
   ],
-  "powerCaption": "De 100 muestras simuladas en las que el efecto existe, cuántas veces el modelo lo detecta al 5 %.",
-  "powerOptions": ["Efecto como el estimado (−11 %)", "Efecto grande (−18 %)"],
+  "powerCaption": "Detecciones por cada 100 muestras simuladas al nivel del 5 %, con errores independientes y ajuste de Newey–West de un trimestre.",
+  "powerOptions": ["Caída del 11,3 %", "Caída del 18,1 %"],
   "powerDetected": "lo detectan",
   "powerMissed": "no lo detectan",
   "powerItemsTitle": "Y a largo plazo",
@@ -132,7 +155,7 @@
    "Que los aranceles causaron el frenazo. En el mismo período hubo sanciones, pandemia, escasez de chips y ciclos de memoria.",
    "Que la producción se haya movido. Los datos registran el destino del envío.",
    "Que el resto de Asia Pacífico sea un grupo de control: también lo afectaron los mismos shocks.",
-   "Qué pasó en 2025. La participación de China bajó al 49,8 %, pero porque el resto creció un 44,3 % y China un 17,7 %, y es una primera publicación que no entra en la muestra."
+   "Que el descenso al 49,8 % en 2025 confirme la tendencia. Es una cifra preliminar que queda fuera de la muestra principal."
   ],
   "nextTag": "Semiconductores I",
   "nextTitle": "¿Quién ganó el crecimiento del mercado?",
@@ -141,9 +164,8 @@
   "processHeading": "07   /   El proceso",
   "processTitle": "Cómo lo hice",
   "process": [
-   "Extraje las series de China y del resto de Asia Pacífico de 120 informes mensuales de la SIA en PDF, las validé contra el total de WSTS y usé la versión revisada a 12 meses para que todos los años tengan el mismo grado de revisión. Las medias móviles de cierre de trimestre, multiplicadas por tres, dan 40 trimestres y 39 variaciones sin solapamiento.",
-   "El trabajo tuvo cinco fases: construcción de datos, análisis exploratorio, quiebres estructurales, intervención y cointegración. Antes de estimar el modelo principal dejé escrito un protocolo con la fecha, la especificación y la potencia, y registré qué sabía en ese momento.",
-   "Algunas decisiones fueron no hacer cosas: no cambié la especificación del bootstrap de cointegración después de ver el resultado, y no presento 2025 como parte de la muestra. Los gráficos de esta página usan las mismas tablas que exporta R."
+   "Documenté en un protocolo la fecha de intervención, las especificaciones econométricas, los ejercicios de potencia y la información disponible al definir el análisis. El diseño fue retrospectivo y el protocolo se incorporó al historial del repositorio después de la estimación.",
+   "Los gráficos usan las tablas que exporté desde R. Reservé los datos preliminares de 2025 para una prueba de sensibilidad porque aún no tenían el mismo plazo de revisión."
   ],
   "scripts": "Scripts en R",
   "data": "Datos procesados",
@@ -161,14 +183,40 @@
    "Diagnóstico de integración",
    "Diagnóstico de Engle–Granger"
   ],
-  "figuresNote": "Las figuras 7 y 8 prolongan el ritmo de 2015–2018 hasta 2024: con ese ritmo, China habría llegado al 73,7 %. Quedaron fuera de la página porque prolongar un ritmo de tres años durante seis años más no es un contrafactual creíble. Algunas etiquetas de las figuras de R conservan los nombres de las regiones en inglés.",
+  "figuresNote": "Las figuras 7 y 8 prolongan el ritmo de 2015–2018 hasta 2024: con ese ritmo, China habría llegado al 73,7 %. Solo se incluyen en este visor porque prolongar un ritmo de tres años durante seis años más no es un contrafactual creíble. Algunas etiquetas de las figuras de R conservan los nombres de las regiones en inglés.",
   "repo": "Repositorio de Semiconductores II",
   "contact": "Contacto",
   "backTop": "Volver arriba ↑",
   "zoom": "Aumentar",
   "fit": "Ajustar",
   "close": "Cerrar",
-  "enlarge": "Ampliar figura"
+  "enlarge": "Ampliar figura",
+  "growthTitle": "¿Las ventas a China dejaron de crecer?",
+  "growthText": "Siguieron creciendo. Antes del tercer trimestre de 2018, el modelo estima un crecimiento anual del 17,0 % para las ventas a China y del 6,1 % para el resto de la región. Desde entonces, el orden se invierte con tasas del 2,0 % y del 3,5 %, respectivamente.",
+  "growthNote": "La desaceleración parece concentrarse en China. Los intervalos de confianza de ambos cambios incluyen el cero, por lo que la comparación es orientativa.",
+  "growthCaption": "Crecimiento anual estimado de las ventas por destino de envío",
+  "groupBy": "Agrupar por",
+  "groups": ["Por destino", "Por período"],
+  "periods": ["Antes de 2018Q3", "Desde 2018Q3"],
+  "regions": ["China", "Resto de Asia Pacífico"],
+  "growthSource": "Tasas implícitas del modelo con igual peso estacional. Informe, figura 6.",
+  "breakTitle": "¿Hay evidencia de un quiebre estructural?",
+  "breakText": "El gráfico anterior muestra cuánto cambia el resultado al mover la fecha. En un ejercicio separado, la prueba supF busca el cambio más marcado en el crecimiento trimestral de cada serie y evalúa si una señal así podría aparecer por azar al explorar varias fechas.",
+  "breakNote": "Las dos series vinculadas a China apuntan a 2018 y la mundial a 2023. En ninguna hay evidencia suficiente para confirmar un quiebre al 5 %.",
+  "breakLabels": ["Mundo", "Ventas a China", "China / resto de Asia Pacífico"],
+  "breakCols": ["Serie", "Fecha candidata", "Valor p"],
+  "breakCaption": "Prueba supF por serie",
+  "breakSource": "Bootstrap iid, 399 réplicas por serie. Valores p sin ajuste de Holm. Informe, sección 3.",
+  "steps": [
+   ["Extracción", "Reconstruí las ventas a partir de 120 informes mensuales de la SIA."],
+   ["Armonización", "Usé cifras revisadas a los doce meses para comparar los años en igualdad de condiciones."],
+   ["Validación", "Contrasté la suma regional con WSTS. En 116 de 120 meses la diferencia no superó los USD 20 millones."],
+   [
+   "Transformación",
+   "Multipliqué por tres las medias móviles de cierre trimestral y obtuve 40 trimestres y 39 variaciones."
+  ],
+   ["Econometría", "En R estudié quiebres, estimé el modelo de intervención y evalué la potencia y la cointegración."]
+  ]
  },
  "en": {
   "slug": "/en/semiconductors-ii/",
@@ -185,20 +233,20 @@
   "title": "Did the trade war <em>slow</em> China down?",
   "metaTitle": "Semiconductors II · Did the trade war slow China down?",
   "intro": "In Semiconductors I, Asia Pacific was a single block. To see what happened to China, I rebuilt its sales quarter by quarter from 120 monthly SIA reports and tested one specific question: did its growth change when the United States imposed the 2018 tariffs?",
-  "answer": "Short answer: the data point to 2018, but they are not strong enough to confirm it.",
+  "answer": "Sales to China lost momentum relative to the rest of Asia Pacific around 2018. The data cannot establish whether tariffs caused the slowdown.",
   "viewResults": "See results ↓",
   "report": "Report (PDF)",
   "howDone": "How I built it",
   "stats": [
    ["56.0%", "Of regional sales shipped to China (2018), almost unchanged until 2021"],
-   ["−10.6%", "Estimated annual slowdown in China’s relative growth since 2018"],
-   ["p = 0.067", "Short of the usual 5% threshold"],
+   ["−10.6%", "Estimated change in China’s annual growth factor relative to the rest of Asia Pacific"],
+   ["p = 0.067", "Above the 5% significance threshold"],
    ["40", "Quarters rebuilt, 2015 to 2024"]
   ],
   "q1Heading": "01   /   The question",
   "q1Title": "China stopped gaining ground right in 2018",
   "q1": [
-   "I compared sales shipped to China with sales to the rest of Asia Pacific. Both regions go through the same market cycle, so the ratio between them isolates what happened to China in particular.",
+   "I divided chip sales to China by sales to the rest of Asia Pacific to see whether sales to China grew faster or more slowly than sales to the rest of the region.",
    "From 2015 to 2018, China’s share of those sales rose from 49.0% to 56.0%. After the tariffs it stayed close to 56% until 2021 and fell to 54.9% in 2024."
   ],
   "q1Caption": "China’s share of sales to China + rest of Asia Pacific, by quarter, %. Source: Semiconductor Industry Association (SIA), data revised after 12 months.",
@@ -208,7 +256,7 @@
   "q1ItemsTitle": "Three phases",
   "q1Items": [
    ["2015–2018", "China grew 17.1% a year and the rest of Asia Pacific 6.7%. Its share rose 7 points."],
-   ["2018–2021", "Both grew at almost the same pace (6.7% and 6.6% a year). The share stayed between 56.0% and 56.1%."],
+   ["2018–2021", "Sales grew at similar rates (6.7% and 6.6% a year). China’s share stayed close to 56%."],
    ["2021–2024", "The share fell 1.3 points to 54.9%. Most of the gap opened in 2022 and 2023."]
   ],
   "q1Note": "“China” includes mainland China, Hong Kong and Macao. Sales are assigned to the shipment destination, not to where the chip is made or used.",
@@ -236,52 +284,63 @@
   ],
   "source": "Source",
   "modelHeading": "03   /   What the model estimates",
-  "modelTitle": "A 10.6% annual slowdown, with an interval that touches zero",
+  "modelTitle": "An estimated 10.6% slowdown in relative annual growth",
   "model": [
-   "I measured how much the China-to-rest-of-Asia-Pacific ratio grew each quarter before and after 2018Q3, net of seasonality. Before the tariffs it grew 10.3% a year in China’s favour; afterwards it fell 1.4% a year.",
-   "The difference amounts to relative growth 10.6% lower per year. But the confidence interval runs from −20.7% to +0.8%: it includes the possibility that nothing changed (p = 0.067)."
+   "Before the third quarter of 2018, the ratio of sales to China to sales to the rest of Asia Pacific grew by 10.3% a year. From that quarter onward, the model estimates a 1.4% annual decline after adjusting for seasonality.",
+   "I compared the two annual growth factors (0.986 ÷ 1.103). The second was 10.6% lower. The 95% confidence interval runs from −20.7% to +0.8% and includes zero (p = 0.067)."
   ],
   "modelCaption": "Estimated change in China’s annual growth relative to the rest of Asia Pacific since 2018, with 95% confidence interval, %. Tap a row to see what changes.",
   "modelZero": "No change",
   "variants": {
-   "main": ["Main model", "Standard errors robust to one quarter of autocorrelation (Newey–West). This is the specification I fixed in the protocol before estimating."],
+   "main": ["Main model", "The main specification uses Newey–West standard errors with one quarterly lag."],
    "classical": ["Classical errors", "Assumes errors are not correlated over time. Same effect, slightly wider interval."],
    "hc3": ["HC3 errors", "Corrects for influential observations. The most conservative variant."],
-   "hac4": ["Newey–West, 4 quarters", "Allows autocorrelation of up to a year. The interval narrows, but with 39 observations this standard error tends to be too small: I did not calibrate its size."],
+   "hac4": [
+   "Newey–West, 4 quarters",
+   "Allows autocorrelation of up to a year. The interval narrows, but with 39 observations this standard error tends to be too small: I did not calibrate its size."
+  ],
    "q4": ["Date in 2018Q4", "Moves the date one quarter later, when all three tariff lists were in force."],
-   "covid": ["Isolating the pandemic", "Adds an indicator for 2020. The effect barely changes."],
+   "covid": ["Indicator for 2020", "Adds an indicator for 2020. The effect barely changes."],
    "ext2025": ["Adding 2025", "Adds the four quarters of 2025, which are a first release with a different revision horizon."]
   },
   "modelItemsTitle": "How to read this result",
   "modelItems": [
-   ["The sign holds", "In all seven versions China’s relative growth is lower after 2018, between −10.6% and −13.7% a year."],
-   ["Significance does not", "Three versions clear the 5% threshold and four do not. The main one, fixed before estimating, does not."],
-   ["The slowdown is China’s", "Taken separately, sales to China grow 12.8% less a year and sales to the rest 2.5% less. Both estimates are imprecise."]
+   [
+   "The sign holds",
+   "In all seven versions China’s relative growth is lower after 2018, between −10.6% and −13.7% a year."
+  ],
+   [
+   "Statistical significance varies",
+   "Three of the seven estimates have p-values below 0.05. The main estimate is one of the four above that threshold."
+  ]
   ],
   "modelNote": "The design is retrospective: I chose the date knowing what happened afterwards. The result describes a difference between periods, not the effect of the tariffs.",
   "datesHeading": "04   /   The date",
-  "datesTitle": "When the model picks the date, it picks 2018 too",
+  "datesTitle": "The strongest signal points to 2018 even without a fixed date",
   "dates": [
-   "What if 2018Q3 were a convenient date chosen after the fact? To check, I re-ran the model with every quarter from 2017Q2 to 2023Q1 as the break date.",
-   "2018Q4 ranks first and 2018Q3 second out of 24 dates. But when the date is searched for in the data, the bar for declaring a break is higher. The formal test (supF with bootstrap) does not find one: p ≈ 0.35 to 0.40."
+   "How much does the result depend on choosing the third quarter of 2018? I ran the model again with each quarter from 2017Q2 through 2023Q1 as the potential start of the change.",
+   "The estimated change was negative for 23 of the 24 dates. The last quarter of 2018 showed the strongest signal, followed by the preceding quarter."
   ],
   "datesCaption": "Signal strength (absolute value of the t statistic) for each possible break date.",
   "datesThreshold": "Threshold with a fixed date (2.03)",
   "datesItemsTitle": "What it shows",
   "datesItems": [
-   ["The signal points to the right place", "The two strongest dates fall in the second half of 2018, when the three tariff lists took effect."],
-   ["But it is weak", "Only 2018Q4 clears the threshold that would apply if the date had been fixed in advance. Picking it after seeing this chart would be cheating."]
+   ["The timing lines up", "All three tariff lists took effect in the second half of 2018."],
+   [
+   "Why not choose the last quarter?",
+   "Only 2018Q4 clears the threshold for a fixed date. Using that threshold for the strongest result after comparing 24 dates would overstate the evidence."
+  ]
   ],
-  "tValue": "t",
+  "tValue": "|t|",
   "impliedChange": "annual change",
   "powerHeading": "05   /   Why it is not enough",
   "powerTitle": "With 40 quarters, an effect like this is hard to detect",
   "power": [
-   "Before estimating, I simulated thousands of series with the features of this data to learn what the model could detect. This is statistical power.",
-   "If the slowdown were real and about the size estimated, the model would detect it in about 43 of every 100 samples (between 40 and 59, depending on assumptions). Detecting it almost every time would take an effect of about −18% a year."
+   "How often would the model detect a real slowdown? To estimate that probability, known as statistical power, I simulated 5,000 samples per scenario.",
+   "For an 11.3% drop in the relative growth factor, close to the estimate, the model detected the change in 43 out of 100 baseline samples. A separate calibration using independent errors and classical inference puts 80% power at a drop of about 18%."
   ],
-  "powerCaption": "Of 100 simulated samples in which the effect exists, how many times the model detects it at 5%.",
-  "powerOptions": ["Effect like the estimate (−11%)", "Large effect (−18%)"],
+  "powerCaption": "Detections per 100 simulated samples at the 5% level, with independent errors and a one-quarter Newey–West adjustment.",
+  "powerOptions": ["11.3% drop", "18.1% drop"],
   "powerDetected": "detect it",
   "powerMissed": "miss it",
   "powerItemsTitle": "And in the long run",
@@ -303,7 +362,7 @@
    "That the tariffs caused the slowdown. The same period saw sanctions, a pandemic, a chip shortage and memory cycles.",
    "That production moved. The data record the shipment destination.",
    "That the rest of Asia Pacific is a control group: the same shocks affected it too.",
-   "What happened in 2025. China’s share fell to 49.8%, but because the rest grew 44.3% and China 17.7%, and it is a first release outside the sample."
+   "That the fall to 49.8% in 2025 confirms the trend. This preliminary figure falls outside the main sample."
   ],
   "nextTag": "Semiconductors I",
   "nextTitle": "Who captured the market’s growth?",
@@ -312,9 +371,8 @@
   "processHeading": "07   /   Process",
   "processTitle": "How I built it",
   "process": [
-   "I extracted the China and rest-of-Asia-Pacific series from 120 monthly SIA reports in PDF, validated them against the WSTS total and used the 12-month revised version so every year has the same degree of revision. Quarter-end moving averages, multiplied by three, give 40 quarters and 39 non-overlapping changes.",
-   "The work had five phases: data construction, exploratory analysis, structural breaks, intervention and cointegration. Before estimating the main model I wrote a protocol with the date, the specification and the power, and recorded what I knew at that point.",
-   "Some decisions were about not doing things: I did not change the cointegration bootstrap specification after seeing the result, and I do not present 2025 as part of the sample. The charts on this page use the same tables R exports."
+   "I documented the intervention date, model specifications, power calculations and information available when designing the analysis. The design was retrospective and the protocol entered the repository history after estimation.",
+   "The charts use tables I exported from R. I reserved preliminary 2025 data for a sensitivity check because they had a shorter revision window."
   ],
   "scripts": "R scripts",
   "data": "Processed data",
@@ -332,13 +390,36 @@
    "Integration diagnostics",
    "Engle–Granger diagnostics"
   ],
-  "figuresNote": "Figures 7 and 8 extend the 2015–2018 pace to 2024: at that pace China would have reached 73.7%. They are left off the page because extending three years of growth over six more is not a credible counterfactual.",
+  "figuresNote": "Figures 7 and 8 extend the 2015–2018 pace to 2024: at that pace China would have reached 73.7%. They appear only in this gallery because extending three years of growth over six more is not a credible counterfactual.",
   "repo": "Semiconductors II repository",
   "contact": "Contact",
   "backTop": "Back to top ↑",
   "zoom": "Zoom in",
   "fit": "Fit",
   "close": "Close",
-  "enlarge": "Enlarge figure"
+  "enlarge": "Enlarge figure",
+  "growthTitle": "Did sales to China stop growing?",
+  "growthText": "Sales kept growing. Before the third quarter of 2018, estimated annual growth was 17.0% for sales to China and 6.1% for sales to the rest of the region. From that quarter onward, the ranking reversed, with growth rates of 2.0% and 3.5%, respectively.",
+  "growthNote": "The slowdown appears more pronounced in China. The confidence intervals for both changes include zero, so this comparison is indicative.",
+  "growthCaption": "Estimated annual sales growth by shipping destination",
+  "groupBy": "Group by",
+  "groups": ["By destination", "By period"],
+  "periods": ["Before 2018Q3", "From 2018Q3"],
+  "regions": ["China", "Rest of Asia Pacific"],
+  "growthSource": "Model estimates with equal seasonal weights. Report, Figure 6.",
+  "breakTitle": "Is there evidence of a structural break?",
+  "breakText": "The chart above shows how the estimate changes as the cutoff moves. In a separate exercise, the supF test looks for the strongest shift in each series’ quarterly growth and assesses how often such a signal could arise by chance when searching across dates.",
+  "breakNote": "The two series involving China point to 2018 and the global series to 2023. None shows sufficient evidence of a break at the 5% level.",
+  "breakLabels": ["World", "Sales to China", "China / rest of Asia Pacific"],
+  "breakCols": ["Series", "Candidate date", "p-value"],
+  "breakCaption": "supF test by series",
+  "breakSource": "IID bootstrap, 399 replications per series. P-values before Holm adjustment. Report, Section 3.",
+  "steps": [
+   ["Extraction", "I reconstructed sales from 120 monthly SIA reports."],
+   ["Harmonisation", "I used figures revised after twelve months to compare years on the same basis."],
+   ["Validation", "I checked regional totals against WSTS. In 116 of 120 months the gap was at most USD 20 million."],
+   ["Transformation", "I multiplied each quarter-end moving average by three to obtain 40 quarters and 39 changes."],
+   ["Econometrics", "In R, I tested for breaks, estimated the intervention model and assessed power and cointegration."]
+  ]
  }
 }

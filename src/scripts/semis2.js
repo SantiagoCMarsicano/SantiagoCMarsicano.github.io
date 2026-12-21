@@ -26,3 +26,15 @@ function theme(dark){body.classList.toggle('dark',dark);$('theme').textContent=d
 let choice='auto';try{choice=localStorage.getItem('portfolio-theme')||'auto'}catch{}
 theme(choice==='dark'||(choice==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches));
 $('theme').onclick=()=>{const dark=!body.classList.contains('dark');theme(dark);try{localStorage.setItem('portfolio-theme',dark?'dark':'light')}catch{}};
+
+// Regroup the same four rates without changing the scale.
+const growthControls = document.querySelector('.growth-chart .controls');
+const modes = growthControls.querySelectorAll('button');
+const views = document.querySelectorAll('[data-growth-view]');
+modes.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    modes.forEach((mode, i) => mode.setAttribute('aria-pressed', String(i === index)));
+    views.forEach((view, i) => { view.hidden = i !== index; });
+  });
+});
+growthControls.hidden = false;
