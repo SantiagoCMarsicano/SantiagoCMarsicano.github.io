@@ -36,7 +36,7 @@ const data=en?[
     "Customers",
     "How deep is each customer’s relationship with the bank?",
     "I classified each customer using four observable signals: holding at least two active accounts on average, having an active card, carrying an outstanding loan in at least half of the months and transacting in at least half of the months. Each signal adds one point. According to the dashboard, most customers fall in the middle tiers: about 30,900 with a linked relationship and 28,800 with a deep one, compared with 10,500 with a full relationship and 6,300 with a basic one.",
-    "The index turns an abstract concept into measurable dimensions, so it needs careful validation. Showing that full-relationship customers transact more would be circular, because transacting is one of its components. Whether depth matters has to be tested against variables that do not define it, such as deposits, tenure or delinquency. Deposits show why the question is worth asking: the mean per customer is USD 116,919 and the median USD 19,076, so a few very large balances pull the average up."
+    "Showing that full-relationship customers transact more would be circular, because transacting is one of the index components. I therefore compared it with variables that do not define it: deposits, tenure and delinquency. For deposits I use the median, because a few very large balances pull the mean up (USD 116,919 versus a median of USD 19,076)."
   ],
   [
     "Risk",
@@ -79,7 +79,7 @@ const data=en?[
     "Clientes",
     "¿Qué tan profunda es la relación de los clientes con el banco?",
     "Clasifiqué a cada cliente según cuatro señales observables: tener al menos dos cuentas activas en promedio, tener una tarjeta activa, mantener un préstamo vigente la mitad de los meses o más y operar la mitad de los meses o más. Cada señal suma un punto. Según el tablero, la mayoría se ubica en los niveles intermedios: unos 30.900 clientes con relación vinculada y 28.800 con relación profunda, frente a 10.500 con relación integral y 6.300 con relación básica.",
-    "El índice convierte un concepto abstracto en dimensiones medibles, y por eso hay que validarlo con cuidado. Mostrar que los clientes integrales operan más sería circular, porque operar es uno de sus componentes. Para saber si la profundidad importa hay que cruzarla con variables que no la definen, como los depósitos, la permanencia o la mora. Los depósitos muestran por qué vale la pena: el promedio por cliente es de USD 116.919 y la mediana de USD 19.076, de modo que unos pocos saldos muy altos elevan el promedio."
+    "Mostrar que los clientes integrales operan más sería circular, porque operar es uno de los componentes del índice. Por eso lo crucé con variables que no lo definen: depósitos, antigüedad y mora. Para los depósitos uso la mediana, porque unos pocos saldos muy altos elevan el promedio (USD 116.919 frente a una mediana de USD 19.076)."
   ],
   [
     "Riesgo",
@@ -100,8 +100,33 @@ const data=en?[
     "En las campañas dirigidas a personas, de cada 100 clientes seleccionados, unos 86 recibieron la campaña y alrededor de 9 respondieron positivamente. El 10,57 % de respuesta que muestra el tablero se calcula sobre quienes recibieron la campaña. Para evaluar el alcance comercial conviene seguir también cuántos terminaron contratando el producto."
   ]
 ];
+
+const depthData={
+ all:{n:[6300,30941,28784,10521],c:[[0,0.2,45.8,53.8],[0.7,89.3,21.0,89.0],[22.5,98.2,79.3,100],[100,100,100,100]],dep:[105,556,1269,3103],ten:[7.3,6.0,10.3,15.4],dpd:[25.2,7.4,7.2,7.8]},
+ ind:{n:[4617,26257,25026,8793],c:[[0,0.3,48.2,51.4],[0.5,91.0,20.1,88.4],[21.5,98.6,79.9,100],[100,100,100,100]],dep:[60,444,1056,2488],ten:[8.4,6.4,10.7,15.8],dpd:[28.6,8.3,7.8,8.7]},
+ biz:{n:[1683,4684,3758,1728],c:[[0,0.1,39.3,60.4],[1.9,79.6,26.1,92.4],[29.5,95.3,75.2,100],[100,100,100,100]],dep:[872,3431,7659,24569],ten:[4.5,4.0,7.9,13.6],dpd:[10.7,2.7,2.4,3.1]}
+};
+function depthMatrix(seg){
+ const d=depthData[seg],loc=en?'en-US':'es-UY',pc=en?'%':' %',f=(v,k)=>v.toLocaleString(loc,{minimumFractionDigits:k,maximumFractionDigits:k});
+ const L=en?{title:'What does each tier have?',segs:[['all','All'],['ind','Individuals'],['biz','Businesses']],rows:['Basic','Linked','Deep','Full'],cols:['Customers','2+ accounts','Card','Credit','Activity','Median deposits (thousand UYU)','Tenure (years)','30+ DPD (2021–2025)'],
+  cap:'Share of customers in each tier that meets each signal. Credit and activity: at least half of the months observed.',
+  find:'Across all customers, moving from linked to deep is mostly about credit (from 21% to 79% of customers). Reaching full requires a second account (from 22% to 100%). Median deposits and tenure rise with each step beyond linked, partly because more accounts tend to hold more balances. Delinquency does not: among linked, deep and full customers about 7–8% of loan-months were 30+ days past due, compared with 25% in the basic tier. That association can run both ways, since a delinquent customer may lose their card or stop transacting.',
+  robust:'Robustness: if the 50% thresholds change to 40% or 60%, 92–93% of customers keep their tier.',
+  method:'Own calculation from the Power BI model. Customers present in December 2026 (76,546); signals measured over 2021–2026, card status at the cutoff. Delinquency: share of loan-months 30+ days past due in 2021–2025, excluding the 2026 cutoff effect. Tenure: 2026 minus registration year.'}
+ :{title:'¿Qué tiene cada nivel?',segs:[['all','Todos'],['ind','Personas'],['biz','Empresas']],rows:['Básica','Vinculada','Profunda','Integral'],cols:['Clientes','2+ cuentas','Tarjeta','Crédito','Actividad','Depósito mediano (miles de UYU)','Antigüedad (años)','Mora 30+ (2021–2025)'],
+  cap:'Porcentaje de clientes de cada nivel que cumple cada señal. Crédito y actividad: al menos la mitad de los meses observados.',
+  find:'En el conjunto de clientes, para pasar de vinculada a profunda, lo que más cambia es el crédito (del 21 % al 79 % de los clientes). Para llegar a integral hace falta una segunda cuenta (del 22 % al 100 %). Desde el nivel vinculado, los depósitos medianos y la antigüedad crecen en cada escalón, en parte porque más cuentas suelen sumar más saldo. La mora no sigue ese patrón: entre los clientes vinculados, profundos e integrales, entre el 7 % y el 8 % de los meses-préstamo tuvo 30 días o más de atraso, frente al 25 % en la relación básica. Esa asociación puede ir en ambos sentidos, porque un cliente en mora puede perder la tarjeta o dejar de operar.',
+  robust:'Robustez: si los umbrales del 50 % pasan al 40 % o al 60 %, entre el 92 % y el 93 % de los clientes conserva su nivel.',
+  method:'Cálculo propio a partir del modelo de Power BI. Clientes presentes en diciembre de 2026 (76.546); señales medidas en 2021–2026, tarjeta según su estado al cierre. Mora: proporción de meses-préstamo con 30 días o más de atraso entre 2021 y 2025, para excluir el efecto de cierre de 2026. Antigüedad: 2026 menos el año de alta.'};
+ const head='<tr><th></th>'+L.cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr>';
+ const body=L.rows.map((r,i)=>'<tr><th scope="row">'+r+'</th><td>'+f(d.n[i],0)+'</td>'+d.c[i].map(v=>'<td class="heat" style="--v:'+v+'%">'+f(v,v%1?1:0)+pc+'</td>').join('')+'<td>'+f(d.dep[i],0)+'</td><td>'+f(d.ten[i],1)+'</td><td>'+f(d.dpd[i],1)+pc+'</td></tr>').join('');
+ const box=document.createElement('div');box.className='depth';
+ box.innerHTML='<h4>'+L.title+'</h4><div class="controls" role="group">'+L.segs.map(([k,t])=>'<button data-seg="'+k+'" aria-pressed="'+(k===seg)+'">'+t+'</button>').join('')+'</div><p class="note" id="depthcap">'+L.cap+'</p><div class="scroll"><table aria-describedby="depthcap"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div><p>'+L.find+'</p><p class="note">'+L.robust+'</p><p class="note">'+L.method+'</p>';
+ const old=$('reading').querySelector('.depth');old?old.replaceWith(box):$('reading').append(box);
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>depthMatrix(b.dataset.seg));
+}
 const images=Array.from({length:7},(_,i)=>'/img/btyt/Pag'+(i+1)+'.png');
-function show(i){const [label,q,h,analysis]=data[i];$('dashboard').src=images[i];$('dashboard').alt='Power BI · '+label;$('reading').innerHTML='<h3>'+q+'</h3><p>'+h+'</p><p>'+analysis+'</p>';[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+function show(i){const [label,q,h,analysis]=data[i];$('dashboard').src=images[i];$('dashboard').alt='Power BI · '+label;$('reading').innerHTML='<h3>'+q+'</h3><p>'+h+'</p><p>'+analysis+'</p>';if(i===3)depthMatrix('all');[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 data.forEach(([title],i)=>{const b=document.createElement('button');b.textContent=title;b.onclick=()=>show(i);$('tabs').append(b)});show(0);
 const dialog=document.querySelector('dialog');
 function zoom(on){$('pan').classList.toggle('zoom',on);$('zoom').textContent=en?(on?'Fit':'Zoom in'):on?'Ajustar':'Aumentar'}
