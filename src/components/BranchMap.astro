@@ -1,0 +1,103 @@
+---
+import departments from './departments.json';
+interface Props { locale: 'es'|'en' }
+const en = Astro.props.locale === 'en';
+const source = 'https://github.com/SantiagoCMarsicano/btyt-banking-analytics/blob/e0c5dfb2c2fb87acd3d933481109a6c39b39bbe7/';
+const initial = 'Maldonado';
+const labels: Record<string,string[]> = {
+ 'Cerro Largo':['Cerro','Largo'], 'Treinta y Tres':['Treinta','y Tres'],
+ 'San José':['San','José']
+};
+const network = departments.map(d => {
+ const gains = d.branches.filter(b=> b.net>0).length;
+ return {...d, gains, category: gains===0?'loss':gains===d.branches.length?'gain':'mixed'};
+});
+const legend = en ? ['Profits only','Mixed results','Losses only'] : ['Solo ganancias','Resultados mixtos','Solo pérdidas'];
+---
+<section id="red" aria-labelledby="map-title">
+ <small>04 &nbsp; / &nbsp; {en?'Branch network':'Red de sucursales'} · 2021–2026</small>
+ <h2 id="map-title">{en?'Where did the bank make money?':'¿Dónde ganó dinero el banco?'}</h2>
+ <p>{en?'30 of 37 branches turned a profit. Select a department to compare branches.':'30 de las 37 sucursales dieron ganancias. Elegí un departamento para comparar sus sucursales.'}</p>
+ <div class="atlas">
+  <div class="sheet">
+   <div class="key">{legend.map((label,i)=><span><i class={['gain','mixed','loss'][i]}></i>{label}</span>)}</div>
+   <svg viewBox="0 0 430 478" aria-hidden="true">
+    {network.map(d=><g class={d.category} data-dept={d.name} data-active={String(d.name===initial)}>
+     <title>{d.name}</title><path d={d.path}/>
+     {d.name==='Maldonado' ? <>
+      <path class="leader" d="M278 421 L303 452 H323"/>
+      <text x="364" y="456">Maldonado</text>
+     </> : d.name==='Montevideo' ? <>
+      <path class="leader" d="M182 431 L163 458 H140"/>
+      <text x="97" y="462">Montevideo</text>
+     </> : (labels[d.name]??[d.name]).map((line,i,lines)=>
+       <text x={d.x} y={d.y+4+14*(i-(lines.length-1)/2)}>{line}</text>)}
+    </g>)}
+   </svg>
+  </div>
+  <div class="reader">
+   <label for="dept">{en?'Department':'Departamento'}</label>
+   <select id="dept">{network.map(d=><option selected={initial===d.name}>{d.name}</option>)}</select>
+   <div aria-live="polite" aria-atomic="true">
+    {network.map(d=><div data-panel={d.name} hidden={d.name!==initial}>
+     <h3><i class={d.category}></i> {d.name}</h3>
+     <p>{en?`${d.gains} of ${d.branches.length} profitable`:`${d.gains} de ${d.branches.length} con ganancias`}</p>
+     <div class="unit">{en?'Cumulative net income · USD millions':'Resultado neto acumulado · millones de USD'}</div>
+     {d.branches.map(b=><div class="entry">
+      <div>{b.name} <strong class:list={{negative:b.net<0}}>{b.net<0?'−':'+'}{Math.abs(b.net)}</strong></div>
+      <div class="axis"><div class:list={{negative:b.net<0}} style={`width:${Math.abs(b.net)}%`}></div></div>
+     </div>)}
+    </div>)}
+   </div>
+  </div>
+ </div>
+ <p class="credit">{en?'Synthetic data. Rounded values from the ':'Datos sintéticos. Cifras redondeadas del '}
+ <a href={source+'docs/assets/Pag3.png'}>{en?'Power BI report':'tablero de Power BI'}</a> ·
+ <a href={source+'worlds/SMOKE/33/data/operational/branches.csv'}>{en?'Branch directory':'Sucursales'}</a> ·
+ <a href="https://www.naturalearthdata.com/">{en?'Boundaries':'Límites'} · Natural Earth</a></p>
+</section>
+<script is:inline>
+(() => {
+ const root = document.getElementById('red');
+ const select = root.querySelector('select');
+ const areas = root.querySelectorAll('[data-dept]');
+ function show(name) {
+   select.value = name;
+   for (const area of areas) area.dataset.active = String(area.dataset.dept === name);
+   for (const panel of root.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== name;
+ }
+ select.addEventListener('change', () => show(select.value));
+ for (const area of areas) area.addEventListener('click', () => show(area.dataset.dept));
+ show(select.value);
+})();
+</script>
+<style>
+.atlas{display:grid;grid-template-columns:1.15fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.sheet{padding:22px 10px;background:color-mix(in srgb,var(--teal) 4%,var(--panel))}
+.key{display:flex;flex-wrap:wrap;gap:5px 15px;justify-content:center;font-size:13px}
+i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--tone);margin-right:6px}
+.gain{--tone:#8dcbb8}.loss{--tone:#ef9b90}.mixed{--tone:#f1cc7b}
+svg{display:block;width:100%;max-width:450px;margin:12px auto 0}
+g[data-active=true] path:not(.leader){stroke:var(--tone);stroke-width:2.5}
+g{cursor:pointer;fill:var(--tone)}
+path{stroke:var(--panel);stroke-width:1.5;stroke-linejoin:round}
+g:hover path:not(.leader),g[data-active=true] path:not(.leader){fill:#183946;stroke:var(--ink)}
+text{fill:#102b33;text-anchor:middle;font:700 12px Plex,Arial,sans-serif}
+g:hover text,g[data-active=true] text{fill:white}
+g[data-dept=Canelones] text{font-size:11px}
+g path.leader{stroke:var(--ink);fill:none;pointer-events:none}
+g[data-dept=Montevideo] text,g[data-dept=Maldonado] text{fill:var(--ink);text-decoration:underline}
+.reader{padding:clamp(20px,4vw,50px);align-self:center}
+label,.unit{display:block;color:var(--muted);font-size:14px}
+select{margin:6px 0 20px;width:100%;padding:10px;font:inherit;border-radius:9px;color:var(--ink);background:var(--panel);border:1px solid var(--line)}
+h3{font-size:34px;margin:0 0 4px}
+.entry{margin-top:14px}
+.entry>div:first-child{display:flex;justify-content:space-between;gap:8px}
+strong{color:var(--teal)}strong.negative{color:var(--red)}
+.axis{margin-top:6px;background:var(--paper);border-radius:4px;position:relative;height:8px}
+.axis:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--muted)}
+.axis div{position:absolute;left:50%;background:var(--teal);height:100%;border-radius:0 3px 3px 0}
+.axis .negative{left:auto;right:50%;background:var(--red);border-radius:3px 0 0 3px}
+.credit{margin:12px 0;font-size:13px;max-width:none}
+@media(max-width:760px){.atlas{grid-template-columns:1fr}.key{font-size:12px}.sheet{padding:14px 4px}.reader{padding:18px}select{margin-bottom:12px}}
+</style>
