@@ -18,7 +18,7 @@
     "biTitle": "Power BI y el análisis de negocio",
     "viewsLink": "Ver las vistas SQL",
     "queryDescription": "En esta consulta agrupé los registros mensuales por año, conté los meses disponibles y sumé ingresos, costos y resultado neto. Cada año del gráfico tiene doce meses de información.",
-    "postgresIntro": "Concentré los datos del banco en PostgreSQL y preparé vistas SQL para que Power BI pudiera analizar millones de transacciones sin cargar una por una.",
+    "postgresIntro": "Organicé 23 tablas en siete esquemas de PostgreSQL. Cada esquema agrupa datos de una parte del negocio. Para el mapa, por ejemplo, vinculé cada sucursal con sus resultados mensuales y su departamento.",
     "postgresTitle": "PostgreSQL y SQL",
     "generatorsLink": "Ver los generadores .py",
     "snapshot": "construye un registro mensual de cada préstamo para seguir su saldo y sus atrasos.",
@@ -31,7 +31,7 @@
     "processHeading": "05   /   El proceso",
     "expand": "Ampliar",
     "screenshots": "Capturas originales · Cada tablero conserva sus filtros y unidades.",
-    "explore": "Explorá el banco",
+    "explore": "¿Cuándo empezó a perder terreno BTYT?",
     "creditTrend": "Las cohortes recientes muestran menos mora, pero tuvieron menos tiempo para acumular atrasos. Para evaluar los criterios de otorgamiento habría que comparar préstamos de igual antigüedad.",
     "incomeBridge": "En 2026, el margen neto cayó del 26,02 % al 20,95 % y la proporción de la cartera con 90 días o más de atraso pasó del 1,70 % al 3,71 %. El aumento de las pérdidas crediticias fue el principal factor detrás de la caída del resultado neto. A tipo de cambio de 2025, restó USD 33,7 millones.",
     "riskTitle": "Un cambio de tendencia",
@@ -75,7 +75,20 @@
     "alt9": "Consulta SQL y resultados anuales",
     "alt10": "Ampliar tablero de sucursales",
     "alt11": "Power BI · Sucursales",
-    "alt12": "Vista ampliada"
+    "alt12": "Vista ampliada",
+    "marketIntro": "En 2024, el margen neto alcanzó su máximo del período (26,66 %), mientras la cuota de mercado simulada bajaba del 4,85 % al 3,85 %. La pérdida de posición competitiva empezó antes del repunte de la mora de 2026. ¿Qué cambió en el negocio durante esos dos años?",
+    "schemaTitle": "¿Qué contiene cada esquema?",
+    "schemas": {
+      "core": "Sucursales, clientes, cuentas y productos.",
+      "banking": "Tarjetas, préstamos, transacciones, saldos e historial mensual de créditos.",
+      "marketing": "Campañas, clientes asociados y exposiciones.",
+      "reference": "Canales y zonas geográficas de las campañas.",
+      "market": "Instituciones, balances y posición competitiva simulada.",
+      "macro": "Entorno macroeconómico y shocks externos.",
+      "performance": "Resultados mensuales del banco y de cada sucursal."
+    },
+    "analyticsRole": "Un esquema adicional, analytics, reúne las vistas SQL. Allí definí cómo combinar y resumir los datos para que Power BI pueda consultar, por ejemplo, la actividad mensual sin recorrer cada transacción.",
+    "modelLink": "Ver las 23 tablas en GitHub"
   },
   "en": {
     "close": "Close",
@@ -96,7 +109,7 @@
     "biTitle": "Business analysis in Power BI",
     "viewsLink": "View SQL views",
     "queryDescription": "This query groups monthly records by year, counts the months available and sums revenue, expenses and net income. Every year in the chart covers twelve months.",
-    "postgresIntro": "I consolidated the bank’s data in PostgreSQL and built SQL views to analyze millions of transactions without importing each one into Power BI.",
+    "postgresIntro": "I organized 23 tables into seven PostgreSQL schemas, each covering a different part of the business. For the map, for example, I linked each branch to its monthly results and its department.",
     "postgresTitle": "PostgreSQL and SQL",
     "generatorsLink": "View the Python scripts",
     "snapshot": "creates monthly records of each loan to track balances and arrears.",
@@ -109,7 +122,7 @@
     "processHeading": "05 / Process",
     "expand": "Enlarge",
     "screenshots": "Original screenshots in Spanish · Each dashboard retains its own filters and units.",
-    "explore": "Explore the bank",
+    "explore": "When did BTYT start losing ground?",
     "creditTrend": "Recent cohorts show lower delinquency but have had less time to fall behind. Assessing lending standards requires comparing loans of the same age.",
     "incomeBridge": "In 2026, the net margin fell from 26.02% to 20.95% as the share of credit exposure at least 90 days past due rose from 1.70% to 3.71%. Higher credit losses were the main driver of the decline in net income, reducing earnings by USD 33.7 million at the 2025 exchange rate.",
     "riskTitle": "A reversal in the trend",
@@ -153,6 +166,19 @@
     "alt9": "SQL query and annual results",
     "alt10": "Enlarge branch dashboard",
     "alt11": "Power BI · Branches",
-    "alt12": "Expanded view"
+    "alt12": "Expanded view",
+    "marketIntro": "In 2024, net margin peaked at 26.66% while simulated market share fell from 4.85% to 3.85%. BTYT began losing ground before delinquencies rose in 2026. What changed in the business over those two years?",
+    "schemaTitle": "What does each schema contain?",
+    "schemas": {
+      "core": "Branches, customers, accounts and products.",
+      "banking": "Cards, loans, transactions, balances and monthly loan history.",
+      "marketing": "Campaigns, associated customers and exposures.",
+      "reference": "Campaign channels and geographic areas.",
+      "market": "Institutions, financial statements and simulated competitive position.",
+      "macro": "Macroeconomic conditions and external shocks.",
+      "performance": "Monthly results for the bank and each branch."
+    },
+    "analyticsRole": "A separate schema, analytics, holds the SQL views. I defined how to combine and summarize the data so Power BI can query monthly activity without scanning individual transactions.",
+    "modelLink": "Explore all 23 tables on GitHub"
   }
 }

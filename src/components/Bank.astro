@@ -37,6 +37,7 @@ const t=content[locale];
 <p>{t.creditTrend}</p>
 </section>
 <section id="visor"><small>03 &nbsp; / &nbsp; Power BI</small><h2>{t.explore}</h2>
+<p>{t.marketIntro}</p>
 <div id="tabs" role="group" aria-label={t.alt3}></div>
 <button class="shot" aria-label={t.alt4}><img id="dashboard" alt=""></button>
 <div class="row caption"><span>{t.screenshots}</span><button id="expand">{t.expand}</button></div>
@@ -56,6 +57,10 @@ const t=content[locale];
 <a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics/tree/main/scripts/generators/">{t.generatorsLink}</a></div>
 <button class="shot" aria-label={t.alt6}><img src="/img/btyt/python-world-builder.png" alt={t.alt7}></button></div>
 <div class="step split" hidden><div><h3>{t.postgresTitle}</h3><p>{t.postgresIntro}</p>
+<details><summary>{t.schemaTitle}</summary>
+<ul>{Object.entries(t.schemas).map(([name,description])=><li><strong>{name}</strong> · {description}</li>)}</ul>
+<p>{t.analyticsRole}</p>
+<a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics/blob/main/docs/dbprocess/load_postgresql.md">{t.modelLink}</a></details>
 <p>{t.queryDescription}</p>
 <a href="https://github.com/SantiagoCMarsicano/btyt-banking-analytics/tree/main/scripts/sql/views/">{t.viewsLink}</a></div>
 <button class="shot" aria-label={t.alt8}><img src="/img/btyt/postgresql-annual-performance.png" alt={t.alt9}></button></div>
