@@ -63,3 +63,9 @@ nav .preferences a{color:#175566;text-decoration:underline}
 body.dark nav .preferences a{color:#92ced3}
 nav .preferences{display:flex;align-items:center;gap:24px;font-size:15px}
 @media(max-width:720px){nav .preferences{gap:10px;font-size:13px}}
+.depth{margin-top:26px}.depth h4{font:400 23px Fraunces,Georgia,serif;margin:0 0 12px}.depth .controls{justify-content:flex-start;margin-bottom:12px}
+.depth .scroll{overflow-x:auto;margin-bottom:14px}.depth table{border-collapse:collapse;font-size:14px;min-width:640px;width:100%}
+.depth caption{text-align:left;font-size:13px;color:var(--muted);padding-bottom:8px}
+.depth th,.depth td{padding:7px 9px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.depth thead th{white-space:normal;font-weight:normal;font-size:12px;color:var(--muted);vertical-align:bottom}.depth tbody th{text-align:left;font-weight:bold}
+.depth td.heat{background:color-mix(in srgb,var(--teal) calc(var(--v) * .45),transparent)}
