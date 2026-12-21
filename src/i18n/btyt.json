@@ -131,10 +131,7 @@
       "market": 5,
       "macro": 2,
       "performance": 2
-    },
-    "behindTitle": "Detrás del escenario",
-    "behindText": "Como constructor del banco sé algo que el analista no ve en los datos. Para que el historial de pagos coincida con el estado final de cada préstamo, el generador obliga a los préstamos que terminan el período en incumplimiento a dejar de pagar en sus últimos meses. Esa regla concentra parte del deterioro crediticio en el segundo semestre de 2026 y explica que la pérdida de diciembre sea cero. Todavía no cuantifiqué su peso en la caída del resultado. Antes de BTYT II, evaluaré cuánto de este deterioro responde a las reglas del generador y si estas introducen patrones artificiales que puedan sesgar los modelos predictivos.",
-    "behindLink": "Ver la regla en el generador"
+    }
   },
   "en": {
     "close": "Close",
@@ -268,9 +265,6 @@
       "market": 5,
       "macro": 2,
       "performance": 2
-    },
-    "behindTitle": "Behind the scenes",
-    "behindText": "As the bank’s builder, I know something the analyst cannot see in the data. To make each loan’s payment history match its final status, the generator forces loans that end the period in default to stop paying in their last months. That rule concentrates part of the credit deterioration in the second half of 2026 and explains why December’s credit loss is zero. I have not yet quantified its share of the drop in net income. Before BTYT II, I will assess how much of this deterioration stems from the generator’s rules and whether they introduce artificial patterns that could bias predictive models.",
-    "behindLink": "See the rule in the generator"
+    }
   }
 }

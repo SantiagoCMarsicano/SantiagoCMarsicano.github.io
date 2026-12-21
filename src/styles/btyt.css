@@ -80,7 +80,6 @@ nav .preferences{display:flex;align-items:center;gap:24px;font-size:15px}
 .flow>span{text-align:center;color:var(--muted);line-height:1}
 .schemas{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}
 .schemas span{border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-size:13px;color:var(--muted);cursor:help}.schemas b{color:var(--ink)}
-.behind{margin-top:36px;padding:22px 24px;border:1px dashed var(--line);border-radius:16px}.behind h3{margin:0 0 10px}
 @media(max-width:760px){.outlook{grid-template-columns:1fr}}
 .depth td.wf{position:relative;width:55%;min-width:220px;padding:0}.depth td.wf span{position:absolute;top:7px;bottom:7px;border-radius:2px}
 .depth td.dv{position:relative;width:50%;min-width:200px;padding:0;background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat}.depth td.dv span{position:absolute;top:7px;bottom:7px;border-radius:2px}
