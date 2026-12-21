@@ -82,3 +82,11 @@ nav .preferences{display:flex;align-items:center;gap:24px;font-size:15px}
 .schemas span{border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-size:13px;color:var(--muted);cursor:help}.schemas b{color:var(--ink)}
 .behind{margin-top:36px;padding:22px 24px;border:1px dashed var(--line);border-radius:16px}.behind h3{margin:0 0 10px}
 @media(max-width:760px){.outlook{grid-template-columns:1fr}}
+.depth td.wf{position:relative;width:55%;min-width:220px;padding:0}.depth td.wf span{position:absolute;top:7px;bottom:7px;border-radius:2px}
+.depth td.dv{position:relative;width:50%;min-width:200px;padding:0;background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat}.depth td.dv span{position:absolute;top:7px;bottom:7px;border-radius:2px}
+.depth .pos{background:var(--teal)}.depth .neg{background:var(--red)}.depth .tot{background:var(--muted)}
+.depth td.bad{color:var(--red)}.depth td.good{color:var(--teal)}.depth td.off{color:var(--line)}
+.depth td.y26{outline:2px solid var(--red);outline-offset:-3px}.depth tr.sum th,.depth tr.sum td{font-weight:bold;border-top:2px solid var(--line)}
+.depth tr.flag th,.depth tr.flag td{color:var(--red)}
+.depth .go{font-size:14px;color:var(--muted)}.depth .go button,.depth .go a{background:none;border:0;padding:0;font:inherit;color:var(--teal);text-decoration:underline;cursor:pointer}.depth .go span{color:var(--muted)}
+.depth thead th:first-child{text-align:left}
