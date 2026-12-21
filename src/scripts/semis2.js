@@ -25,6 +25,7 @@ function selectRow(index) {
   const view = viewsByRow[index][level];
   info.querySelector('b').textContent = view.summary;
   info.querySelector('strong').textContent = view.status;
+  info.querySelector('strong').classList.toggle('no', !view.sig);
   info.querySelector('span').textContent = rows[index].dataset.desc;
 }
 rows.forEach((row,i) => row.addEventListener('click', () => selectRow(i)));

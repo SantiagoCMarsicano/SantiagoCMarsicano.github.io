@@ -18,6 +18,7 @@
   "viewResults": "Ver resultados ↓",
   "report": "Informe (PDF)",
   "howDone": "Cómo lo hice",
+  "keyFigure": "La cifra principal es el −10,6 %: cuánto menos creció China frente al resto de Asia Pacífico desde 2018. Las otras dos la explican: ese cociente pasó de crecer un 10,3 % a caer un 1,4 % por año, y las ventas a China pasaron de crecer un 17 % a un 2 % anual.",
   "stats": [
    ["56,0 %", "De las ventas de la región con destino a China (2018), casi igual hasta 2021"],
    ["−10,6 %", "Cambio estimado en el factor de crecimiento anual de China frente al resto de Asia Pacífico"],
@@ -244,6 +245,7 @@
   "viewResults": "See results ↓",
   "report": "Report (PDF)",
   "howDone": "How I built it",
+  "keyFigure": "The headline figure is −10.6%: how much less China grew relative to the rest of Asia Pacific after 2018. The other two explain it: that ratio went from growing 10.3% to falling 1.4% a year, and sales to China went from growing 17% to 2% a year.",
   "stats": [
    ["56.0%", "Of regional sales shipped to China (2018), almost unchanged until 2021"],
    ["−10.6%", "Estimated change in China’s annual growth factor relative to the rest of Asia Pacific"],

@@ -74,6 +74,7 @@ import '../styles/motion.css';
 <p class="answer">{t.answer}</p>
 <div class="actions"><a href="#pregunta">{t.viewResults}</a><a href={pdf}>{t.report}</a><a href="#proceso">{t.howDone}</a></div>
 <div class="stats">{t.stats.map(([v,l])=><div><strong>{v}</strong>{l}</div>)}</div>
+<p class="keyfig">{t.keyFigure}</p>
 </header>
 
 <section id="pregunta"><small>{t.q1Heading}</small><h2>{t.q1Title}</h2>
@@ -146,7 +147,7 @@ import '../styles/motion.css';
     </li>
   })}</ol>
   <div class="vaxis" aria-hidden="true"><span></span><span class="ticks">{[-20,-10,0].map(v=><i style={{left:fx(v)}}>{v===0?'0':signed(v,0)}</i>)}</span><span></span></div>
-  <output id="vinfo" aria-live="polite"><b>{vlabel('main')[0]} · {signed(variants[0].est)} · {en?'95% CI':'IC 95 %'} ({signed(variants[0].intervals[95][0])} {en?'to':'a'} {signed(variants[0].intervals[95][1])})</b><strong>{t.ciNo}{pct(5,0)}</strong><span>{vlabel('main')[1]}</span></output>
+  <output id="vinfo" aria-live="polite"><b>{vlabel('main')[0]} · {signed(variants[0].est)} · {en?'95% CI':'IC 95 %'} ({signed(variants[0].intervals[95][0])} {en?'to':'a'} {signed(variants[0].intervals[95][1])})</b><strong class="no">{t.ciNo}{pct(5,0)}</strong><span>{vlabel('main')[1]}</span></output>
 </figure><div class="more"><h3 class="others-title">{t.modelItemsTitle}</h3><dl class="others">{t.modelItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl><p class="note">{t.modelNote}</p></div></div>
 <div class="split research-detail">
   <div>

@@ -155,6 +155,8 @@
 .sensitivity .vrow.on .vp {color:inherit}
 .sensitivity #vinfo {border-top:1px solid var(--line);padding-top:12px}
 .sensitivity #vinfo strong {color:var(--teal)}
+.sensitivity #vinfo strong.no {color:var(--muted)}
+.semis2 header .keyfig{max-width:none;margin:16px 0 0;font-size:14px;color:#cad4da}
 #modelo .more .note {white-space:pre-line}
 @media(max-width:1000px) and (min-width:781px),(max-width:470px){
   .ci-controls span {flex-basis:100%}
