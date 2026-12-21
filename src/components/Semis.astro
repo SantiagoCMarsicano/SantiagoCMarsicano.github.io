@@ -88,7 +88,8 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 </header>
 
 <section id="mercado"><small>{t.marketHeading}</small><h2>{t.marketTitle}</h2>
-<div class="split"><div>{t.market.map(p=><p>{p}</p>)}</div>
+<div class="split"><div>{t.market.map(p=><p>{p}</p>)}
+<h3 class="others-title">{t.marketItemsTitle}</h3><dl class="others">{t.marketItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl></div>
 <figure class="chart"><figcaption>{t.marketCaption}</figcaption>
 <svg class="plot" viewBox={`0 0 ${W-100} ${H}`} role="img" aria-label={t.marketTitle}>
 {[200,400,600,800].map(v=><g><path class="grid" d={`M${L} ${yS(v)}H${W-R+20}`}/><text class="tick" x={L-8} y={yS(v)+4} text-anchor="end">{v}</text></g>)}
@@ -104,7 +105,8 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 </section>
 
 <section id="destinos"><small>{t.regionsHeading}</small><h2>{t.regionsTitle}</h2>
-<div class="split"><div>{t.regions.map(p=><p>{p}</p>)}</div>
+<div class="split"><div>{t.regions.map(p=><p>{p}</p>)}
+<h3 class="others-title">{t.regionsItemsTitle}</h3><dl class="others">{t.regionsItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl></div>
 <figure class="chart"><div class="controls" role="group" aria-label={t.groupLabel}><button id="blocs" aria-pressed="false">{t.twoBlocs}</button><button id="four" aria-pressed="true">{t.fourRegions}</button></div>
 <figcaption>{t.regionsCaption}</figcaption>
 <svg class="plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.regionsTitle}>
@@ -138,7 +140,8 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 </section>
 
 <section id="valor"><small>{t.valueHeading}</small><h2>{t.valueTitle}</h2>
-<div class="split"><div>{t.value.map(p=><p>{p}</p>)}</div>
+<div class="split"><div>{t.value.map(p=><p>{p}</p>)}
+<h3 class="others-title">{t.valueItemsTitle}</h3><dl class="others">{t.valueItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl><p class="note">{t.valueNote}</p></div>
 <figure class="chart"><figcaption>{t.valueCaption}</figcaption>
 <ul class="ratios">{ratios.map(r=><li class={r.f}><b>{r.f}</b><span class="track"><span style={`width:${(r.r/maxR*100).toFixed(1)}%`}></span></span><strong>{num(r.r)}×</strong><i>{num(r.cap,0)} {t.capLabel} / {num(r.rev)} {t.revLabel}</i></li>)}</ul>
 </figure></div>

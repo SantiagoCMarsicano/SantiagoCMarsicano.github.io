@@ -168,7 +168,65 @@
     "ASML",
     "Vende las máquinas de litografía con las que otras empresas fabrican chips. Multiplicó sus ingresos por 4,7, algo menos que el grupo, y su participación pasó del 9,0 % al 8,0 %."
    ]
-  ]
+  ],
+  "marketItemsTitle": "Cuatro etapas",
+  "marketItems": [
+   [
+    "2010–2016",
+    "Estancamiento. Las ventas oscilaron entre 292 y 339 mil millones de dólares."
+   ],
+   [
+    "2017–2019",
+    "Auge y caída. Subieron un 21,6 % en 2017 y un 13,7 % en 2018, y cayeron un 12,1 % en 2019."
+   ],
+   [
+    "2020–2022",
+    "Pandemia y escasez de chips. Crecieron un 6,8 % en 2020 y un 26,2 % en 2021, hasta 574 mil millones en 2022."
+   ],
+   [
+    "2023–2025",
+    "IA generativa. Tras caer un 8,2 % en 2023, crecieron un 19,7 % en 2024 y un 26,2 % en 2025."
+   ]
+  ],
+  "regionsItemsTitle": "Quién aportó el crecimiento",
+  "regionsItems": [
+   [
+    "Asia Pacífico",
+    "De 160,0 a 439,7 mil millones. Aportó el 56 % de los 497 mil millones adicionales entre 2010 y 2025."
+   ],
+   [
+    "América",
+    "De 53,7 a 256,5 mil millones, casi cinco veces más. Aportó el 41 % del aumento."
+   ],
+   [
+    "Europa",
+    "De 38,1 a 54,7 mil millones. Aportó el 3 %."
+   ],
+   [
+    "Japón",
+    "De 46,6 a 44,7 mil millones. Es el único destino que recibió menos en 2025 que en 2010."
+   ]
+  ],
+  "valueItemsTitle": "Empresa por empresa",
+  "valueItems": [
+   [
+    "NVIDIA",
+    "Su capitalización, de 4.638 mil millones de dólares, casi duplica la suma de las otras cuatro (2.509 mil millones)."
+   ],
+   [
+    "TSMC",
+    "Vale 1.570 mil millones, 12,8 veces sus ingresos. Es la segunda del grupo en ingresos y en valor."
+   ],
+   [
+    "ASML y AMD",
+    "Valen 11,3 y 10,1 veces lo que facturan: 416 y 350 mil millones, respectivamente."
+   ],
+   [
+    "Intel",
+    "Vale menos que AMD en bolsa (173 frente a 350 mil millones), aunque factura 1,5 veces más."
+   ]
+  ],
+  "valueNote": "La capitalización es una foto del cierre de 2025 y cambia todos los días."
  },
  "en": {
   "slug": "/en/semiconductors-i/",
@@ -339,6 +397,64 @@
     "ASML",
     "It sells the lithography machines that other companies use to make chips. Its revenue grew 4.7 times, slightly less than the group, and its share went from 9.0% to 8.0%."
    ]
-  ]
+  ],
+  "marketItemsTitle": "Four stages",
+  "marketItems": [
+   [
+    "2010–2016",
+    "Stagnation. Sales moved between USD 292 billion and USD 339 billion."
+   ],
+   [
+    "2017–2019",
+    "Boom and bust. They rose 21.6% in 2017 and 13.7% in 2018, then fell 12.1% in 2019."
+   ],
+   [
+    "2020–2022",
+    "Pandemic and chip shortage. They grew 6.8% in 2020 and 26.2% in 2021, reaching USD 574 billion in 2022."
+   ],
+   [
+    "2023–2025",
+    "Generative AI. After falling 8.2% in 2023, they grew 19.7% in 2024 and 26.2% in 2025."
+   ]
+  ],
+  "regionsItemsTitle": "Where the growth went",
+  "regionsItems": [
+   [
+    "Asia Pacific",
+    "From USD 160.0 billion to 439.7 billion. It took 56% of the extra USD 497 billion between 2010 and 2025."
+   ],
+   [
+    "Americas",
+    "From USD 53.7 billion to 256.5 billion, almost five times more. It took 41% of the increase."
+   ],
+   [
+    "Europe",
+    "From USD 38.1 billion to 54.7 billion. It took 3%."
+   ],
+   [
+    "Japan",
+    "From USD 46.6 billion to 44.7 billion. It is the only destination that received less in 2025 than in 2010."
+   ]
+  ],
+  "valueItemsTitle": "Company by company",
+  "valueItems": [
+   [
+    "NVIDIA",
+    "Its market cap of USD 4,638 billion is almost twice the other four combined (USD 2,509 billion)."
+   ],
+   [
+    "TSMC",
+    "Worth USD 1,570 billion, 12.8 times its revenue. It ranks second in the group by both revenue and value."
+   ],
+   [
+    "ASML and AMD",
+    "Worth 11.3 and 10.1 times their revenue: USD 416 billion and 350 billion respectively."
+   ],
+   [
+    "Intel",
+    "Worth less than AMD (USD 173 billion against 350 billion), although its revenue is 1.5 times larger."
+   ]
+  ],
+  "valueNote": "Market capitalization is a snapshot at the end of 2025 and changes every day."
  }
 }
