@@ -1,0 +1,162 @@
+---
+import '../styles/btyt.css';
+import '../styles/semis.css';
+import content from '../i18n/semis1.json';
+import data from '../data/semis1.json';
+interface Props {locale:'en'|'es'}
+const {locale}=Astro.props;
+const en=locale==='en';
+const t=content[locale];
+const other=content[en?'es':'en'].slug;
+const home=en?'/en/':'/';
+const repo='https://github.com/SantiagoCMarsicano/semiconductor-analysis';
+const pdf=repo+'/blob/main/report/semiconductor_industry_2010_2025'+(en?'':'_ES')+'.pdf';
+const semisII='https://github.com/SantiagoCMarsicano/semiconductor-trade-policy-analysis'+(en?'':'/blob/main/README_ES.md');
+const num=(v:number,d=1)=>v.toLocaleString(en?'en-US':'es-UY',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(v:number,d=1)=>num(v,d)+(en?'%':' %');
+const {years,world,regions,firms}=data as any;
+
+// Shared geometry for the two line charts (viewBox units)
+const W=560,H=330,L=46,R=150,T=22,B=34;
+const x=(i:number)=>L+i*(W-L-R)/(years.length-1);
+const scale=(lo:number,hi:number)=>(v:number)=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+const path=(vals:number[],y:(v:number)=>number)=>vals.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+// Spread end labels so they never overlap
+function spread(items:{y:number}[],gap=22,max=1e9){const s=[...items].sort((a,b)=>a.y-b.y);for(let k=1;k<s.length;k++)if(s[k].y-s[k-1].y<gap)s[k].y=s[k-1].y+gap;
+ if(s.length&&s.at(-1)!.y>max){s.at(-1)!.y=max;for(let k=s.length-2;k>=0;k--)if(s[k+1].y-s[k].y<gap)s[k].y=s[k+1].y-gap}
+ return items}
+
+// 01 Global sales
+const yS=scale(200,800);
+const marks=[2017,2020,2023].map((yr,k)=>({x:x(years.indexOf(yr)),l:'ABC'[k]}));
+const salesPts=world.map((v:number,i:number)=>({x:x(i),y:yS(v),yr:years[i],v,ch:i?(v/world[i-1]-1)*100:null}));
+
+// 02 Regional shares
+const yR=scale(0,80);
+const total=world;
+const share=(arr:number[])=>arr.map((v,i)=>v/total[i]*100);
+const blocs=[
+ {key:'East',vals:share(regions['Japan'].map((v:number,i:number)=>v+regions['Asia Pacific'][i])),cls:'s-ink'},
+ {key:'West',vals:share(regions['Americas'].map((v:number,i:number)=>v+regions['Europe'][i])),cls:'s-teal'}];
+const four=[
+ {key:'Asia Pacific',vals:share(regions['Asia Pacific']),cls:'s-ink'},
+ {key:'Americas',vals:share(regions['Americas']),cls:'s-teal'},
+ {key:'Japan',vals:share(regions['Japan']),cls:'s-red dash'},
+ {key:'Europe',vals:share(regions['Europe']),cls:'s-red'}];
+const lines=(set:any[])=>spread(set.map(s=>({...s,d:path(s.vals,yR),y:yR(s.vals.at(-1))-8})),42,262);
+
+// 03 Slope chart of revenue shares
+const order=['NVIDIA','TSMC','Intel','ASML','AMD'];
+const sum=(k:'2011'|'2025')=>order.reduce((a,f)=>a+firms[f][k],0);
+const t11=sum('2011'),t25=sum('2025');
+const yF=(v:number)=>24+260*(1-v/70);
+const cls:Record<string,string>={NVIDIA:'s-teal',Intel:'s-red',TSMC:'s-ink',ASML:'s-muted',AMD:'s-muted'};
+const slope=order.map(f=>({f,a:firms[f]['2011']/t11*100,b:firms[f]['2025']/t25*100,cls:cls[f]}));
+const left=spread(slope.map(s=>({f:s.f,y:yF(s.a)})),22,284),right=spread(slope.map(s=>({f:s.f,y:yF(s.b)})),22,284);
+
+// 04 Market cap over revenue
+const ratios=order.map(f=>({f,r:firms[f].cap2025/firms[f]['2025'],cap:firms[f].cap2025,rev:firms[f]['2025']})).sort((a,b)=>b.r-a.r);
+const maxR=Math.ceil(ratios[0].r);
+const figs=t.figureNames.map((n:string,i:number)=>{const id=String(i+1).padStart(2,'0');return {n,id}});
+const files=['global_semiconductor_sales','regional_semiconductor_sales','regional_market_share','regional_growth_index','regional_market_share_comparison','semiconductors_smartphones_gaming_index','scatter_semiconductors_related_markets','company_revenue_index','company_revenues_2011_2025','company_revenue_share','market_cap_2025','market_cap_vs_revenue'];
+---
+<!doctype html>
+<html lang={locale}><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{t.metaTitle} | Santiago Castillo Marsicano</title>
+<meta name="description" content={t.intro}/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="canonical" href={new URL(t.slug,Astro.site)}/>
+<link rel="alternate" hreflang="es" href={new URL(content.es.slug,Astro.site)}/><link rel="alternate" hreflang="en" href={new URL(content.en.slug,Astro.site)}/><link rel="alternate" hreflang="x-default" href={new URL(content.es.slug,Astro.site)}/>
+<meta property="og:type" content="article"/><meta property="og:site_name" content="Santiago Castillo Marsicano"/>
+<meta property="og:title" content={t.metaTitle}/><meta property="og:description" content={t.intro}/>
+<meta property="og:url" content={new URL(t.slug,Astro.site)}/><meta property="og:locale" content={en?'en_US':'es_UY'}/>
+<meta property="og:image" content={new URL('/img/og-semis1-'+locale+'.png',Astro.site)}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+</head><body class="semis" data-unit={t.unitBn} data-prev={t.vsPrev} data-dark={t.darkMode} data-light={t.lightMode} data-zoom={t.zoom} data-fit={t.fit}>
+<main id="inicio">
+<nav><a href={home}>{t.home}</a><div class="controls links"><a href="#mercado">{t.navResults}</a> · <a href="#alcance">{t.navScope}</a> · <a href="#proceso">{t.navProcess}</a></div><div class="preferences"><a href={other}>{en?'ES':'EN'}</a><button id="theme">{t.darkMode}</button></div></nav>
+<div class="line-nav" role="navigation" aria-label={t.lineLabel}><span>{t.lineLabel}</span><a aria-current="page" href={t.slug}>{t.lineI}</a><a href={semisII}>{t.lineII} ↗</a></div>
+<header>
+<svg viewBox="0 0 400 400" aria-hidden="true"><rect x="110" y="110" width="180" height="180" rx="10" fill="none" stroke="#efa78c" stroke-width="1.5"/><rect x="150" y="150" width="100" height="100" rx="4" fill="none" stroke="#92ced3" stroke-width="1.2"/>{Array.from({length:11},(_,i)=>{const p=125+i*15;return [<path d={`M${p} 110V40M${p} 290V360M110 ${p}H40M290 ${p}H360`} stroke="#92ced3" stroke-width="1"/>,<circle cx={p} cy="40" r="2.4" fill="#92ced3"/>,<circle cx={p} cy="360" r="2.4" fill="#92ced3"/>,<circle cx="40" cy={p} r="2.4" fill="#92ced3"/>,<circle cx="360" cy={p} r="2.4" fill="#92ced3"/>]})}</svg>
+<small>{t.kicker}</small>
+<h1 set:html={t.title}/>
+<p>{t.intro}</p>
+<div class="actions"><a href="#mercado">{t.viewResults}</a><a href={pdf}>{t.report}</a><a href="#proceso">{t.howDone}</a></div>
+<div class="stats">{t.stats.map(([v,l])=><div><strong>{v}</strong>{l}</div>)}</div>
+</header>
+
+<section id="mercado"><small>{t.marketHeading}</small><h2>{t.marketTitle}</h2>
+<div class="split"><div>{t.market.map(p=><p>{p}</p>)}</div>
+<figure class="chart"><figcaption>{t.marketCaption}</figcaption>
+<svg class="plot" viewBox={`0 0 ${W-100} ${H}`} role="img" aria-label={t.marketTitle}>
+{[200,400,600,800].map(v=><g><path class="grid" d={`M${L} ${yS(v)}H${W-R+20}`}/><text class="tick" x={L-8} y={yS(v)+4} text-anchor="end">{v}</text></g>)}
+{marks.map(m=><g><path class="mark" d={`M${m.x} ${T}V${H-B}`}/><text class="mlab" x={m.x} y={T-6} text-anchor="middle">{m.l}</text></g>)}
+<path class="s-teal" d={path(world,yS)}/>
+{salesPts.map((p:any,i:number)=><circle class="dot" cx={p.x} cy={p.y} r={i===years.length-1?5:3.2}/>)}
+{years.map((yr:number,i:number)=>(i%3===0||i===years.length-1)&&<text class="tick" x={x(i)} y={H-B+20} text-anchor="middle">{yr}</text>)}
+{salesPts.map((p:any)=><rect class="hit" x={p.x-9} y={T} width="18" height={H-T-B} tabindex="0" data-yr={p.yr} data-v={num(p.v)} data-ch={p.ch===null?'':(p.ch>0?'+':'−')+num(Math.abs(p.ch))+(en?'%':' %')} aria-label={`${p.yr}: ${num(p.v)} ${t.unitBn}`}/>)}
+</svg>
+<output id="salesinfo" aria-live="polite">2025 · {num(world.at(-1))} {t.unitBn} · +{num((world.at(-1)/world.at(-2)-1)*100)}{en?'%':' %'} {t.vsPrev}</output>
+<ol class="legend" type="A">{t.markers.map(m=><li>{m}</li>)}</ol>
+</figure></div>
+</section>
+
+<section id="destinos"><small>{t.regionsHeading}</small><h2>{t.regionsTitle}</h2>
+<div class="split"><div>{t.regions.map(p=><p>{p}</p>)}</div>
+<figure class="chart"><div class="controls" role="group" aria-label={t.groupLabel}><button id="blocs" aria-pressed="false">{t.twoBlocs}</button><button id="four" aria-pressed="true">{t.fourRegions}</button></div>
+<figcaption>{t.regionsCaption}</figcaption>
+<svg class="plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.regionsTitle}>
+{[0,20,40,60,80].map(v=><g><path class="grid" d={`M${L} ${yR(v)}H${W-R+6}`}/><text class="tick" x={L-8} y={yR(v)+4} text-anchor="end">{v}</text></g>)}
+{years.map((yr:number,i:number)=>i%5===0&&<text class="tick" x={x(i)} y={H-B+20} text-anchor="middle">{yr}</text>)}
+{[['blocs',lines(blocs),true],['four',lines(four),false]].map(([id,set,hide]:any)=><g id={'g-'+id} class="set" hidden={hide}>
+{set.map((s:any)=><g><path class={s.cls} d={s.d}/><circle class={'end '+s.cls} cx={x(0)} cy={yR(s.vals[0])} r="3.5"/><circle class={'end '+s.cls} cx={x(years.length-1)} cy={yR(s.vals.at(-1))} r="3.5"/>
+<text class="lab" x={x(years.length-1)+12} y={s.y+4}><tspan class="name">{t.regionNames[s.key as keyof typeof t.regionNames]}</tspan><tspan x={x(years.length-1)+12} dy="1.15em">{pct(s.vals.at(-1))}</tspan></text></g>)}</g>)}
+</svg>
+<p class="note">{t.regionsNote}</p>
+</figure></div>
+</section>
+
+<section id="empresas"><small>{t.firmsHeading}</small><h2>{t.firmsTitle}</h2>
+<div class="split"><div>{t.firms.map(p=><p>{p}</p>)}</div>
+<figure class="chart"><figcaption>{t.firmsCaption}</figcaption>
+<svg class="plot" viewBox="0 0 520 300" role="img" aria-label={t.firmsTitle}>
+<path class="axis" d="M150 24V284M370 24V284"/>
+<text class="year" x="150" y="12" text-anchor="middle">2011</text><text class="year" x="370" y="12" text-anchor="middle">2025</text>
+{slope.map((s,i)=><g><path class={s.cls} d={`M150 ${yF(s.a)}L370 ${yF(s.b)}`}/><circle class={'end '+s.cls} cx="150" cy={yF(s.a)} r="4.5"/><circle class={'end '+s.cls} cx="370" cy={yF(s.b)} r="4.5"/>
+<text class="lab" x="138" y={left[i].y+4} text-anchor="end"><tspan class="name">{s.f}</tspan> {pct(s.a)}</text>
+<text class="lab" x="382" y={right[i].y+4}><tspan class="name">{s.f}</tspan> {pct(s.b)}</text></g>)}
+</svg>
+<p class="note">{t.fiscalNote}</p>
+</figure></div>
+<div class="depth"><div class="scroll"><table><caption>{t.tableCaption}</caption>
+<thead><tr>{t.tableHead.map(h=><th>{h}</th>)}</tr></thead>
+<tbody>{order.map(f=><tr><th>{f}<span class="role">{t.roles[f as keyof typeof t.roles]}</span></th><td>{num(firms[f]['2011'])}</td><td>{num(firms[f]['2025'])}</td><td>×{num(firms[f]['2025']/firms[f]['2011'],f==='NVIDIA'?0:1)}</td></tr>)}
+<tr class="sum"><th>Total</th><td>{num(t11)}</td><td>{num(t25)}</td><td>×{num(t25/t11)}</td></tr></tbody></table></div></div>
+</section>
+
+<section id="valor"><small>{t.valueHeading}</small><h2>{t.valueTitle}</h2>
+<div class="split"><div>{t.value.map(p=><p>{p}</p>)}</div>
+<figure class="chart"><figcaption>{t.valueCaption}</figcaption>
+<ul class="ratios">{ratios.map(r=><li class={r.f}><b>{r.f}</b><span class="track"><span style={`width:${(r.r/maxR*100).toFixed(1)}%`}></span></span><strong>{num(r.r)}×</strong><i>{num(r.cap,0)} {t.capLabel} / {num(r.rev)} {t.revLabel}</i></li>)}</ul>
+</figure></div>
+</section>
+
+<section id="alcance"><small>{t.scopeHeading}</small><h2>{t.scopeTitle}</h2>
+<div class="claims"><div><h3>{t.canTitle}</h3><ul>{t.can.map(c=><li>{c}</li>)}</ul></div><div><h3>{t.cannotTitle}</h3><ul>{t.cannot.map(c=><li>{c}</li>)}</ul></div></div>
+<div class="next"><small>{t.nextTag}</small><h3>{t.nextTitle}</h3><p>{t.nextText}</p><a href={semisII}>{t.nextLink} ↗</a></div>
+</section>
+
+<section id="proceso"><small>{t.processHeading}</small><h2>{t.processTitle}</h2>
+{t.process.map(p=><p>{p}</p>)}
+<p class="links"><a href={repo+'/blob/main/R/semiconductor_part_A_analysis.R'}>{t.script}</a><a href={repo+'/tree/main/data/raw'}>{t.data}</a><a href={pdf}>{t.report}</a></p>
+<details><summary>{t.figuresTitle}</summary>
+<div class="figs">{figs.map((f:any,i:number)=><button class="fig" aria-label={`${t.enlarge} ${i+1}: ${f.n}`}><img src={`/img/semis1/${locale}/figure_${f.id}_${files[i]}.webp`} alt={`${i+1}. ${f.n}`} loading="lazy" decoding="async"/><span>{i+1}. {f.n}</span></button>)}</div>
+<p class="note">{t.figuresNote}</p></details>
+</section>
+<footer><a href={repo}>{t.repo}</a><a href={pdf}>{t.report}</a><a href={home+'#contact'}>{t.contact}</a><a href="#inicio">{t.backTop}</a></footer>
+</main>
+<dialog aria-label={t.enlarge}><div class="row"><button id="zoom">{t.zoom}</button><button id="close">{t.close}</button></div><div id="pan"><img id="full" alt=""></div></dialog>
+<script src="../scripts/semis.js"></script>
+</body></html>

@@ -1,0 +1,46 @@
+/* Semiconductores I: builds on btyt.css (shared project-page styles) */
+.semis{--petrol:#123f49}
+.semis header{background:var(--petrol)}
+.semis header svg{width:40%;right:-12%;top:-14%;opacity:.38;mask-image:linear-gradient(to right,transparent 0%,black 55%)}
+.semis header small{color:#efa78c;margin-bottom:6px}.semis h1 em{color:#efa78c}
+.line-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:14px;padding:0 4px 14px}
+.line-nav span{color:var(--muted);margin-right:6px}
+.line-nav a{text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;padding:2px 0}
+.line-nav a:hover{color:var(--ink)}.line-nav a[aria-current=page]{color:var(--ink);border-color:var(--red);font-weight:bold}
+.semis .split{align-items:start}
+.plot{width:100%;height:auto;display:block;margin-top:10px;overflow:visible;font-family:Plex,Arial,sans-serif}
+.plot path{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.plot .grid{stroke:var(--line);stroke-width:1}.plot .axis{stroke:var(--line);stroke-width:1}
+.plot .mark{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
+.plot text{fill:var(--muted);font-size:13px}.plot .mlab{font-weight:bold}.plot .year{font-size:15px;font-weight:bold;fill:var(--ink)}
+.plot .lab{font-size:14.5px;fill:var(--ink)}.plot .name{font-weight:bold}
+.s-teal{stroke:var(--teal);fill:var(--teal)}.s-red{stroke:var(--red);fill:var(--red)}.s-ink{stroke:var(--ink);fill:var(--ink)}.s-muted{stroke:#8a979e;fill:#8a979e}
+.plot path.s-teal,.plot path.s-red,.plot path.s-ink,.plot path.s-muted{fill:none}
+.plot .dash{stroke-dasharray:7 5}.plot circle.dash{stroke-dasharray:none}
+.plot .dot{fill:var(--teal)}.plot .end{stroke-width:0}
+.plot .hit{fill:transparent;cursor:crosshair;outline:none}.plot .hit:focus-visible,.plot .hit.on{fill:color-mix(in srgb,var(--teal) 14%,transparent)}
+#salesinfo{display:block;margin-top:10px;font-size:14px;color:var(--ink);font-weight:bold;min-height:22px}
+.legend{margin:8px 0 0;padding-left:20px;font-size:13px;color:var(--muted)}
+.chart .controls{justify-content:flex-start;margin-bottom:12px}
+.ratios{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px}
+.ratios li{display:grid;grid-template-columns:70px 1fr 64px;align-items:center;gap:4px 12px;font-size:14px}
+.ratios .track{height:20px;background:color-mix(in srgb,var(--line) 40%,transparent);border-radius:4px;overflow:hidden}
+.ratios .track span{display:block;height:100%;background:#8a979e;border-radius:4px}
+.ratios .NVIDIA .track span{background:var(--teal)}.ratios .Intel .track span{background:var(--red)}
+.ratios strong{font:22px Fraunces,Georgia,serif;text-align:right;color:var(--ink)}
+.ratios i{grid-column:2/4;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:-2px}
+.semis .depth table{min-width:0;max-width:720px}.semis .depth th .role{display:block;font-weight:normal;font-size:13px;color:var(--muted);white-space:normal}
+.claims{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.claims>div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.claims h3{font-size:24px;margin:0 0 10px}.claims>div:first-child h3{color:var(--teal)}.claims>div:last-child h3{color:var(--red)}
+.claims ul{margin:0;padding-left:18px;color:var(--muted)}.claims li{margin-bottom:8px}.claims li:last-child{margin:0}
+.next a{color:var(--teal)}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px}.links a{color:var(--teal)}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+/* R figures keep their white background in both themes */
+.fig{display:flex;flex-direction:column;gap:6px;padding:8px;background:white;color:#182631;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;text-align:left;font-size:12.5px;line-height:1.3}
+.fig img{width:100%;aspect-ratio:3/2;object-fit:contain;display:block}
+.semis dialog #pan{background:white;border-radius:8px}
+@media(max-width:780px){.claims{grid-template-columns:1fr}.figs{grid-template-columns:1fr 1fr}.semis header svg{width:70%;right:-30%;opacity:.35}.line-nav{font-size:13px}.ratios li{grid-template-columns:62px 1fr 56px}.ratios strong{font-size:19px}}
+@media(max-width:600px){.plot text{font-size:19px}.plot .lab{font-size:19px}.plot .year{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

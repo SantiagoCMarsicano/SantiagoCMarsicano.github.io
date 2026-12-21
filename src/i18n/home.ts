@@ -3,10 +3,10 @@ export const home={
  en:['About me','Projects','Contact','Economist and sociologist','Data analysis, economic and social research, and business intelligence.','I hold degrees in Economics and Sociology from Universidad de la República. In 2027, I will begin a master’s in Data Science and Machine Learning at its Faculty of Engineering.','Tools','Select a tool to highlight projects.','I used Excel to reconcile data and prepare audit reports on healthcare billing.','Theme','System','Light','Dark','Show all','Icons','Next stage']
 }
 export const projects=[
- {img:'light.webp',tools:['PostgreSQL','Python','Power BI'],repo:'btyt-banking-analytics',
+ {img:'light.webp',tools:['PostgreSQL','Python','Power BI'],repo:'btyt-banking-analytics',page:{es:'/btyt/',en:'/en/btyt/'},
  es:['Inteligencia de negocios','BTYT I','¿Qué explica los resultados de un banco? Construcción de un banco ficticio uruguayo y análisis de su rentabilidad, riesgo y calidad de datos.','PostgreSQL · Python · Power BI'],
  en:['Business intelligence','BTYT I','What drives a bank’s results? Building a fictional Uruguayan bank and examining profitability, risk and data quality.','PostgreSQL · Python · Power BI']},
- {img:'a0-000.jpg',tools:['R'],repo:'semiconductor-analysis',
+ {img:'a0-000.jpg',tools:['R'],repo:'semiconductor-analysis',page:{es:'/semiconductores-i/',en:'/en/semiconductors-i/'},
  es:['Investigación económica','Semiconductores I','¿Cómo cambió el mercado mundial de chips entre 2010 y 2025? Ventas por región y evolución de cinco empresas.','R · Análisis sectorial'],
  en:['Economic research','Semiconductors I','How did the global chip market change from 2010 to 2025? Regional sales and the performance of five companies.','R · Industry analysis']},
  {img:'a1-000.webp',tools:['R'],repo:'semiconductor-trade-policy-analysis',

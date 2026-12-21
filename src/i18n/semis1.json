@@ -1,0 +1,306 @@
+{
+ "es": {
+  "slug": "/semiconductores-i/",
+  "home": "Inicio",
+  "navResults": "Resultados",
+  "navScope": "Alcance",
+  "navProcess": "Proceso",
+  "darkMode": "Modo oscuro",
+  "lightMode": "Modo claro",
+  "lineLabel": "Línea de investigación · Semiconductores",
+  "lineI": "I · El mercado, 2010–2025",
+  "lineII": "II · La rivalidad comercial",
+  "kicker": "Semiconductores I   /   Análisis exploratorio en R",
+  "title": "¿Quién ganó el <em>crecimiento</em>?",
+  "metaTitle": "Semiconductores I · ¿Quién ganó el crecimiento?",
+  "intro": "Entre 2010 y 2025, las ventas mundiales de semiconductores pasaron de 298 a 796 mil millones de dólares. Analicé hacia dónde se enviaron esos chips, qué empresas se quedaron con los ingresos y cuánto valora hoy la bolsa a cada una.",
+  "viewResults": "Ver resultados ↓",
+  "report": "Informe (PDF)",
+  "howDone": "Cómo lo hice",
+  "stats": [
+   [
+    "×2,7",
+    "Ventas mundiales, 2010–2025"
+   ],
+   [
+    "32,2 %",
+    "De las ventas, con destino a América (2025)"
+   ],
+   [
+    "46,7 %",
+    "De los ingresos de las cinco empresas, de NVIDIA (2025)"
+   ],
+   [
+    "21×",
+    "Capitalización de NVIDIA sobre sus ingresos (2025)"
+   ]
+  ],
+  "marketHeading": "01   /   El mercado",
+  "marketTitle": "Un mercado cíclico que casi se triplicó",
+  "market": [
+   "Las ventas crecieron en olas. Subieron con la minería de criptomonedas en 2017 y 2018, cayeron un 12 % en 2019, se recuperaron durante la pandemia y la escasez de chips, y volvieron a caer un 8 % en 2023.",
+   "Desde ese piso, el mercado creció un 51 % en dos años, en coincidencia con la irrupción de la IA generativa. En 2025 alcanzó 796 mil millones de dólares, 2,7 veces el valor de 2010."
+  ],
+  "marketCaption": "Ventas mundiales anuales, en miles de millones de dólares corrientes. Fuente: World Semiconductor Trade Statistics (WSTS).",
+  "markers": [
+   "Minería de criptomonedas (2017)",
+   "COVID-19 y escasez de chips (2020)",
+   "IA generativa (2023)"
+  ],
+  "unitBn": "mil millones de USD",
+  "vsPrev": "respecto del año anterior",
+  "regionsHeading": "02   /   Los destinos",
+  "regionsTitle": "El Oeste ganó terreno, pero solo por América",
+  "regions": [
+   "WSTS clasifica las ventas en cuatro destinos. En el informe los agrupé en Este (Japón y Asia Pacífico) y Oeste (América y Europa). Con esa agrupación, el Oeste pasó del 30,7 % al 39,1 % de las ventas entre 2010 y 2025.",
+   "Al separar los cuatro destinos, el avance es solo de América, que pasó del 18,0 % al 32,2 %. Europa bajó del 12,8 % al 6,9 % y Japón, del 15,6 % al 5,6 %. Asia Pacífico sigue recibiendo más de la mitad de las ventas (55,3 % en 2025)."
+  ],
+  "groupLabel": "Agrupación de los destinos",
+  "twoBlocs": "Este y Oeste",
+  "fourRegions": "Cuatro destinos",
+  "regionNames": {
+   "East": "Este",
+   "West": "Oeste",
+   "Americas": "América",
+   "Europe": "Europa",
+   "Japan": "Japón",
+   "Asia Pacific": "Asia Pacífico"
+  },
+  "regionsCaption": "Participación en las ventas mundiales, en %. Fuente: WSTS.",
+  "regionsNote": "WSTS registra el destino del envío. No indica dónde se fabricó el chip ni dónde se usa el producto final. El desglose en cuatro destinos no figura en el informe: lo calculé con el mismo archivo de WSTS.",
+  "firmsHeading": "03   /   Las empresas",
+  "firmsTitle": "NVIDIA pasó del 4,6 % al 46,7 % de los ingresos del grupo",
+  "firms": [
+   "Comparé cinco empresas que ocupan eslabones distintos de la cadena de valor. Sus ingresos conjuntos pasaron de 87 a 463 mil millones de dólares entre 2011 y 2025.",
+   "NVIDIA, que diseña chips para videojuegos, centros de datos e IA, multiplicó sus ingresos por 54. TSMC, que fabrica chips diseñados por otras empresas, los multiplicó por 8,4. Intel, que diseña y fabrica, facturó en 2025 un poco menos que en 2011."
+  ],
+  "firmsCaption": "Participación en los ingresos conjuntos de las cinco empresas, en %. Fuentes: informes anuales y estados financieros.",
+  "fiscalNote": "El ejercicio fiscal de NVIDIA cierra a fines de enero. Asigné cada ejercicio al año calendario que cubre casi por completo (2025 = ejercicio 2026).",
+  "tableCaption": "Ingresos anuales, en miles de millones de dólares corrientes",
+  "tableHead": [
+   "Empresa",
+   "2011",
+   "2025",
+   "Variación"
+  ],
+  "roles": {
+   "NVIDIA": "Diseño de chips · Estados Unidos",
+   "TSMC": "Fabricación por encargo · Taiwán",
+   "Intel": "Diseño y fabricación · Estados Unidos",
+   "ASML": "Equipos de litografía · Países Bajos",
+   "AMD": "Diseño de chips · Estados Unidos"
+  },
+  "valueHeading": "04   /   Las expectativas",
+  "valueTitle": "La bolsa valora a NVIDIA 21 veces sus ingresos",
+  "value": [
+   "Dividí la capitalización bursátil de fin de 2025 por los ingresos de ese año. NVIDIA valía 21,5 veces lo que facturó; TSMC, 12,8 veces, e Intel, 3,3.",
+   "Un cociente alto indica que los inversores esperan que las ganancias sigan creciendo. La bolsa no solo mide lo que la empresa ya logró: también apuesta a quién seguirá ganando."
+  ],
+  "valueCaption": "Capitalización bursátil a fin de 2025 dividida por los ingresos de 2025. Fuentes: CompaniesMarketCap, informes anuales y estados financieros.",
+  "capLabel": "capitalización",
+  "revLabel": "ingresos",
+  "scopeHeading": "05   /   Alcance",
+  "scopeTitle": "Lo que estos datos permiten afirmar",
+  "canTitle": "Puedo afirmar",
+  "can": [
+   "Las ventas mundiales crecieron 2,7 veces en dólares corrientes entre 2010 y 2025.",
+   "América pasó de recibir el 18,0 % al 32,2 % de las ventas.",
+   "Entre estas cinco empresas, NVIDIA concentró casi la mitad de los ingresos de 2025."
+  ],
+  "cannotTitle": "No puedo afirmar",
+  "cannot": [
+   "Que la producción se haya trasladado a América. WSTS mide el destino del envío.",
+   "Cuánto creció el mercado en términos reales. Las cifras están en dólares corrientes, sin ajustar por inflación.",
+   "Que la IA generativa haya causado el salto de 2024 y 2025. El análisis es descriptivo y solo muestra una coincidencia en el tiempo.",
+   "Qué parte de toda la industria tiene NVIDIA. Las participaciones se calculan solo sobre cinco empresas de eslabones distintos."
+  ],
+  "nextTag": "Semiconductores II",
+  "nextTitle": "¿Cambió la posición de China dentro de Asia Pacífico?",
+  "nextText": "WSTS no separa a China del resto de Asia Pacífico. En Semiconductores II reconstruí series trimestrales para ambos y estudié si el crecimiento cambió en 2018, cuando se intensificó la rivalidad comercial con Estados Unidos.",
+  "nextLink": "Ver Semiconductores II",
+  "processHeading": "06   /   El proceso",
+  "processTitle": "Cómo lo hice",
+  "process": [
+   "Un script de R importa los archivos de WSTS, los ingresos de las empresas y la capitalización bursátil, unifica unidades y exporta las 12 figuras del informe en español y en inglés desde el mismo código, en PNG y SVG.",
+   "Antes de exportar, el script verifica que cada serie tenga un dato por año y sin faltantes, que los destinos sumen el total mundial, que los índices partan de 100 y que las participaciones sumen 100 %.",
+   "En diciembre de 2026 regeneré todas las figuras desde el script, porque algunas versiones anteriores no coincidían con los datos. Desde entonces, cada figura sale directamente del código. Los gráficos de esta página usan los mismos archivos de datos."
+  ],
+  "script": "Script en R",
+  "data": "Datos originales",
+  "figuresTitle": "Las 12 figuras originales en R",
+  "figureNames": [
+   "Ventas mundiales",
+   "Ventas por bloque",
+   "Participación por bloque",
+   "Índice de crecimiento por bloque",
+   "Este y Oeste, 2010 y 2025",
+   "Semiconductores, smartphones y videojuegos",
+   "Dispersión con mercados relacionados",
+   "Índice de ingresos de las empresas",
+   "Ingresos, 2011 y 2025",
+   "Participación en los ingresos",
+   "Capitalización bursátil, 2025",
+   "Capitalización e ingresos, 2025"
+  ],
+  "figuresNote": "Las figuras 6 y 7 comparan las ventas con smartphones y videojuegos. Quedaron fuera de esta página porque combinan fuentes y la serie de smartphones no es homogénea; el informe lo explica.",
+  "repo": "Repositorio de Semiconductores I",
+  "contact": "Contacto",
+  "backTop": "Volver arriba ↑",
+  "zoom": "Aumentar",
+  "fit": "Ajustar",
+  "close": "Cerrar",
+  "enlarge": "Ampliar figura"
+ },
+ "en": {
+  "slug": "/en/semiconductors-i/",
+  "home": "Home",
+  "navResults": "Results",
+  "navScope": "Scope",
+  "navProcess": "Process",
+  "darkMode": "Dark mode",
+  "lightMode": "Light mode",
+  "lineLabel": "Research line · Semiconductors",
+  "lineI": "I · The market, 2010–2025",
+  "lineII": "II · The trade rivalry",
+  "kicker": "Semiconductors I   /   Exploratory analysis in R",
+  "title": "Who captured the <em>growth</em>?",
+  "metaTitle": "Semiconductors I · Who captured the growth?",
+  "intro": "From 2010 to 2025, global semiconductor sales rose from USD 298 billion to USD 796 billion. I examined where those chips were shipped, which companies captured the revenue and how the stock market values each of them today.",
+  "viewResults": "See results ↓",
+  "report": "Report (PDF)",
+  "howDone": "How I built it",
+  "stats": [
+   [
+    "×2.7",
+    "Global sales, 2010–2025"
+   ],
+   [
+    "32.2%",
+    "Of sales shipped to the Americas (2025)"
+   ],
+   [
+    "46.7%",
+    "Of the five companies’ revenue went to NVIDIA (2025)"
+   ],
+   [
+    "21×",
+    "NVIDIA’s market cap over its revenue (2025)"
+   ]
+  ],
+  "marketHeading": "01   /   The market",
+  "marketTitle": "A cyclical market that nearly tripled",
+  "market": [
+   "Sales grew in waves. They rose with cryptocurrency mining in 2017 and 2018, fell 12% in 2019, recovered during the pandemic and the chip shortage, and fell again by 8% in 2023.",
+   "From that low, the market grew 51% in two years, coinciding with the rise of generative AI. In 2025 it reached USD 796 billion, 2.7 times its 2010 level."
+  ],
+  "marketCaption": "Annual global sales, billions of current US dollars. Source: World Semiconductor Trade Statistics (WSTS).",
+  "markers": [
+   "Cryptocurrency mining (2017)",
+   "COVID-19 and chip shortage (2020)",
+   "Generative AI (2023)"
+  ],
+  "unitBn": "USD billion",
+  "vsPrev": "on the previous year",
+  "regionsHeading": "02   /   Destinations",
+  "regionsTitle": "The West gained ground, but only through the Americas",
+  "regions": [
+   "WSTS classifies sales into four destinations. In the report I grouped them into East (Japan and Asia Pacific) and West (the Americas and Europe). On that grouping, the West’s share of sales rose from 30.7% to 39.1% between 2010 and 2025.",
+   "Splitting the four destinations shows that the gain belongs entirely to the Americas, which rose from 18.0% to 32.2%. Europe fell from 12.8% to 6.9% and Japan from 15.6% to 5.6%. Asia Pacific still receives more than half of all sales (55.3% in 2025)."
+  ],
+  "groupLabel": "Destination grouping",
+  "twoBlocs": "East and West",
+  "fourRegions": "Four destinations",
+  "regionNames": {
+   "East": "East",
+   "West": "West",
+   "Americas": "Americas",
+   "Europe": "Europe",
+   "Japan": "Japan",
+   "Asia Pacific": "Asia Pacific"
+  },
+  "regionsCaption": "Share of global sales, %. Source: WSTS.",
+  "regionsNote": "WSTS records where chips are shipped. It does not show where they were made or where the final product is used. The four-destination breakdown is not in the report: I calculated it from the same WSTS file.",
+  "firmsHeading": "03   /   Companies",
+  "firmsTitle": "NVIDIA went from 4.6% to 46.7% of the group’s revenue",
+  "firms": [
+   "I compared five companies at different stages of the value chain. Their combined revenue rose from USD 87 billion to USD 463 billion between 2011 and 2025.",
+   "NVIDIA, which designs chips for gaming, data centers and AI, multiplied its revenue 54 times. TSMC, which manufactures chips designed by other companies, multiplied it 8.4 times. Intel, which both designs and manufactures, earned slightly less in 2025 than in 2011."
+  ],
+  "firmsCaption": "Share of the five companies’ combined revenue, %. Sources: annual reports and financial statements.",
+  "fiscalNote": "NVIDIA’s fiscal year ends in late January. I assigned each fiscal year to the calendar year it almost entirely covers (2025 = fiscal 2026).",
+  "tableCaption": "Annual revenue, billions of current US dollars",
+  "tableHead": [
+   "Company",
+   "2011",
+   "2025",
+   "Change"
+  ],
+  "roles": {
+   "NVIDIA": "Chip design · United States",
+   "TSMC": "Contract manufacturing · Taiwan",
+   "Intel": "Design and manufacturing · United States",
+   "ASML": "Lithography equipment · Netherlands",
+   "AMD": "Chip design · United States"
+  },
+  "valueHeading": "04   /   Expectations",
+  "valueTitle": "The market values NVIDIA at 21 times its revenue",
+  "value": [
+   "I divided year-end 2025 market capitalization by 2025 revenue. NVIDIA was worth 21.5 times what it earned; TSMC 12.8 times and Intel 3.3.",
+   "A high ratio means investors expect earnings to keep growing. The stock market does not only measure what a company has achieved: it also bets on who will keep winning."
+  ],
+  "valueCaption": "Year-end 2025 market capitalization divided by 2025 revenue. Sources: CompaniesMarketCap, annual reports and financial statements.",
+  "capLabel": "market cap",
+  "revLabel": "revenue",
+  "scopeHeading": "05   /   Scope",
+  "scopeTitle": "What these data can and cannot show",
+  "canTitle": "I can state",
+  "can": [
+   "Global sales grew 2.7 times in current dollars between 2010 and 2025.",
+   "The Americas’ share of sales rose from 18.0% to 32.2%.",
+   "Among these five companies, NVIDIA accounted for almost half of 2025 revenue."
+  ],
+  "cannotTitle": "I cannot state",
+  "cannot": [
+   "That production moved to the Americas. WSTS measures where chips are shipped.",
+   "How much the market grew in real terms. The figures are in current dollars, not adjusted for inflation.",
+   "That generative AI caused the jump in 2024 and 2025. The analysis is descriptive and only shows the two coincided.",
+   "NVIDIA’s share of the whole industry. Shares are calculated only over five companies at different stages of the chain."
+  ],
+  "nextTag": "Semiconductors II",
+  "nextTitle": "Did China’s position within Asia Pacific change?",
+  "nextText": "WSTS does not separate China from the rest of Asia Pacific. In Semiconductors II I rebuilt quarterly series for both and tested whether growth changed in 2018, when trade rivalry with the United States intensified.",
+  "nextLink": "See Semiconductors II",
+  "processHeading": "06   /   Process",
+  "processTitle": "How I built it",
+  "process": [
+   "An R script imports the WSTS files, company revenue and market capitalization, harmonizes units and exports the report’s 12 figures in English and Spanish from the same code, as PNG and SVG.",
+   "Before exporting, the script checks that each series has one value per year with no gaps, that destinations add up to the world total, that indices start at 100 and that shares add up to 100%.",
+   "In December 2026 I regenerated every figure from the script, because some earlier versions did not match the data. Since then, each figure comes straight from the code. The charts on this page use the same data files."
+  ],
+  "script": "R script",
+  "data": "Raw data",
+  "figuresTitle": "The 12 original R figures",
+  "figureNames": [
+   "Global sales",
+   "Sales by bloc",
+   "Share by bloc",
+   "Growth index by bloc",
+   "East and West, 2010 and 2025",
+   "Semiconductors, smartphones and gaming",
+   "Scatter with related markets",
+   "Company revenue index",
+   "Revenue, 2011 and 2025",
+   "Revenue share",
+   "Market capitalization, 2025",
+   "Market cap and revenue, 2025"
+  ],
+  "figuresNote": "Figures 6 and 7 compare sales with smartphones and gaming. They are left out of this page because they combine sources and the smartphone series is not consistent; the report explains why.",
+  "repo": "Semiconductors I repository",
+  "contact": "Contact",
+  "backTop": "Back to top ↑",
+  "zoom": "Zoom in",
+  "fit": "Fit",
+  "close": "Close",
+  "enlarge": "Enlarge figure"
+ }
+}
