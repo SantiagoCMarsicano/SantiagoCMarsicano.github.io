@@ -38,12 +38,10 @@ const t=content[locale];
 <div class="split"><div><h3>{t.revenueQuestion}</h3><p id="explain" aria-live="polite"></p><p>{t.incomeTrend}</p></div>
 <figure class="chart"><select id="annual" aria-label={t.alt2}><option>{t.annualNet}</option><option>{t.annualRevenue}</option><option>{t.annualCost}</option></select><figcaption>{t.chartUnits}</figcaption>
 <div class="bars"></div><div class="years">{[2021,2022,2023,2024,2025,2026].map(y=><span>{y}</span>)}</div><output id="yearinfo" aria-live="polite"></output></figure></div>
-<details><summary>{t.calculationTitle}</summary><p>{t.calculationDetail}</p><a href="#origen" id="goSQL">{t.sqlLink}</a></details>
 </section>
 <section><small>{t.riskHeading}</small><h2>{t.riskTitle}</h2>
 <p>{t.incomeBridge}</p>
 <p>{t.creditTrend}</p>
-<p class="note">{t.analystNote} <a href="#detras">{t.behindTitle} ↓</a></p>
 </section>
 <section id="visor"><small>03 &nbsp; / &nbsp; Power BI</small><h2>{t.explore}</h2>
 <p>{t.marketIntro}</p>

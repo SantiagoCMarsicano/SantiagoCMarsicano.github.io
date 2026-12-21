@@ -238,9 +238,13 @@ function stage(i){
  document.querySelectorAll('.step').forEach((p,j)=>p.hidden=i!==j);
 }
 steps.forEach((b,j)=>b.onclick=()=>stage(j));
-$('goSQL').onclick=()=>stage(1);
 $('branchImg').src=images[2];$('branch').onclick=()=>show(2);
-const historyData=[[2176.72,3307.42,4666.70,5821.82,6194.30,5057.29],[13907.74,16627.99,19329.69,21836.15,23805.79,24134.91],[10237.46,11527.52,12439.52,13440.79,14655.37,15083.90]];
+// Annual UYU millions and the same UYU/USD rates as Power BI DimDate.
+const yearlyFX=[43.6,41.2,38.8,40.3,42,43.5];
+const historyUYU=[[2176.72,3307.42,4666.70,5821.82,6194.30,5057.29],[13907.74,16627.99,19329.69,21836.15,23805.79,24134.91],[10237.46,11527.52,12439.52,13440.79,14655.37,15083.90]];
+const historyData=historyUYU.map(series=>series.map((amount,i)=>amount/yearlyFX[i]));
+const formatUSD=(amount,digits)=>amount.toLocaleString(en?'en-US':'es-UY',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const usdUnit=en?' million USD':' millones de USD';
 let selected=5;
 function annualChart(){
 const values=historyData[$('annual').selectedIndex], bars=document.querySelector('.bars');
@@ -249,11 +253,11 @@ function pick(i){
  selected=i;
  [...bars.children].forEach((bar,k)=>bar.setAttribute('aria-pressed',i===k));
  const delta=i?100*(values[i]/values[i-1]-1):0;
- $('yearinfo').textContent=(2021+i)+' · '+values[i].toLocaleString(en?'en-US':'es-UY',{minimumFractionDigits:2})+(en?' million UYU':' millones de UYU')+(i?' · '+(delta>0?'+':'')+delta.toFixed(1).replace('.',en?'.':',')+(en?'% vs. ':' % respecto de ')+(2020+i):en?' · First year':' · Inicio de la serie');
+ $('yearinfo').textContent=(2021+i)+' · '+formatUSD(values[i],2)+usdUnit+(i?' · '+(delta>0?'+':'')+delta.toFixed(1).replace('.',en?'.':',')+(en?'% vs. ':' % respecto de ')+(2020+i):en?' · First year':' · Inicio de la serie');
 }
 values.forEach((v,i)=>{
  const b=document.createElement('button');b.className='bar';b.style.height=97*v/Math.max(...values)+'%';
- const t=Math.round(v).toLocaleString(en?'en-US':'es-UY');b.innerHTML='<span>'+t+'</span>';b.setAttribute('aria-label',(2021+i)+' · '+t+(en?' million pesos':' millones de pesos'));b.onclick=()=>pick(i);bars.append(b)
+ const t=formatUSD(v,1);b.innerHTML='<span>'+t+'</span>';b.setAttribute('aria-label',(2021+i)+' · '+t+usdUnit);b.onclick=()=>pick(i);bars.append(b)
 });pick(selected)
 }
 $('annual').onchange=annualChart;annualChart()
