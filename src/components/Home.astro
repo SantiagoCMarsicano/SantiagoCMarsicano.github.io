@@ -7,6 +7,8 @@ interface Props {locale:'es'|'en'}
 const {locale:l}=Astro.props;
 const t=home[l];
 const git='https://github.com/SantiagoCMarsicano';
+const mail='santiagocmarsicano@gmail.com';
+const linkedin='https://www.linkedin.com/in/santiago-castillo-marsicano/';
 const tools=[['PostgreSQL','postgresql.svg'],['Python','python.svg'],['R','r.svg'],['Power BI','indicadores.svg'],['Excel','planilla.svg']];
 ---
 <!doctype html><html lang={l}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Santiago Castillo Marsicano · {t[3]}</title><meta name="description" content={t[4]}/>
@@ -35,7 +37,14 @@ const Tag=href?'a':'div';
 return <Tag class:list={['card',{soon:p.soon}]} data-tools={p.tools.join('|')} href={href} target={href?(page?'_self':'_blank'):undefined} rel={href?'noopener':undefined}>
 <figure><img src={'/img/'+p.img} alt="" loading={i<2?undefined:'lazy'} decoding="async"/></figure>
 <small>{p[l][0]}</small><h3>{p[l][1]}{href?<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17L17 3M4 3H17V16" stroke="currentColor" stroke-width="2" fill="none"/></svg>:<em class="badge">{t[15]}</em>}</h3><p>{p[l][2]}</p>{!p.soon&&<span>{p[l][3]}</span>}</Tag>})}</div></section>
-<footer id="contact"><h2>{t[2]}</h2><a href="mailto:santiagocmarsicano@gmail.com">{l==='es'?'Correo electrónico':'Email'}</a><a href="https://www.linkedin.com/in/santiago-castillo-marsicano/">LinkedIn</a><a href={git}>GitHub</a></footer>
+<footer id="contact"><h2>{t[2]}</h2>
+<p class="lead">{l==='es'?'Escribime por correo o por LinkedIn.':'Reach me by email or on LinkedIn.'}</p>
+<dl class="contact">
+<div><dt>{l==='es'?'Correo electrónico':'Email'}</dt><dd><a href={'mailto:'+mail}>{mail}</a><button type="button" id="copy" data-done={l==='es'?'Copiado ✓':'Copied ✓'}>{l==='es'?'Copiar':'Copy'}</button></dd></div>
+<div><dt>{l==='es'?'Ubicación':'Location'}</dt><dd>Montevideo, Uruguay</dd></div>
+<div><dt>LinkedIn</dt><dd><a href={linkedin} target="_blank" rel="noopener">linkedin.com/in/santiago-castillo-marsicano</a></dd></div>
+<div><dt>GitHub</dt><dd><a href={git} target="_blank" rel="noopener">github.com/SantiagoCMarsicano</a></dd></div>
+</dl></footer>
 </main>
 <script is:inline>
 const theme=document.querySelector('select'),root=document.documentElement;theme.value=root.dataset.theme||"auto";
@@ -49,14 +58,25 @@ function highlight(name){
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.name===name)));
  cards.forEach(c=>{let match=Boolean(name)&&c.dataset.tools.split('|').includes(name);c.classList.toggle('match',match);c.classList.toggle('dim',!!name&&name!=='Excel'&&!match)});
 }
+const copy=document.getElementById('copy'),label=copy.textContent;
+copy.onclick=async()=>{const m=copy.previousElementSibling.textContent;
+ try{await navigator.clipboard.writeText(m)}catch{const r=document.createRange();r.selectNodeContents(copy.previousElementSibling);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.execCommand('copy')}
+ copy.textContent=copy.dataset.done;setTimeout(()=>copy.textContent=label,2000)};
 buttons.forEach(b=>b.onclick=()=>highlight(b.getAttribute('aria-pressed')==='true'?'':b.dataset.name));
 </script></body></html>
 
 <style>
-  footer { flex-wrap:wrap; gap:16px 26px; }
-  footer a { overflow-wrap:anywhere; }
-  @media(max-width:800px){
-    footer h2 { width:100%; }
-    footer a[href^="mailto:"] { width:100%; font-size:16px; }
+  footer { display:block; }
+  footer .lead { margin:10px 0 22px; }
+  .contact { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 32px; margin:0; }
+  .contact div { border-top:1px solid var(--line); padding-top:12px; min-width:0; }
+  .contact dt { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--text); }
+  .contact dd { margin:6px 0 0; display:flex; align-items:center; flex-wrap:wrap; gap:10px; font-size:17px; color:var(--ink); }
+  .contact a { overflow-wrap:anywhere; }
+  #copy { font-size:13px; padding:4px 12px; border:1px solid var(--line); border-radius:99px; color:var(--teal); }
+  #copy:hover { border-color:var(--teal); }
+  @media(max-width:720px){
+    .contact { grid-template-columns:1fr; }
+    .contact dd { font-size:15px; }
   }
 </style>
