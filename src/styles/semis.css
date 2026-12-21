@@ -14,8 +14,8 @@
 .plot .mark{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
 .plot text{fill:var(--muted);font-size:13px}.plot .mlab{font-weight:bold}.plot .year{font-size:15px;font-weight:bold;fill:var(--ink)}
 .plot .lab{font-size:14.5px;fill:var(--ink)}.plot .name{font-weight:bold}
-.s-teal{stroke:var(--teal);fill:var(--teal)}.s-red{stroke:var(--red);fill:var(--red)}.s-ink{stroke:var(--ink);fill:var(--ink)}.s-muted{stroke:#8a979e;fill:#8a979e}
-.plot path.s-teal,.plot path.s-red,.plot path.s-ink,.plot path.s-muted{fill:none}
+.s-teal{stroke:var(--teal);fill:var(--teal)}.s-red{stroke:var(--red);fill:var(--red)}.s-ink{stroke:var(--ink);fill:var(--ink)}.s-muted{stroke:#8a979e;fill:#8a979e}.s-gold{stroke:#b7791f;fill:#b7791f}body.dark .s-gold{stroke:#e8b960;fill:#e8b960}
+.plot path.s-teal,.plot path.s-red,.plot path.s-ink,.plot path.s-muted,.plot path.s-gold{fill:none}.plot .leader{stroke:var(--muted);stroke-width:1;fill:none}
 .plot .dash{stroke-dasharray:7 5}.plot circle.dash{stroke-dasharray:none}
 .plot .dot{fill:var(--teal)}.plot .end{stroke-width:0}
 .plot .hit{fill:transparent;cursor:crosshair;outline:none}.plot .hit:focus-visible,.plot .hit.on{fill:color-mix(in srgb,var(--teal) 14%,transparent)}
