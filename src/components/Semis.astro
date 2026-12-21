@@ -13,7 +13,7 @@ const repo='https://github.com/SantiagoCMarsicano/semiconductor-analysis';
 const pdf=repo+'/blob/main/report/semiconductor_industry_2010_2025'+(en?'':'_ES')+'.pdf';
 const semisII='https://github.com/SantiagoCMarsicano/semiconductor-trade-policy-analysis'+(en?'':'/blob/main/README_ES.md');
 const num=(v:number,d=1)=>v.toLocaleString(en?'en-US':'es-UY',{minimumFractionDigits:d,maximumFractionDigits:d});
-const pct=(v:number,d=1)=>num(v,d)+(en?'%':' %');
+const pct=(v:number,d=1)=>num(v,d)+(en?'%':'\u00a0%');
 const {years,world,regions,firms}=data as any;
 
 // Shared geometry for the two line charts (viewBox units)
@@ -88,7 +88,8 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 </header>
 
 <section id="mercado"><small>{t.marketHeading}</small><h2>{t.marketTitle}</h2>
-<div class="split"><div>{t.market.map(p=><p>{p}</p>)}</div>
+<div class="split"><div>{t.market.map(p=><p>{p}</p>)}
+<h3 class="others-title">{t.marketItemsTitle}</h3><dl class="others">{t.marketItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl><p class="note">{t.marketNote}</p></div>
 <figure class="chart"><figcaption>{t.marketCaption}</figcaption>
 <svg class="plot" viewBox={`0 0 ${W-100} ${H}`} role="img" aria-label={t.marketTitle}>
 {[200,400,600,800].map(v=><g><path class="grid" d={`M${L} ${yS(v)}H${W-R+20}`}/><text class="tick" x={L-8} y={yS(v)+4} text-anchor="end">{v}</text></g>)}
@@ -101,10 +102,12 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 <output id="salesinfo" aria-live="polite">2025 · {num(world.at(-1))} {t.unitBn} · +{num((world.at(-1)/world.at(-2)-1)*100)}{en?'%':' %'} {t.vsPrev}</output>
 <ol class="legend" type="A">{t.markers.map(m=><li>{m}</li>)}</ol>
 </figure></div>
+<div class="next hook"><small>{t.marketHookTitle}</small><p>{t.marketHook}</p><a href={semisII}>{t.marketHookLink} ↗</a></div>
 </section>
 
 <section id="destinos"><small>{t.regionsHeading}</small><h2>{t.regionsTitle}</h2>
-<div class="split"><div>{t.regions.map(p=><p>{p}</p>)}</div>
+<div class="split"><div>{t.regions.map(p=><p>{p}</p>)}
+<h3 class="others-title">{t.regionsItemsTitle}</h3><dl class="others">{t.regionsItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl></div>
 <figure class="chart"><div class="controls" role="group" aria-label={t.groupLabel}><button id="blocs" aria-pressed="false">{t.twoBlocs}</button><button id="four" aria-pressed="true">{t.fourRegions}</button></div>
 <figcaption>{t.regionsCaption}</figcaption>
 <svg class="plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.regionsTitle}>
@@ -119,8 +122,9 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 </section>
 
 <section id="empresas"><small>{t.firmsHeading}</small><h2>{t.firmsTitle}</h2>
-<div class="split"><div>{t.firms.map(p=><p>{p}</p>)}</div>
-<figure class="chart"><figcaption>{t.firmsCaption}</figcaption>
+<div class="split"><div>{t.firms.map(p=><p>{p}</p>)}
+<h3 class="others-title">{t.othersTitle}</h3><dl class="others">{t.others.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl></div>
+<div class="stack"><figure class="chart"><figcaption>{t.firmsCaption}</figcaption>
 <svg class="plot" viewBox="0 0 520 300" role="img" aria-label={t.firmsTitle}>
 <path class="axis" d="M150 24V284M370 24V284"/>
 <text class="year" x="150" y="12" text-anchor="middle">2011</text><text class="year" x="370" y="12" text-anchor="middle">2025</text>
@@ -129,15 +133,16 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 <text class="lab" x="382" y={right[i].y+4}><tspan class="name">{s.f}</tspan> {pct(s.b)}</text></g>)}
 </svg>
 <p class="note">{t.fiscalNote}</p>
-</figure></div>
-<div class="depth"><div class="scroll"><table><caption>{t.tableCaption}</caption>
+</figure><div class="depth"><div class="scroll"><table><caption>{t.tableCaption}</caption>
 <thead><tr>{t.tableHead.map(h=><th>{h}</th>)}</tr></thead>
 <tbody>{order.map(f=><tr><th>{f}<span class="role">{t.roles[f as keyof typeof t.roles]}</span></th><td>{num(firms[f]['2011'])}</td><td>{num(firms[f]['2025'])}</td><td>×{num(firms[f]['2025']/firms[f]['2011'],f==='NVIDIA'?0:1)}</td></tr>)}
-<tr class="sum"><th>Total</th><td>{num(t11)}</td><td>{num(t25)}</td><td>×{num(t25/t11)}</td></tr></tbody></table></div></div>
+<tr class="sum"><th>Total</th><td>{num(t11)}</td><td>{num(t25)}</td><td>×{num(t25/t11)}</td></tr></tbody></table></div></div></div></div>
+
 </section>
 
 <section id="valor"><small>{t.valueHeading}</small><h2>{t.valueTitle}</h2>
-<div class="split"><div>{t.value.map(p=><p>{p}</p>)}</div>
+<div class="split"><div>{t.value.map(p=><p>{p}</p>)}
+<h3 class="others-title">{t.valueItemsTitle}</h3><dl class="others">{t.valueItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl><p class="note">{t.valueNote}</p></div>
 <figure class="chart"><figcaption>{t.valueCaption}</figcaption>
 <ul class="ratios">{ratios.map(r=><li class={r.f}><b>{r.f}</b><span class="track"><span style={`width:${(r.r/maxR*100).toFixed(1)}%`}></span></span><strong>{num(r.r)}×</strong><i>{num(r.cap,0)} {t.capLabel} / {num(r.rev)} {t.revLabel}</i></li>)}</ul>
 </figure></div>

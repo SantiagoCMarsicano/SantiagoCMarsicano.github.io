@@ -23,11 +23,11 @@
     "Ventas mundiales, 2010–2025"
    ],
    [
-    "32,2 %",
+    "32,2 %",
     "De las ventas, con destino a América (2025)"
    ],
    [
-    "46,7 %",
+    "46,7 %",
     "De los ingresos de las cinco empresas, de NVIDIA (2025)"
    ],
    [
@@ -38,8 +38,8 @@
   "marketHeading": "01   /   El mercado",
   "marketTitle": "Un mercado cíclico que casi se triplicó",
   "market": [
-   "Las ventas crecieron en olas. Subieron con la minería de criptomonedas en 2017 y 2018, cayeron un 12 % en 2019, se recuperaron durante la pandemia y la escasez de chips, y volvieron a caer un 8 % en 2023.",
-   "Desde ese piso, el mercado creció un 51 % en dos años, en coincidencia con la irrupción de la IA generativa. En 2025 alcanzó 796 mil millones de dólares, 2,7 veces el valor de 2010."
+   "Las ventas crecieron en olas. Subieron con la minería de criptomonedas en 2017 y 2018, cayeron un 12 % en 2019, se recuperaron durante la pandemia y la escasez de chips, y volvieron a caer un 8 % en 2023.",
+   "Desde ese piso, el mercado creció un 51 % en dos años, en coincidencia con la irrupción de la IA generativa. En 2025 alcanzó 796 mil millones de dólares, 2,7 veces el valor de 2010."
   ],
   "marketCaption": "Ventas mundiales anuales, en miles de millones de dólares corrientes. Fuente: World Semiconductor Trade Statistics (WSTS).",
   "markers": [
@@ -52,8 +52,8 @@
   "regionsHeading": "02   /   Los destinos",
   "regionsTitle": "El Oeste ganó terreno, pero solo por América",
   "regions": [
-   "WSTS clasifica las ventas en cuatro destinos. En el informe los agrupé en Este (Japón y Asia Pacífico) y Oeste (América y Europa). Con esa agrupación, el Oeste pasó del 30,7 % al 39,1 % de las ventas entre 2010 y 2025.",
-   "Al separar los cuatro destinos, el avance es solo de América, que pasó del 18,0 % al 32,2 %. Europa bajó del 12,8 % al 6,9 % y Japón, del 15,6 % al 5,6 %. Asia Pacífico sigue recibiendo más de la mitad de las ventas (55,3 % en 2025)."
+   "WSTS clasifica las ventas en cuatro destinos. En el informe los agrupé en Este (Japón y Asia Pacífico) y Oeste (América y Europa). Con esa agrupación, el Oeste pasó del 30,7 % al 39,1 % de las ventas entre 2010 y 2025.",
+   "Al separar los cuatro destinos, el avance es solo de América, que pasó del 18,0 % al 32,2 %. Europa bajó del 12,8 % al 6,9 % y Japón, del 15,6 % al 5,6 %. Asia Pacífico sigue recibiendo más de la mitad de las ventas (55,3 % en 2025)."
   ],
   "groupLabel": "Agrupación de los destinos",
   "twoBlocs": "Este y Oeste",
@@ -69,7 +69,7 @@
   "regionsCaption": "Participación en las ventas mundiales, en %. Fuente: WSTS.",
   "regionsNote": "WSTS registra el destino del envío. No indica dónde se fabricó el chip ni dónde se usa el producto final. El desglose en cuatro destinos no figura en el informe: lo calculé con el mismo archivo de WSTS.",
   "firmsHeading": "03   /   Las empresas",
-  "firmsTitle": "NVIDIA pasó del 4,6 % al 46,7 % de los ingresos del grupo",
+  "firmsTitle": "NVIDIA pasó del 4,6 % al 46,7 % de los ingresos del grupo",
   "firms": [
    "Comparé cinco empresas que ocupan eslabones distintos de la cadena de valor. Sus ingresos conjuntos pasaron de 87 a 463 mil millones de dólares entre 2011 y 2025.",
    "NVIDIA, que diseña chips para videojuegos, centros de datos e IA, multiplicó sus ingresos por 54. TSMC, que fabrica chips diseñados por otras empresas, los multiplicó por 8,4. Intel, que diseña y fabrica, facturó en 2025 un poco menos que en 2011."
@@ -104,7 +104,7 @@
   "canTitle": "Puedo afirmar",
   "can": [
    "Las ventas mundiales crecieron 2,7 veces en dólares corrientes entre 2010 y 2025.",
-   "América pasó de recibir el 18,0 % al 32,2 % de las ventas.",
+   "América pasó de recibir el 18,0 % al 32,2 % de las ventas.",
    "Entre estas cinco empresas, NVIDIA concentró casi la mitad de los ingresos de 2025."
   ],
   "cannotTitle": "No puedo afirmar",
@@ -122,7 +122,7 @@
   "processTitle": "Cómo lo hice",
   "process": [
    "Un script de R importa los archivos de WSTS, los ingresos de las empresas y la capitalización bursátil, unifica unidades y exporta las 12 figuras del informe en español y en inglés desde el mismo código, en PNG y SVG.",
-   "Antes de exportar, el script verifica que cada serie tenga un dato por año y sin faltantes, que los destinos sumen el total mundial, que los índices partan de 100 y que las participaciones sumen 100 %.",
+   "Antes de exportar, el script verifica que cada serie tenga un dato por año y sin faltantes, que los destinos sumen el total mundial, que los índices partan de 100 y que las participaciones sumen 100 %.",
    "En diciembre de 2026 regeneré todas las figuras desde el script, porque algunas versiones anteriores no coincidían con los datos. Desde entonces, cada figura sale directamente del código. Los gráficos de esta página usan los mismos archivos de datos."
   ],
   "script": "Script en R",
@@ -149,7 +149,84 @@
   "zoom": "Aumentar",
   "fit": "Ajustar",
   "close": "Cerrar",
-  "enlarge": "Ampliar figura"
+  "enlarge": "Ampliar figura",
+  "othersTitle": "Las otras cuatro",
+  "others": [
+   [
+    "Intel",
+    "Hasta 2019 facturó más que las otras cuatro juntas. Llegó a su máximo en 2021, con 79,0 mil millones de dólares, y desde entonces sus ingresos cayeron un 33 %. TSMC la superó en 2022 y NVIDIA, en 2023."
+   ],
+   [
+    "TSMC",
+    "Sus ingresos crecieron todos los años salvo 2023. Su participación en el grupo subió del 16,7 % al 35,1 % en 2022 y luego bajó al 26,4 %, no porque vendiera menos, sino porque NVIDIA creció más rápido."
+   ],
+   [
+    "AMD",
+    "Tocó su piso en 2015, con 4,0 mil millones, y desde entonces multiplicó sus ingresos por 8,7. Su participación llegó al 11,3 % en 2022, pero en 2025 volvió al 7,5 %, casi la misma que en 2011."
+   ],
+   [
+    "ASML",
+    "Vende las máquinas de litografía con las que otras empresas fabrican chips. Multiplicó sus ingresos por 4,7, algo menos que el grupo, y su participación pasó del 9,0 % al 8,0 %."
+   ]
+  ],
+  "marketItemsTitle": "Los tres acontecimientos marcados",
+  "marketItems": [
+   [
+    "A · Minería de criptomonedas (2017)",
+    "Entre fines de 2017 e inicios de 2018, la minería de Bitcoin alcanzó su mayor expansión y aumentó la demanda de procesadores gráficos (Küfeoğlu y Özkuran, 2019). Las ventas subieron un 21,6 % en 2017 y un 13,7 % en 2018, y cayeron un 12,1 % en 2019."
+   ],
+   [
+    "B · COVID-19 y escasez de chips (2020)",
+    "La pandemia mostró la fragilidad de las cadenas globales de suministro (Frieske y Stieler, 2022). Las ventas crecieron un 6,8 % en 2020 y un 26,2 % en 2021, hasta 574 mil millones de dólares en 2022."
+   ],
+   [
+    "C · IA generativa (2023)",
+    "El lanzamiento público de ChatGPT, en noviembre de 2022, abrió una ola de inversión en centros de datos y en chips para entrenar y ejecutar modelos (Bick, Blandin y Deming, 2025). Tras caer un 8,2 % en 2023, las ventas crecieron un 19,7 % en 2024 y un 26,2 % en 2025."
+   ]
+  ],
+  "regionsItemsTitle": "Quién aportó el crecimiento",
+  "regionsItems": [
+   [
+    "Asia Pacífico",
+    "De 160,0 a 439,7 mil millones. Aportó el 56 % de los 497 mil millones adicionales entre 2010 y 2025."
+   ],
+   [
+    "América",
+    "De 53,7 a 256,5 mil millones, casi cinco veces más. Aportó el 41 % del aumento."
+   ],
+   [
+    "Europa",
+    "De 38,1 a 54,7 mil millones. Aportó el 3 %."
+   ],
+   [
+    "Japón",
+    "De 46,6 a 44,7 mil millones. Es el único destino que recibió menos en 2025 que en 2010."
+   ]
+  ],
+  "valueItemsTitle": "Empresa por empresa",
+  "valueItems": [
+   [
+    "NVIDIA",
+    "Su capitalización, de 4.638 mil millones de dólares, casi duplica la suma de las otras cuatro (2.509 mil millones)."
+   ],
+   [
+    "TSMC",
+    "Vale 1.570 mil millones, 12,8 veces sus ingresos. Es la segunda del grupo en ingresos y en valor."
+   ],
+   [
+    "ASML y AMD",
+    "Valen 11,3 y 10,1 veces lo que facturan: 416 y 350 mil millones, respectivamente."
+   ],
+   [
+    "Intel",
+    "Vale menos que AMD en bolsa (173 frente a 350 mil millones), aunque factura 1,5 veces más."
+   ]
+  ],
+  "valueNote": "La capitalización es una foto del cierre de 2025 y cambia todos los días.",
+  "marketNote": "Los tres acontecimientos sirven de contexto: el análisis no prueba que hayan causado estos cambios.",
+  "marketHookTitle": "Lo que quedó afuera",
+  "marketHook": "La guerra comercial entre Estados Unidos y China, que se intensificó con los aranceles de 2018, no está entre estas marcas. Para estudiarla hacía falta separar a China del resto de Asia Pacífico: es la pregunta de Semiconductores II.",
+  "marketHookLink": "Ir a Semiconductores II"
  },
  "en": {
   "slug": "/en/semiconductors-i/",
@@ -301,6 +378,83 @@
   "zoom": "Zoom in",
   "fit": "Fit",
   "close": "Close",
-  "enlarge": "Enlarge figure"
+  "enlarge": "Enlarge figure",
+  "othersTitle": "The other four",
+  "others": [
+   [
+    "Intel",
+    "Until 2019 it earned more than the other four combined. Its revenue peaked in 2021 at USD 79.0 billion and has fallen 33% since. TSMC overtook it in 2022 and NVIDIA in 2023."
+   ],
+   [
+    "TSMC",
+    "Its revenue grew every year except 2023. Its share of the group rose from 16.7% to 35.1% in 2022 and then fell to 26.4%, not because it sold less but because NVIDIA grew faster."
+   ],
+   [
+    "AMD",
+    "Its revenue bottomed out in 2015 at USD 4.0 billion and has since grown 8.7 times. Its share reached 11.3% in 2022 but was back at 7.5% in 2025, almost the same as in 2011."
+   ],
+   [
+    "ASML",
+    "It sells the lithography machines that other companies use to make chips. Its revenue grew 4.7 times, slightly less than the group, and its share went from 9.0% to 8.0%."
+   ]
+  ],
+  "marketItemsTitle": "The three events marked",
+  "marketItems": [
+   [
+    "A · Cryptocurrency mining (2017)",
+    "Between late 2017 and early 2018, Bitcoin mining reached its peak expansion and raised demand for graphics processors (Küfeoğlu and Özkuran, 2019). Sales rose 21.6% in 2017 and 13.7% in 2018, then fell 12.1% in 2019."
+   ],
+   [
+    "B · COVID-19 and chip shortage (2020)",
+    "The pandemic exposed the fragility of global supply chains (Frieske and Stieler, 2022). Sales grew 6.8% in 2020 and 26.2% in 2021, reaching USD 574 billion in 2022."
+   ],
+   [
+    "C · Generative AI (2023)",
+    "The public launch of ChatGPT in November 2022 started a wave of investment in data centers and in chips to train and run models (Bick, Blandin and Deming, 2025). After falling 8.2% in 2023, sales grew 19.7% in 2024 and 26.2% in 2025."
+   ]
+  ],
+  "regionsItemsTitle": "Where the growth went",
+  "regionsItems": [
+   [
+    "Asia Pacific",
+    "From USD 160.0 billion to 439.7 billion. It took 56% of the extra USD 497 billion between 2010 and 2025."
+   ],
+   [
+    "Americas",
+    "From USD 53.7 billion to 256.5 billion, almost five times more. It took 41% of the increase."
+   ],
+   [
+    "Europe",
+    "From USD 38.1 billion to 54.7 billion. It took 3%."
+   ],
+   [
+    "Japan",
+    "From USD 46.6 billion to 44.7 billion. It is the only destination that received less in 2025 than in 2010."
+   ]
+  ],
+  "valueItemsTitle": "Company by company",
+  "valueItems": [
+   [
+    "NVIDIA",
+    "Its market cap of USD 4,638 billion is almost twice the other four combined (USD 2,509 billion)."
+   ],
+   [
+    "TSMC",
+    "Worth USD 1,570 billion, 12.8 times its revenue. It ranks second in the group by both revenue and value."
+   ],
+   [
+    "ASML and AMD",
+    "Worth 11.3 and 10.1 times their revenue: USD 416 billion and 350 billion respectively."
+   ],
+   [
+    "Intel",
+    "Worth less than AMD (USD 173 billion against 350 billion), although its revenue is 1.5 times larger."
+   ]
+  ],
+  "valueNote": "Market capitalization is a snapshot at the end of 2025 and changes every day.",
+  "marketNote": "The three events provide context: the analysis does not show that they caused these changes.",
+  "marketHookTitle": "What was left out",
+  "marketHook": "The US–China trade war, which escalated with the 2018 tariffs, is not among these markers. Studying it required separating China from the rest of Asia Pacific: that is the question of Semiconductors II.",
+  "marketHookLink": "Go to Semiconductors II"
  }
 }
