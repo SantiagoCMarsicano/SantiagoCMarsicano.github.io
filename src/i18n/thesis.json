@@ -1,0 +1,250 @@
+{
+  "es": {
+    "title": "La relación con el saber en disputa",
+    "subtitle": "Experiencias de teletrabajo en FCS",
+    "kicker": "Tesis de grado · Sociología · 2024",
+    "intro": "¿Cómo se configura el trabajo académico en relación con el saber cuando las prácticas universitarias se trasladan a entornos digitales?",
+    "answer": "La investigación identifica una tensión entre las posibilidades de la digitalización y el valor de la interacción, el debate y la construcción colectiva del conocimiento.",
+    "institution": "Universidad de la República · Facultad de Ciencias Sociales",
+    "read": "Leer tesis completa (PDF en español)",
+    "results": "Resultados",
+    "method": "Método",
+    "scope": "Alcance",
+    "home": "Inicio",
+    "light": "Modo claro",
+    "dark": "Modo oscuro",
+    "stats": [
+      [
+        "10",
+        "Entrevistas semiestructuradas"
+      ],
+      [
+        "2022",
+        "Trabajo de campo"
+      ],
+      [
+        "Cualitativa",
+        "Estrategia metodológica"
+      ],
+      [
+        "ATLAS.ti",
+        "Codificación y análisis"
+      ]
+    ],
+    "problem": {
+      "title": "El trabajo académico más allá de la pantalla",
+      "text": "Durante la pandemia, el teletrabajo reorganizó las tareas de docencia e investigación en FCS. El problema no se reduce a la eficacia de las plataformas: interesa comprender cómo los trabajadores experimentaron y justificaron estos cambios, cómo se modificó su relación con el saber y qué modalidades imaginaban para el futuro.",
+      "ref": "Tesis, pp. 4–12"
+    },
+    "theoryTitle": "Tres herramientas para interpretar las experiencias",
+    "theory": [
+      [
+        "Boltanski y Chiapello",
+        "El nuevo espíritu del capitalismo",
+        "Los regímenes de justificación permiten interpretar las valoraciones y críticas del teletrabajo desde las ciudades industrial, doméstica y por proyectos."
+      ],
+      [
+        "Enrique de la Garza",
+        "Un concepto ampliado de trabajo",
+        "El trabajo no se agota en sus productos o tareas: también comprende relaciones sociales, subjetividad e interacciones simbólicas."
+      ],
+      [
+        "Bernard Charlot",
+        "La relación con el saber",
+        "Aprender implica una relación del sujeto consigo mismo, con los otros y con el mundo. Esta perspectiva permite pensar qué cambia cuando la interacción académica se transforma."
+      ]
+    ],
+    "theoryRef": "Tesis, pp. 13–23",
+    "methodTitle": "Escuchar a los trabajadores",
+    "methodText": "Realicé diez entrevistas semiestructuradas a docentes e investigadores de distintas áreas de FCS, entre julio y agosto de 2022. La selección no probabilística combinó heterogeneidad y accesibilidad. Las entrevistas duraron aproximadamente una hora en promedio.",
+    "steps": [
+      "Construcción del problema y marco teórico",
+      "Selección de informantes",
+      "Entrevistas semiestructuradas",
+      "Organización y codificación en ATLAS.ti",
+      "Interpretación de los testimonios"
+    ],
+    "inPerson": "8 presenciales",
+    "remote": "2 virtuales",
+    "methodRef": "Tesis, pp. 27–29",
+    "findingsTitle": "Las tensiones del trabajo académico",
+    "findings": [
+      {
+        "title": "La relación con el saber",
+        "text": "La tesis interpreta una tensión entre la transmisión eficiente de contenidos y la construcción reflexiva del conocimiento. La interacción, el cuestionamiento y el diálogo aparecen como dimensiones que los entornos virtuales ponen en disputa.",
+        "ref": "pp. 30–36, 50–51"
+      },
+      {
+        "title": "Incertidumbre y malestares",
+        "text": "Los relatos muestran sobrecarga horaria, límites difusos entre trabajo y vida personal y dudas sobre cómo evaluar el aprendizaje y sostener el compromiso de los estudiantes. La coordinación remota no tuvo las mismas consecuencias en todos los equipos.",
+        "ref": "pp. 37–43, 51"
+      },
+      {
+        "title": "¿Descentralización?",
+        "text": "Los testimonios contraponen el ahorro de traslados y la ampliación del acceso con el riesgo de sustituir la construcción de comunidades académicas en el interior por una oferta exclusivamente remota.",
+        "ref": "pp. 43–45",
+        "quotes": [
+          [
+            "La virtualidad como oportunidad",
+            "esto ha mostrado que claramente es una herramienta fantástica para los cursos del interior",
+            "p. 44"
+          ],
+          [
+            "La virtualidad como riesgo",
+            "la descentralización significa construir un ambiente académico descentralizado",
+            "p. 44"
+          ]
+        ]
+      },
+      {
+        "title": "Investigar y construir comunidad",
+        "text": "La coordinación internacional y la participación en congresos se volvieron más accesibles. Sin embargo, los entrevistados valoraron los encuentros informales, los vínculos previos y las oportunidades de colaboración que surgen en la presencialidad.",
+        "ref": "pp. 45–48"
+      },
+      {
+        "title": "De cara al futuro",
+        "text": "En las entrevistas aparece una apertura a conservar prácticas digitales como complemento de la presencialidad, especialmente para la coordinación, el acceso a contenidos y determinadas actividades académicas.",
+        "ref": "pp. 48–52",
+        "quotes": [
+          [
+            "Complemento, no sustituto",
+            "Hay cosas que son muy ventajosas, un complemento, algo nuevo que puede venir bárbaro, pero no un sustituto.",
+            "p. 49"
+          ]
+        ]
+      }
+    ],
+    "scopeTitle": "El alcance de la investigación",
+    "canTitle": "Qué permite comprender",
+    "can": "Experiencias, significados, justificaciones y contradicciones presentes en los testimonios de los trabajadores entrevistados.",
+    "cannotTitle": "Qué no permite estimar",
+    "cannot": "La prevalencia de esas opiniones entre todos los docentes universitarios, ni los efectos causales de la virtualidad sobre el aprendizaje. El contexto de emergencia sanitaria también limita la extrapolación a otras modalidades.",
+    "translation": "Los testimonios se reproducen de la tesis publicada.",
+    "contact": "Contacto",
+    "top": "Volver arriba"
+  },
+  "en": {
+    "title": "The contested relationship with knowledge",
+    "subtitle": "Experiences of remote work at FCS",
+    "kicker": "Undergraduate thesis · Sociology · 2024",
+    "intro": "How is academic work shaped in relation to knowledge when university practices move into digital environments?",
+    "answer": "The study identifies a tension between the opportunities of digitalisation and the value of interaction, debate and the collective construction of knowledge.",
+    "institution": "Universidad de la República · Faculty of Social Sciences",
+    "read": "Read full thesis (Spanish PDF)",
+    "results": "Findings",
+    "method": "Method",
+    "scope": "Scope",
+    "home": "Home",
+    "light": "Light mode",
+    "dark": "Dark mode",
+    "stats": [
+      [
+        "10",
+        "Semi-structured interviews"
+      ],
+      [
+        "2022",
+        "Fieldwork"
+      ],
+      [
+        "Qualitative",
+        "Research strategy"
+      ],
+      [
+        "ATLAS.ti",
+        "Coding and analysis"
+      ]
+    ],
+    "problem": {
+      "title": "Academic work beyond the screen",
+      "text": "During the pandemic, remote work reorganised teaching and research at FCS. The problem goes beyond platform efficiency: the study explores how academic workers experienced and justified these changes, how their relationship with knowledge shifted, and what arrangements they envisaged for the future.",
+      "ref": "Thesis, pp. 4–12"
+    },
+    "theoryTitle": "Three lenses for interpreting experiences",
+    "theory": [
+      [
+        "Boltanski and Chiapello",
+        "The new spirit of capitalism",
+        "Orders of justification help interpret assessments and criticisms of remote work through the industrial, domestic and project-based worlds."
+      ],
+      [
+        "Enrique de la Garza",
+        "An expanded concept of work",
+        "Work is not limited to tasks or outputs: it encompasses social relations, subjectivity and symbolic interactions."
+      ],
+      [
+        "Bernard Charlot",
+        "The relationship with knowledge",
+        "Learning involves a relationship with oneself, others and the world. This perspective helps examine what changes when academic interaction is transformed."
+      ]
+    ],
+    "theoryRef": "Thesis, pp. 13–23",
+    "methodTitle": "Listening to academic workers",
+    "methodText": "I conducted ten semi-structured interviews with teachers and researchers from different FCS disciplines in July and August 2022. Non-probability sampling combined heterogeneity and accessibility. Interviews lasted approximately one hour on average.",
+    "steps": [
+      "Research problem and theoretical framework",
+      "Participant selection",
+      "Semi-structured interviews",
+      "Organisation and coding in ATLAS.ti",
+      "Interpretation of accounts"
+    ],
+    "inPerson": "8 in person",
+    "remote": "2 online",
+    "methodRef": "Thesis, pp. 27–29",
+    "findingsTitle": "Tensions in academic work",
+    "findings": [
+      {
+        "title": "The relationship with knowledge",
+        "text": "The thesis interprets a tension between efficient content delivery and the reflective construction of knowledge. Interaction, questioning and dialogue are dimensions challenged by virtual environments.",
+        "ref": "pp. 30–36, 50–51"
+      },
+      {
+        "title": "Uncertainty and distress",
+        "text": "Accounts describe longer working hours, blurred boundaries between work and personal life, and uncertainty about assessment and student engagement. Remote coordination did not affect all teams in the same way.",
+        "ref": "pp. 37–43, 51"
+      },
+      {
+        "title": "Decentralisation?",
+        "text": "Interviewees contrast reduced travel and wider access with the risk of replacing academic communities outside Montevideo with exclusively remote provision.",
+        "ref": "pp. 43–45",
+        "quotes": [
+          [
+            "Online learning as an opportunity",
+            "this has shown that it is clearly a fantastic tool for courses outside the capital",
+            "p. 44"
+          ],
+          [
+            "Online learning as a risk",
+            "decentralisation means building a decentralised academic environment",
+            "p. 44"
+          ]
+        ]
+      },
+      {
+        "title": "Research and community",
+        "text": "International coordination and conference participation became more accessible. Yet interviewees valued informal encounters, existing relationships and collaboration opportunities arising from face-to-face interaction.",
+        "ref": "pp. 45–48"
+      },
+      {
+        "title": "Looking ahead",
+        "text": "The interviews suggest openness to retaining digital practices as a complement to in-person work, particularly for coordination, access to content and selected academic activities.",
+        "ref": "pp. 48–52",
+        "quotes": [
+          [
+            "Complement, not substitute",
+            "There are things that are very advantageous, a complement, something new that can be great, but not a substitute.",
+            "p. 49"
+          ]
+        ]
+      }
+    ],
+    "scopeTitle": "Scope of the research",
+    "canTitle": "What it helps us understand",
+    "can": "Experiences, meanings, justifications and contradictions found in the accounts of the interviewed academic workers.",
+    "cannotTitle": "What it cannot estimate",
+    "cannot": "The prevalence of these views among all university teachers or the causal effects of online learning. The emergency context also limits extrapolation to other arrangements.",
+    "translation": "Interview excerpts are translated from the original Spanish thesis.",
+    "contact": "Contact",
+    "top": "Back to top"
+  }
+}
