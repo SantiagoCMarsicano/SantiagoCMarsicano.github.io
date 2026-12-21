@@ -169,23 +169,19 @@
     "Vende las máquinas de litografía con las que otras empresas fabrican chips. Multiplicó sus ingresos por 4,7, algo menos que el grupo, y su participación pasó del 9,0 % al 8,0 %."
    ]
   ],
-  "marketItemsTitle": "Cuatro etapas",
+  "marketItemsTitle": "Los tres acontecimientos marcados",
   "marketItems": [
    [
-    "2010–2016",
-    "Estancamiento. Las ventas oscilaron entre 292 y 339 mil millones de dólares."
+    "A · Minería de criptomonedas (2017)",
+    "Entre fines de 2017 e inicios de 2018, la minería de Bitcoin alcanzó su mayor expansión y aumentó la demanda de procesadores gráficos (Küfeoğlu y Özkuran, 2019). Las ventas subieron un 21,6 % en 2017 y un 13,7 % en 2018, y cayeron un 12,1 % en 2019."
    ],
    [
-    "2017–2019",
-    "Auge y caída. Subieron un 21,6 % en 2017 y un 13,7 % en 2018, y cayeron un 12,1 % en 2019."
+    "B · COVID-19 y escasez de chips (2020)",
+    "La pandemia mostró la fragilidad de las cadenas globales de suministro (Frieske y Stieler, 2022). Las ventas crecieron un 6,8 % en 2020 y un 26,2 % en 2021, hasta 574 mil millones de dólares en 2022."
    ],
    [
-    "2020–2022",
-    "Pandemia y escasez de chips. Crecieron un 6,8 % en 2020 y un 26,2 % en 2021, hasta 574 mil millones en 2022."
-   ],
-   [
-    "2023–2025",
-    "IA generativa. Tras caer un 8,2 % en 2023, crecieron un 19,7 % en 2024 y un 26,2 % en 2025."
+    "C · IA generativa (2023)",
+    "El lanzamiento público de ChatGPT, en noviembre de 2022, abrió una ola de inversión en centros de datos y en chips para entrenar y ejecutar modelos (Bick, Blandin y Deming, 2025). Tras caer un 8,2 % en 2023, las ventas crecieron un 19,7 % en 2024 y un 26,2 % en 2025."
    ]
   ],
   "regionsItemsTitle": "Quién aportó el crecimiento",
@@ -226,7 +222,11 @@
     "Vale menos que AMD en bolsa (173 frente a 350 mil millones), aunque factura 1,5 veces más."
    ]
   ],
-  "valueNote": "La capitalización es una foto del cierre de 2025 y cambia todos los días."
+  "valueNote": "La capitalización es una foto del cierre de 2025 y cambia todos los días.",
+  "marketNote": "Los tres acontecimientos sirven de contexto: el análisis no prueba que hayan causado estos cambios.",
+  "marketHookTitle": "Lo que quedó afuera",
+  "marketHook": "La guerra comercial entre Estados Unidos y China, que se intensificó con los aranceles de 2018, no está entre estas marcas. Para estudiarla hacía falta separar a China del resto de Asia Pacífico: es la pregunta de Semiconductores II.",
+  "marketHookLink": "Ir a Semiconductores II"
  },
  "en": {
   "slug": "/en/semiconductors-i/",
@@ -398,23 +398,19 @@
     "It sells the lithography machines that other companies use to make chips. Its revenue grew 4.7 times, slightly less than the group, and its share went from 9.0% to 8.0%."
    ]
   ],
-  "marketItemsTitle": "Four stages",
+  "marketItemsTitle": "The three events marked",
   "marketItems": [
    [
-    "2010–2016",
-    "Stagnation. Sales moved between USD 292 billion and USD 339 billion."
+    "A · Cryptocurrency mining (2017)",
+    "Between late 2017 and early 2018, Bitcoin mining reached its peak expansion and raised demand for graphics processors (Küfeoğlu and Özkuran, 2019). Sales rose 21.6% in 2017 and 13.7% in 2018, then fell 12.1% in 2019."
    ],
    [
-    "2017–2019",
-    "Boom and bust. They rose 21.6% in 2017 and 13.7% in 2018, then fell 12.1% in 2019."
+    "B · COVID-19 and chip shortage (2020)",
+    "The pandemic exposed the fragility of global supply chains (Frieske and Stieler, 2022). Sales grew 6.8% in 2020 and 26.2% in 2021, reaching USD 574 billion in 2022."
    ],
    [
-    "2020–2022",
-    "Pandemic and chip shortage. They grew 6.8% in 2020 and 26.2% in 2021, reaching USD 574 billion in 2022."
-   ],
-   [
-    "2023–2025",
-    "Generative AI. After falling 8.2% in 2023, they grew 19.7% in 2024 and 26.2% in 2025."
+    "C · Generative AI (2023)",
+    "The public launch of ChatGPT in November 2022 started a wave of investment in data centers and in chips to train and run models (Bick, Blandin and Deming, 2025). After falling 8.2% in 2023, sales grew 19.7% in 2024 and 26.2% in 2025."
    ]
   ],
   "regionsItemsTitle": "Where the growth went",
@@ -455,6 +451,10 @@
     "Worth less than AMD (USD 173 billion against 350 billion), although its revenue is 1.5 times larger."
    ]
   ],
-  "valueNote": "Market capitalization is a snapshot at the end of 2025 and changes every day."
+  "valueNote": "Market capitalization is a snapshot at the end of 2025 and changes every day.",
+  "marketNote": "The three events provide context: the analysis does not show that they caused these changes.",
+  "marketHookTitle": "What was left out",
+  "marketHook": "The US–China trade war, which escalated with the 2018 tariffs, is not among these markers. Studying it required separating China from the rest of Asia Pacific: that is the question of Semiconductors II.",
+  "marketHookLink": "Go to Semiconductors II"
  }
 }

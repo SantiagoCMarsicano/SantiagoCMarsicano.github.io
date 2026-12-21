@@ -48,3 +48,4 @@
 .others{margin:0;display:grid;gap:12px}.others div{border-left:3px solid var(--line);padding-left:14px}
 .others dt{font-weight:bold;color:var(--ink);font-size:15px}.others dd{margin:2px 0 0;color:var(--muted);font-size:15px}
 .stack .depth{margin-top:20px}
+.hook{margin-top:22px}.hook p{margin:6px 0 8px}

@@ -89,7 +89,7 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 
 <section id="mercado"><small>{t.marketHeading}</small><h2>{t.marketTitle}</h2>
 <div class="split"><div>{t.market.map(p=><p>{p}</p>)}
-<h3 class="others-title">{t.marketItemsTitle}</h3><dl class="others">{t.marketItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl></div>
+<h3 class="others-title">{t.marketItemsTitle}</h3><dl class="others">{t.marketItems.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl><p class="note">{t.marketNote}</p></div>
 <figure class="chart"><figcaption>{t.marketCaption}</figcaption>
 <svg class="plot" viewBox={`0 0 ${W-100} ${H}`} role="img" aria-label={t.marketTitle}>
 {[200,400,600,800].map(v=><g><path class="grid" d={`M${L} ${yS(v)}H${W-R+20}`}/><text class="tick" x={L-8} y={yS(v)+4} text-anchor="end">{v}</text></g>)}
@@ -102,6 +102,7 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 <output id="salesinfo" aria-live="polite">2025 · {num(world.at(-1))} {t.unitBn} · +{num((world.at(-1)/world.at(-2)-1)*100)}{en?'%':' %'} {t.vsPrev}</output>
 <ol class="legend" type="A">{t.markers.map(m=><li>{m}</li>)}</ol>
 </figure></div>
+<div class="next hook"><small>{t.marketHookTitle}</small><p>{t.marketHook}</p><a href={semisII}>{t.marketHookLink} ↗</a></div>
 </section>
 
 <section id="destinos"><small>{t.regionsHeading}</small><h2>{t.regionsTitle}</h2>
