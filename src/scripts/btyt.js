@@ -10,7 +10,6 @@ const values=en?[
  ['30+ DPD exposure','10.43%','+1.32 pp'],['90+ DPD exposure','3.71%','+2.01 pp']
 ]:[['Ingresos',usd?'USD 554,8 M':'UYU 24.134,9 M',usd?'−2,1 %':'+1,4 %'],['Resultado neto',usd?'USD 116,3 M':'UYU 5.057,3 M',usd?'−21,2 %':'−18,4 %'],['Margen neto','21,0 %','−5,1 pp'],['Costos / ingresos','62,5 %','+0,9 pp'],['Exposición en mora 30+','10,43 %','+1,32 pp'],['Exposición en mora 90+','3,71 %','+2,01 pp']];
 $('metrics').innerHTML=values.map(([label,val,d],i)=>'<div class="metric">'+label+'<b>'+val+'</b><span class="'+(!i&&!usd?'pos':'neg')+'">'+d+'</span></div>').join('');
-$('explain').textContent=en?(usd?'Revenue fell 2.1% in dollars. In current pesos, the change was positive.':'In current pesos, revenue grew 1.4%. At the simulated exchange rates this translated into a 2.1% decline in dollars.'):usd?'Medidos en dólares, los ingresos cayeron un 2,1 %. Al expresarlos en pesos corrientes, la variación cambia de signo.':'En pesos corrientes, los ingresos crecieron un 1,4 %. El aumento del tipo de cambio del modelo hizo que su equivalente en dólares bajara un 2,1 %.';
 }
 $('usd').onclick=()=>currency(true);$('uyu').onclick=()=>currency(false);currency(true);
 const data=en?[
