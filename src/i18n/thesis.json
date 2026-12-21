@@ -33,8 +33,9 @@
     ],
     "problem": {
       "title": "El trabajo académico más allá de la pantalla",
-      "text": "Durante la pandemia, el teletrabajo reorganizó las tareas de docencia e investigación en FCS. El problema no se reduce a la eficacia de las plataformas: interesa comprender cómo los trabajadores experimentaron y justificaron estos cambios, cómo se modificó su relación con el saber y qué modalidades imaginaban para el futuro.",
-      "ref": "Tesis, pp. 4–12"
+      "text": "Durante la pandemia, el teletrabajo reorganizó las tareas de docencia e investigación en la Facultad de Ciencias Sociales (FCS). El problema no se reduce a la eficacia de las plataformas: interesa comprender cómo los trabajadores experimentaron y justificaron estos cambios, cómo se modificó su relación con el saber y qué modalidades imaginaban para el futuro.",
+      "ref": "Tesis, pp. 4–12",
+      "definition": "En esta investigación, se entiende por trabajador académico a quien desarrolla tareas de docencia, investigación y/o extensión en el ámbito universitario."
     },
     "theoryTitle": "Tres herramientas para interpretar las experiencias",
     "theory": [
@@ -169,7 +170,9 @@
       "La disputa no es simplemente entre presencialidad y virtualidad. Es también una disputa por el sentido del trabajo académico: si su valor se mide por los contenidos transmitidos y los productos acumulados, o si comprende además los vínculos, el debate y el tiempo necesario para construir conocimiento.",
       "La investigación no propone volver sin más a la universidad anterior a la pandemia. Las herramientas digitales pueden ampliar el acceso y facilitar la cooperación; el desafío es incorporarlas sin reducir la formación universitaria a la transmisión de contenidos ni la actividad académica a la acumulación de resultados."
     ],
-    "conclusionRef": "Lectura de las consideraciones finales · pp. 50–52"
+    "conclusionRef": "Lectura de las consideraciones finales · pp. 50–52",
+    "aiTitle": "La inteligencia artificial: una dimensión no abordada",
+    "aiLimit": "El trabajo de campo se realizó entre julio y agosto de 2022. La tesis no aborda el fenómeno de la inteligencia artificial, en particular la expansión posterior de la IA generativa, ni sus posibles repercusiones en el trabajo académico. Queda abierta una línea de investigación sobre sus implicancias para la docencia, la investigación, la extensión y la relación con el saber."
   },
   "en": {
     "title": "The contested relationship with knowledge",
@@ -205,8 +208,9 @@
     ],
     "problem": {
       "title": "Academic work beyond the screen",
-      "text": "During the pandemic, remote work reorganised teaching and research at FCS. The problem goes beyond platform efficiency: the study explores how academic workers experienced and justified these changes, how their relationship with knowledge shifted, and what arrangements they envisaged for the future.",
-      "ref": "Thesis, pp. 4–12"
+      "text": "During the pandemic, remote work reorganised teaching and research at the Faculty of Social Sciences (FCS). The problem goes beyond platform efficiency: the study explores how academic workers experienced and justified these changes, how their relationship with knowledge shifted, and what arrangements they envisaged for the future.",
+      "ref": "Thesis, pp. 4–12",
+      "definition": "In this study, academic workers are understood as those engaged in teaching, research and/or university extension (community engagement)."
     },
     "theoryTitle": "Three lenses for interpreting experiences",
     "theory": [
@@ -341,6 +345,8 @@
       "The dispute is not simply between in-person and online work. It is also about the meaning of academic work: whether its value is measured by content delivered and outputs accumulated, or also encompasses relationships, debate and the time needed to build knowledge.",
       "The study does not propose simply returning to the pre-pandemic university. Digital tools can widen access and facilitate cooperation; the challenge is to integrate them without reducing university education to content delivery or academic work to the accumulation of outputs."
     ],
-    "conclusionRef": "Interpretation of the concluding remarks · pp. 50–52"
+    "conclusionRef": "Interpretation of the concluding remarks · pp. 50–52",
+    "aiTitle": "Artificial intelligence: a dimension beyond the study",
+    "aiLimit": "Fieldwork was conducted in July and August 2022. The thesis does not examine artificial intelligence, particularly the subsequent expansion of generative AI, or its potential implications for academic work. Its implications for teaching, research, university extension and the relationship with knowledge remain open questions for future research."
   }
 }
