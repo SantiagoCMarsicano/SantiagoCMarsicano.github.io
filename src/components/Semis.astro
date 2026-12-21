@@ -13,7 +13,7 @@ const repo='https://github.com/SantiagoCMarsicano/semiconductor-analysis';
 const pdf=repo+'/blob/main/report/semiconductor_industry_2010_2025'+(en?'':'_ES')+'.pdf';
 const semisII='https://github.com/SantiagoCMarsicano/semiconductor-trade-policy-analysis'+(en?'':'/blob/main/README_ES.md');
 const num=(v:number,d=1)=>v.toLocaleString(en?'en-US':'es-UY',{minimumFractionDigits:d,maximumFractionDigits:d});
-const pct=(v:number,d=1)=>num(v,d)+(en?'%':' %');
+const pct=(v:number,d=1)=>num(v,d)+(en?'%':'\u00a0%');
 const {years,world,regions,firms}=data as any;
 
 // Shared geometry for the two line charts (viewBox units)
@@ -119,8 +119,9 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 </section>
 
 <section id="empresas"><small>{t.firmsHeading}</small><h2>{t.firmsTitle}</h2>
-<div class="split"><div>{t.firms.map(p=><p>{p}</p>)}</div>
-<figure class="chart"><figcaption>{t.firmsCaption}</figcaption>
+<div class="split"><div>{t.firms.map(p=><p>{p}</p>)}
+<h3 class="others-title">{t.othersTitle}</h3><dl class="others">{t.others.map(([f,txt])=><div><dt>{f}</dt><dd>{txt}</dd></div>)}</dl></div>
+<div class="stack"><figure class="chart"><figcaption>{t.firmsCaption}</figcaption>
 <svg class="plot" viewBox="0 0 520 300" role="img" aria-label={t.firmsTitle}>
 <path class="axis" d="M150 24V284M370 24V284"/>
 <text class="year" x="150" y="12" text-anchor="middle">2011</text><text class="year" x="370" y="12" text-anchor="middle">2025</text>
@@ -129,11 +130,11 @@ const files=['global_semiconductor_sales','regional_semiconductor_sales','region
 <text class="lab" x="382" y={right[i].y+4}><tspan class="name">{s.f}</tspan> {pct(s.b)}</text></g>)}
 </svg>
 <p class="note">{t.fiscalNote}</p>
-</figure></div>
-<div class="depth"><div class="scroll"><table><caption>{t.tableCaption}</caption>
+</figure><div class="depth"><div class="scroll"><table><caption>{t.tableCaption}</caption>
 <thead><tr>{t.tableHead.map(h=><th>{h}</th>)}</tr></thead>
 <tbody>{order.map(f=><tr><th>{f}<span class="role">{t.roles[f as keyof typeof t.roles]}</span></th><td>{num(firms[f]['2011'])}</td><td>{num(firms[f]['2025'])}</td><td>×{num(firms[f]['2025']/firms[f]['2011'],f==='NVIDIA'?0:1)}</td></tr>)}
-<tr class="sum"><th>Total</th><td>{num(t11)}</td><td>{num(t25)}</td><td>×{num(t25/t11)}</td></tr></tbody></table></div></div>
+<tr class="sum"><th>Total</th><td>{num(t11)}</td><td>{num(t25)}</td><td>×{num(t25/t11)}</td></tr></tbody></table></div></div></div></div>
+
 </section>
 
 <section id="valor"><small>{t.valueHeading}</small><h2>{t.valueTitle}</h2>

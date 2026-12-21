@@ -44,3 +44,7 @@
 @media(max-width:780px){.claims{grid-template-columns:1fr}.figs{grid-template-columns:1fr 1fr}.semis header svg{width:70%;right:-30%;opacity:.35}.line-nav{font-size:13px}.ratios li{grid-template-columns:62px 1fr 56px}.ratios strong{font-size:19px}}
 @media(max-width:600px){.plot text{font-size:19px}.plot .lab{font-size:19px}.plot .year{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.others-title{font-size:24px;margin:26px 0 12px}
+.others{margin:0;display:grid;gap:12px}.others div{border-left:3px solid var(--line);padding-left:14px}
+.others dt{font-weight:bold;color:var(--ink);font-size:15px}.others dd{margin:2px 0 0;color:var(--muted);font-size:15px}
+.stack .depth{margin-top:20px}

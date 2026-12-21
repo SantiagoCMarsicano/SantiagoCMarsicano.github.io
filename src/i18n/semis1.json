@@ -23,11 +23,11 @@
     "Ventas mundiales, 2010–2025"
    ],
    [
-    "32,2 %",
+    "32,2 %",
     "De las ventas, con destino a América (2025)"
    ],
    [
-    "46,7 %",
+    "46,7 %",
     "De los ingresos de las cinco empresas, de NVIDIA (2025)"
    ],
    [
@@ -38,8 +38,8 @@
   "marketHeading": "01   /   El mercado",
   "marketTitle": "Un mercado cíclico que casi se triplicó",
   "market": [
-   "Las ventas crecieron en olas. Subieron con la minería de criptomonedas en 2017 y 2018, cayeron un 12 % en 2019, se recuperaron durante la pandemia y la escasez de chips, y volvieron a caer un 8 % en 2023.",
-   "Desde ese piso, el mercado creció un 51 % en dos años, en coincidencia con la irrupción de la IA generativa. En 2025 alcanzó 796 mil millones de dólares, 2,7 veces el valor de 2010."
+   "Las ventas crecieron en olas. Subieron con la minería de criptomonedas en 2017 y 2018, cayeron un 12 % en 2019, se recuperaron durante la pandemia y la escasez de chips, y volvieron a caer un 8 % en 2023.",
+   "Desde ese piso, el mercado creció un 51 % en dos años, en coincidencia con la irrupción de la IA generativa. En 2025 alcanzó 796 mil millones de dólares, 2,7 veces el valor de 2010."
   ],
   "marketCaption": "Ventas mundiales anuales, en miles de millones de dólares corrientes. Fuente: World Semiconductor Trade Statistics (WSTS).",
   "markers": [
@@ -52,8 +52,8 @@
   "regionsHeading": "02   /   Los destinos",
   "regionsTitle": "El Oeste ganó terreno, pero solo por América",
   "regions": [
-   "WSTS clasifica las ventas en cuatro destinos. En el informe los agrupé en Este (Japón y Asia Pacífico) y Oeste (América y Europa). Con esa agrupación, el Oeste pasó del 30,7 % al 39,1 % de las ventas entre 2010 y 2025.",
-   "Al separar los cuatro destinos, el avance es solo de América, que pasó del 18,0 % al 32,2 %. Europa bajó del 12,8 % al 6,9 % y Japón, del 15,6 % al 5,6 %. Asia Pacífico sigue recibiendo más de la mitad de las ventas (55,3 % en 2025)."
+   "WSTS clasifica las ventas en cuatro destinos. En el informe los agrupé en Este (Japón y Asia Pacífico) y Oeste (América y Europa). Con esa agrupación, el Oeste pasó del 30,7 % al 39,1 % de las ventas entre 2010 y 2025.",
+   "Al separar los cuatro destinos, el avance es solo de América, que pasó del 18,0 % al 32,2 %. Europa bajó del 12,8 % al 6,9 % y Japón, del 15,6 % al 5,6 %. Asia Pacífico sigue recibiendo más de la mitad de las ventas (55,3 % en 2025)."
   ],
   "groupLabel": "Agrupación de los destinos",
   "twoBlocs": "Este y Oeste",
@@ -69,7 +69,7 @@
   "regionsCaption": "Participación en las ventas mundiales, en %. Fuente: WSTS.",
   "regionsNote": "WSTS registra el destino del envío. No indica dónde se fabricó el chip ni dónde se usa el producto final. El desglose en cuatro destinos no figura en el informe: lo calculé con el mismo archivo de WSTS.",
   "firmsHeading": "03   /   Las empresas",
-  "firmsTitle": "NVIDIA pasó del 4,6 % al 46,7 % de los ingresos del grupo",
+  "firmsTitle": "NVIDIA pasó del 4,6 % al 46,7 % de los ingresos del grupo",
   "firms": [
    "Comparé cinco empresas que ocupan eslabones distintos de la cadena de valor. Sus ingresos conjuntos pasaron de 87 a 463 mil millones de dólares entre 2011 y 2025.",
    "NVIDIA, que diseña chips para videojuegos, centros de datos e IA, multiplicó sus ingresos por 54. TSMC, que fabrica chips diseñados por otras empresas, los multiplicó por 8,4. Intel, que diseña y fabrica, facturó en 2025 un poco menos que en 2011."
@@ -104,7 +104,7 @@
   "canTitle": "Puedo afirmar",
   "can": [
    "Las ventas mundiales crecieron 2,7 veces en dólares corrientes entre 2010 y 2025.",
-   "América pasó de recibir el 18,0 % al 32,2 % de las ventas.",
+   "América pasó de recibir el 18,0 % al 32,2 % de las ventas.",
    "Entre estas cinco empresas, NVIDIA concentró casi la mitad de los ingresos de 2025."
   ],
   "cannotTitle": "No puedo afirmar",
@@ -122,7 +122,7 @@
   "processTitle": "Cómo lo hice",
   "process": [
    "Un script de R importa los archivos de WSTS, los ingresos de las empresas y la capitalización bursátil, unifica unidades y exporta las 12 figuras del informe en español y en inglés desde el mismo código, en PNG y SVG.",
-   "Antes de exportar, el script verifica que cada serie tenga un dato por año y sin faltantes, que los destinos sumen el total mundial, que los índices partan de 100 y que las participaciones sumen 100 %.",
+   "Antes de exportar, el script verifica que cada serie tenga un dato por año y sin faltantes, que los destinos sumen el total mundial, que los índices partan de 100 y que las participaciones sumen 100 %.",
    "En diciembre de 2026 regeneré todas las figuras desde el script, porque algunas versiones anteriores no coincidían con los datos. Desde entonces, cada figura sale directamente del código. Los gráficos de esta página usan los mismos archivos de datos."
   ],
   "script": "Script en R",
@@ -149,7 +149,26 @@
   "zoom": "Aumentar",
   "fit": "Ajustar",
   "close": "Cerrar",
-  "enlarge": "Ampliar figura"
+  "enlarge": "Ampliar figura",
+  "othersTitle": "Las otras cuatro",
+  "others": [
+   [
+    "Intel",
+    "Hasta 2019 facturó más que las otras cuatro juntas. Llegó a su máximo en 2021, con 79,0 mil millones de dólares, y desde entonces sus ingresos cayeron un 33 %. TSMC la superó en 2022 y NVIDIA, en 2023."
+   ],
+   [
+    "TSMC",
+    "Sus ingresos crecieron todos los años salvo 2023. Su participación en el grupo subió del 16,7 % al 35,1 % en 2022 y luego bajó al 26,4 %, no porque vendiera menos, sino porque NVIDIA creció más rápido."
+   ],
+   [
+    "AMD",
+    "Tocó su piso en 2015, con 4,0 mil millones, y desde entonces multiplicó sus ingresos por 8,7. Su participación llegó al 11,3 % en 2022, pero en 2025 volvió al 7,5 %, casi la misma que en 2011."
+   ],
+   [
+    "ASML",
+    "Vende las máquinas de litografía con las que otras empresas fabrican chips. Multiplicó sus ingresos por 4,7, algo menos que el grupo, y su participación pasó del 9,0 % al 8,0 %."
+   ]
+  ]
  },
  "en": {
   "slug": "/en/semiconductors-i/",
@@ -301,6 +320,25 @@
   "zoom": "Zoom in",
   "fit": "Fit",
   "close": "Close",
-  "enlarge": "Enlarge figure"
+  "enlarge": "Enlarge figure",
+  "othersTitle": "The other four",
+  "others": [
+   [
+    "Intel",
+    "Until 2019 it earned more than the other four combined. Its revenue peaked in 2021 at USD 79.0 billion and has fallen 33% since. TSMC overtook it in 2022 and NVIDIA in 2023."
+   ],
+   [
+    "TSMC",
+    "Its revenue grew every year except 2023. Its share of the group rose from 16.7% to 35.1% in 2022 and then fell to 26.4%, not because it sold less but because NVIDIA grew faster."
+   ],
+   [
+    "AMD",
+    "Its revenue bottomed out in 2015 at USD 4.0 billion and has since grown 8.7 times. Its share reached 11.3% in 2022 but was back at 7.5% in 2025, almost the same as in 2011."
+   ],
+   [
+    "ASML",
+    "It sells the lithography machines that other companies use to make chips. Its revenue grew 4.7 times, slightly less than the group, and its share went from 9.0% to 8.0%."
+   ]
+  ]
  }
 }
