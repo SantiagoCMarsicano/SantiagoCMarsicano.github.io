@@ -8,21 +8,43 @@ const labels: Record<string,string[]> = {
  'Cerro Largo':['Cerro','Largo'], 'Treinta y Tres':['Treinta','y Tres'],
  'San José':['San','José']
 };
+const metrics = ['net','clients','cost'] as const;
+type Metric = typeof metrics[number];
+const titles = en ? {net:'Net income',clients:'Active customers',cost:'Operating costs'} :
+ {net:'Resultado neto',clients:'Clientes activos',cost:'Costos operativos'};
+const periods = {net:'2021–2026 · USD M',cost:'2021–2026 · USD M',clients:en?'Dec 2026':'Dic. 2026'};
+const fmt = (v:number,m:Metric) => v.toLocaleString(en?'en-US':'es-UY',{minimumFractionDigits:m==='clients'?0:1,maximumFractionDigits:m==='clients'?0:1});
 const network = departments.map(d => {
  const gains = d.branches.filter(b=> b.net>0).length;
- return {...d, gains, category: gains===0?'loss':gains===d.branches.length?'gain':'mixed'};
+ const sum = (m:Metric) => d.branches.reduce((n,b)=>n+b[m],0);
+ const total = {net:sum('net'),cost:sum('cost'),clients:sum('clients')};
+ const level = (value:number,low:number,high:number) => value<low?'low':value<high?'mid':'high';
+ const colors = {net:gains===0?'loss':gains===d.branches.length?'gain':'mixed',clients:level(total.clients,1500,5000),cost:level(total.cost,50,150)};
+ return {...d,total,colors};
 });
-const legend = en ? ['Profits only','Mixed results','Losses only'] : ['Solo ganancias','Resultados mixtos','Solo pérdidas'];
+const max = (m:Metric) => Math.max(...network.flatMap(d=>d.branches.map(b=>Math.abs(b[m]))));
+const limits = {net:max('net'),clients:max('clients'),cost:max('cost')};
+const legend = {
+ net:en ? ['Profits only','Mixed results','Losses only'] : ['Solo ganancias','Resultados mixtos','Solo pérdidas'],
+ clients:['< '+fmt(1500,'clients'),fmt(1500,'clients')+' – '+fmt(4999,'clients'),'≥ '+fmt(5000,'clients')],
+ cost:['< 50',en?'50 to under 150':'50 a menos de 150','≥ 150']
+};
 ---
 <section id="red" aria-labelledby="map-title">
  <small>04 &nbsp; / &nbsp; {en?'Branch network':'Red de sucursales'} · 2021–2026</small>
- <h2 id="map-title">{en?'Where did the bank make money?':'¿Dónde ganó dinero el banco?'}</h2>
+ <h2 id="map-title">{en?'How do departments compare?':'¿Cómo se distribuye la actividad del banco?'}</h2>
  <p>{en?'30 of 37 branches turned a profit. Select a department to compare branches.':'30 de las 37 sucursales dieron ganancias. Elegí un departamento para comparar sus sucursales.'}</p>
+ <div class="switcher" role="group" aria-label={en?'Map indicator':'Indicador del mapa'}>
+  {metrics.map(m=><button data-metric={m} aria-pressed={String(m==='net')}>{titles[m]}</button>)}
+ </div>
  <div class="atlas">
   <div class="sheet">
-   <div class="key">{legend.map((label,i)=><span><i class={['gain','mixed','loss'][i]}></i>{label}</span>)}</div>
+   {metrics.map(m=><div data-view={m} hidden={m!=='net'}>
+    <div class="key">{legend[m].map((label,i)=><span><i class={(m==='net'?['gain','mixed','loss']:['low','mid','high'])[i]}></i>{label}</span>)}</div>
+    <div class="caption-map">{m==='net'?(en?'Branch results · 2021–2026':'Resultados por sucursal · 2021–2026'):titles[m]+' · '+periods[m]}</div>
+   </div>)}
    <svg viewBox="0 0 430 478" aria-hidden="true">
-    {network.map(d=><g class={d.category} data-dept={d.name} data-active={String(d.name===initial)}>
+    {network.map(d=><g class={d.colors.net} data-net={d.colors.net} data-cost={d.colors.cost} data-clients={d.colors.clients} data-dept={d.name} data-active={String(d.name===initial)}>
      <title>{d.name}</title><path d={d.path}/>
      {d.name==='Maldonado' ? <>
       <path class="leader" d="M278 421 L303 452 H323"/>
@@ -40,20 +62,25 @@ const legend = en ? ['Profits only','Mixed results','Losses only'] : ['Solo gana
    <select id="dept">{network.map(d=><option selected={initial===d.name}>{d.name}</option>)}</select>
    <div aria-live="polite" aria-atomic="true">
     {network.map(d=><div data-panel={d.name} hidden={d.name!==initial}>
-     <h3><i class={d.category}></i> {d.name}</h3>
-     <p>{en?`${d.gains} of ${d.branches.length} profitable`:`${d.gains} de ${d.branches.length} con ganancias`}</p>
-     <div class="unit">{en?'Cumulative net income · USD millions':'Resultado neto acumulado · millones de USD'}</div>
-     {d.branches.map(b=><div class="entry">
-      <div>{b.name} <strong class:list={{negative:b.net<0}}>{b.net<0?'−':'+'}{Math.abs(b.net)}</strong></div>
-      <div class="axis"><div class:list={{negative:b.net<0}} style={`width:${Math.abs(b.net)}%`}></div></div>
+     <h3>{d.name}</h3>
+     <dl>{metrics.map(m=><div data-stat={m} data-current={String(m==='net')}>
+      <dt>{titles[m]}<span>{periods[m]}</span></dt><dd>{fmt(d.total[m],m)}</dd>
+     </div>)}</dl>
+     {metrics.map(m=><div data-view={m} hidden={m!=='net'}>
+      <div class="unit">{titles[m]} {en?'by branch':'por sucursal'}{m==='clients'?'':' · USD M'}</div>
+      {[...d.branches].sort((a,b)=>b[m]-a[m]).map(b=><div class="entry">
+       <div>{b.name} <strong class:list={{negative:b[m]<0}}>{fmt(b[m],m)}</strong></div>
+       <div class:list={['axis',{single:m!=='net'}]}><div class:list={{negative:b[m]<0}} style={`width:${Math.abs(b[m])*(m==='net'?50:100)/limits[m]}%`}></div></div>
+      </div>)}
      </div>)}
     </div>)}
    </div>
   </div>
  </div>
- <p class="credit">{en?'Synthetic data. Rounded values from the ':'Datos sintéticos. Cifras redondeadas del '}
- <a href={source+'docs/assets/Pag3.png'}>{en?'Power BI report':'tablero de Power BI'}</a> ·
- <a href={source+'worlds/SMOKE/33/data/operational/branches.csv'}>{en?'Branch directory':'Sucursales'}</a> ·
+ <p class="credit">{en?'Active customers are counted once at their primary branch in December 2026. Net income and operating costs are cumulative, in USD millions. Totals are calculated before rounding.':'Cada cliente activo se cuenta una vez en su sucursal de referencia en diciembre de 2026. El resultado neto y los costos operativos se acumulan en millones de USD. Los totales se calculan antes de redondear.'}</p>
+ <p class="credit">{en?'Synthetic data':'Datos sintéticos'} ·
+ <a href={source+'powerbi/BTYT_Banking_Analytics.pbix'}>Power BI</a> ·
+ <a href={source+'scripts/sql/views/08_usd_reporting_views.sql'}>{en?'Exchange rates':'Tipos de cambio'}</a> ·
  <a href="https://www.naturalearthdata.com/">{en?'Boundaries':'Límites'} · Natural Earth</a></p>
 </section>
 <script is:inline>
@@ -61,6 +88,14 @@ const legend = en ? ['Profits only','Mixed results','Losses only'] : ['Solo gana
  const root = document.getElementById('red');
  const select = root.querySelector('select');
  const areas = root.querySelectorAll('[data-dept]');
+ const buttons = root.querySelectorAll('[data-metric]');
+ for (const button of buttons) button.addEventListener('click', () => {
+   const m = button.dataset.metric;
+   for (const b of buttons) b.setAttribute('aria-pressed',String(b === button));
+   for (const area of areas) area.setAttribute('class',area.dataset[m]);
+   for (const view of root.querySelectorAll('[data-view]')) view.hidden = view.dataset.view !== m;
+   for (const stat of root.querySelectorAll('[data-stat]')) stat.dataset.current = String(stat.dataset.stat === m);
+ });
  function show(name) {
    select.value = name;
    for (const area of areas) area.dataset.active = String(area.dataset.dept === name);
@@ -100,4 +135,17 @@ strong{color:var(--teal)}strong.negative{color:var(--red)}
 .axis .negative{left:auto;right:50%;background:var(--red);border-radius:3px 0 0 3px}
 .credit{margin:12px 0;font-size:13px;max-width:none}
 @media(max-width:760px){.atlas{grid-template-columns:1fr}.key{font-size:12px}.sheet{padding:14px 4px}.reader{padding:18px}select{margin-bottom:12px}}
+.switcher{display:flex;gap:6px;margin:18px 0;flex-wrap:wrap;font-size:14px}
+.low{--tone:#dbece8}.mid{--tone:#8dcbb8}.high{--tone:#257767}
+.high text{fill:white}
+.caption-map{text-align:center;font-size:13px;margin-top:6px;color:var(--muted)}
+.reader{padding:24px clamp(16px,3vw,36px)}
+dl{margin:8px 0 20px}
+dl div{border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:6px 10px;gap:8px}
+dl [data-current=true]{color:var(--teal);background:color-mix(in srgb,var(--teal) 8%,var(--panel));font-weight:bold}
+dt span{font-weight:400;display:block;color:var(--muted);font-size:12px}
+dd{margin:0;font-size:21px;font-variant-numeric:tabular-nums}
+.axis.single:after{display:none}.axis.single div{left:0}
+.entry{margin-top:9px}
+@media(max-width:760px){.switcher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:clamp(12px,3.3vw,14px)}.switcher button{padding:6px 8px}.reader{font-size:15px}}
 </style>
