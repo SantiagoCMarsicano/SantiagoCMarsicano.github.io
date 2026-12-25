@@ -5,8 +5,8 @@ export const home={
 // id: nombre que usan los proyectos en su lista de herramientas. label: texto del botón.
 export const tools=[
  {id:'Excel',label:'Excel',icon:'planilla.svg',
- es:'Conciliación de datos e informes de auditoría.',
- en:'Data reconciliation and audit reports.'},
+ es:'Gestión, análisis y visualización de datos.',
+ en:'Data management, analysis and visualization.'},
  {id:'PostgreSQL',label:'SQL',icon:'postgresql.svg',
  es:'Consultas, modelado y organización de bases de datos.',
  en:'Querying, modeling and organizing databases.'},
