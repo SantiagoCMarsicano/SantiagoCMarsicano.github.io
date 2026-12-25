@@ -161,7 +161,7 @@ h3 svg{transition:translate .2s}
  .photo img{width:clamp(80px,25.7vw,140px)}
 }
 /* Nota de herramientas y proyecto en desarrollo */
-.toolnote{margin:12px 2px 0;font-size:14px;min-height:1.5em}
+.toolnote{margin:12px 2px 0;font-size:14px}.toolnote:empty{margin:0}
 .soon figure{border-style:dashed}.soon figure img{filter:grayscale(1);opacity:.55}
 .badge{flex:none;font:italic 14px Fraunces,serif;letter-spacing:0;color:var(--red);border:1px solid var(--red);border-radius:99px;padding:3px 12px}
 .soon:hover img{transform:none}
