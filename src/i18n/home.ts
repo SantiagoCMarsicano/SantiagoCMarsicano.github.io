@@ -14,8 +14,8 @@ export const tools=[
  es:'Tableros interactivos y medidas DAX para el análisis de negocio.',
  en:'Interactive dashboards and DAX measures for business analysis.'},
  {id:'Python',label:'Python',icon:'python.svg',
- es:'Generación, limpieza y transformación de datos.',
- en:'Data generation, cleaning and transformation.'},
+ es:'Extracción, generación, limpieza y transformación de datos.',
+ en:'Data extraction, generation, cleaning and transformation.'},
  {id:'R',label:'R',icon:'r.svg',
  es:'Análisis estadístico, econometría y visualización de datos.',
  en:'Statistical analysis, econometrics and data visualization.'}
