@@ -5,20 +5,20 @@ export const home={
 // id: nombre que usan los proyectos en su lista de herramientas. label: texto del botón.
 export const tools=[
  {id:'Excel',label:'Excel',icon:'planilla.svg',
- es:'Conciliación de datos e informes de auditoría de facturación sanitaria.',
- en:'Data reconciliation and audit reports on healthcare billing.'},
+ es:'Conciliación de datos e informes de auditoría.',
+ en:'Data reconciliation and audit reports.'},
  {id:'PostgreSQL',label:'SQL',icon:'postgresql.svg',
- es:'Organización de las 23 tablas de BTYT en PostgreSQL y creación de las vistas del análisis.',
- en:'Organization of BTYT’s 23 tables in PostgreSQL and creation of the views behind the analysis.'},
+ es:'Consultas, modelado y organización de bases de datos.',
+ en:'Querying, modeling and organizing databases.'},
  {id:'Power BI',label:'Power BI',icon:'indicadores.svg',
- es:'Análisis de los resultados de BTYT en siete páginas, con 107 medidas DAX.',
- en:'Analysis of BTYT’s results across seven pages, with 107 DAX measures.'},
+ es:'Tableros interactivos y medidas DAX para el análisis de negocio.',
+ en:'Interactive dashboards and DAX measures for business analysis.'},
  {id:'Python',label:'Python',icon:'python.svg',
- es:'Generación de los clientes, cuentas, préstamos y operaciones ficticios de BTYT.',
- en:'Generation of BTYT’s fictional customers, accounts, loans and transactions.'},
+ es:'Generación, limpieza y transformación de datos.',
+ en:'Data generation, cleaning and transformation.'},
  {id:'R',label:'R',icon:'r.svg',
- es:'Estudio del mercado de semiconductores, con gráficos y modelos de series de tiempo.',
- en:'Study of the semiconductor market, with charts and time-series models.'}
+ es:'Análisis estadístico, econometría y visualización de datos.',
+ en:'Statistical analysis, econometrics and data visualization.'}
 ]
 export const projects=[
  {img:'light.webp',tools:['PostgreSQL','Python','Power BI'],repo:'btyt-banking-analytics',page:{es:'/btyt/',en:'/en/btyt/'},
