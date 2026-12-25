@@ -4,7 +4,7 @@ import {seo} from '../i18n/seo';
 import {Picture} from 'astro:assets';
 import portrait from '../assets/santiago-castillo-marsicano.png';
 import portraitDark from '../assets/santiago-castillo-marsicano-oscuro.png';
-import {home,projects} from '../i18n/home';
+import {home,projects,tools} from '../i18n/home';
 import '../styles/global.css';
 interface Props {locale:'es'|'en'}
 const {locale:l}=Astro.props;
@@ -12,7 +12,6 @@ const t=home[l];
 const git='https://github.com/SantiagoCMarsicano';
 const mail='santiagocmarsicano@gmail.com';
 const linkedin='https://www.linkedin.com/in/santiago-castillo-marsicano/';
-const tools=[['PostgreSQL','postgresql.svg'],['Python','python.svg'],['R','r.svg'],['Power BI','indicadores.svg'],['Excel','planilla.svg']];
 import '../styles/motion.css';
 ---
 <!doctype html><html lang={l}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><Seo locale={l} paths={{es:'/',en:'/en/'}} title={'Santiago Castillo Marsicano · '+t[3]}
@@ -21,15 +20,15 @@ import '../styles/motion.css';
 <body><main>
 <nav><div><a href="#bio">{t[0]}</a><a href="#projects">{t[1]}</a><a href="#contact">{t[2]}</a></div>
 <div><a class="lang" href={l==='es'?'/en/':'/'}>{l==='es'?'EN':'ES'}</a>
-<select aria-label={t[9]}>{['auto','light','dark'].map((s,i)=><option value={s}>{t[10+i]}</option>)}</select></div></nav>
+<select aria-label={t[8]}>{['auto','light','dark'].map((s,i)=><option value={s}>{t[9+i]}</option>)}</select></div></nav>
 <header id="bio"><small>Montevideo · Uruguay</small><h1><a href="#">Santiago Castillo&nbsp;Marsicano</a></h1>
 <div class="intro"><div><h2>{t[3]}</h2><p>{t[4]}</p></div><p>{t[5]}</p></div>
-<div class="photo">{[portrait,portraitDark].map((src,i)=><Picture src={src} alt={t[16]} formats={['avif','webp']} fallbackFormat="jpg" quality={82}
+<div class="photo">{[portrait,portraitDark].map((src,i)=><Picture src={src} alt={t[15]} formats={['avif','webp']} fallbackFormat="jpg" quality={82}
   widths={[112,168,220,336,440,660]} sizes="(max-width:720px) clamp(80px,25.7vw,140px), (max-width:1180px) 168px, 220px"
   loading="eager" decoding="sync" fetchpriority={i?undefined:'high'} pictureAttributes={{class:i?'on-dark':'on-light'}}/>)}</div></header>
 <section id="projects">
-<div class="bar" aria-label={t[6]} role="group">{tools.map(([name,file])=><button aria-pressed="false" data-name={name}><img src={'/img/'+file} alt=""/>{name}</button>)}</div>
-<p id="toolnote" class="toolnote" aria-live="polite" data-excel={t[8]}>{t[7]}</p>
+<div class="bar" aria-label={t[6]+'. '+t[7]} role="group">{tools.map(tool=><button aria-pressed="false" data-name={tool.id} data-note={tool[l]}><img src={'/img/'+tool.icon} alt=""/>{tool.label}</button>)}</div>
+<p id="toolnote" class="toolnote" aria-live="polite"></p>
 <div class="title"><h2>{t[1]}</h2></div>
 <div class="grid">{projects.map((p,i)=>{
 const page=p.page?.[l];
@@ -37,9 +36,8 @@ const href=page?page:p.repo?git+'/'+p.repo+(l==='es'?'/blob/main/README_ES.md':'
 const Tag=href?'a':'div';
 return <Tag class:list={['card',{soon:p.soon}]} data-tools={p.tools.join('|')} href={href} target={href?(page?'_self':'_blank'):undefined} rel={href?'noopener':undefined}>
 <figure><img src={'/img/'+p.img} alt="" loading={i<2?undefined:'lazy'} decoding="async"/></figure>
-<small>{p[l][0]}</small><h3>{p[l][1]}{href?<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17L17 3M4 3H17V16" stroke="currentColor" stroke-width="2" fill="none"/></svg>:<em class="badge">{t[15]}</em>}</h3><p>{p[l][2]}</p>{!p.soon&&<span>{p[l][3]}</span>}</Tag>})}</div></section>
+<small>{p[l][0]}</small><h3>{p[l][1]}{href?<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17L17 3M4 3H17V16" stroke="currentColor" stroke-width="2" fill="none"/></svg>:<em class="badge">{t[14]}</em>}</h3><p>{p[l][2]}</p>{!p.soon&&<span>{p[l][3]}</span>}</Tag>})}</div></section>
 <footer id="contact"><h2>{t[2]}</h2>
-<p class="lead">{l==='es'?'Escribime por correo o por LinkedIn.':'Reach me by email or on LinkedIn.'}</p>
 <dl class="contact">
 <div><dt>{l==='es'?'Correo electrónico':'Email'}</dt><dd><a href={'mailto:'+mail}>{mail}</a><button type="button" id="copy" data-done={l==='es'?'Copiado ✓':'Copied ✓'}>{l==='es'?'Copiar':'Copy'}</button></dd></div>
 <div><dt>{l==='es'?'Ubicación':'Location'}</dt><dd>Montevideo, Uruguay</dd></div>
@@ -53,11 +51,12 @@ try{theme.value=localStorage.getItem('portfolio-theme')||'auto'}catch{}
 root.dataset.theme=theme.value;
 theme.onchange=()=>{root.dataset.theme=theme.value;try{localStorage.setItem('portfolio-theme',theme.value)}catch{}};
 const buttons=[...document.querySelectorAll('.bar button')],cards=[...document.querySelectorAll('.card')];
-const note=document.getElementById('toolnote'),notes={def:note.textContent,excel:note.dataset.excel};
+const note=document.getElementById('toolnote');
 function highlight(name){
- note.textContent=name==='Excel'?notes.excel:notes.def;
- buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.name===name)));
- cards.forEach(c=>{let match=Boolean(name)&&c.dataset.tools.split('|').includes(name);c.classList.toggle('match',match);c.classList.toggle('dim',!!name&&name!=='Excel'&&!match)});
+ note.textContent='';
+ buttons.forEach(b=>{const on=b.dataset.name===name;b.setAttribute('aria-pressed',String(on));if(on)note.textContent=b.dataset.note});
+ const any=Boolean(name)&&cards.some(c=>c.dataset.tools.split('|').includes(name));
+ cards.forEach(c=>{let match=Boolean(name)&&c.dataset.tools.split('|').includes(name);c.classList.toggle('match',match);c.classList.toggle('dim',any&&!match)});
 }
 const copy=document.getElementById('copy'),label=copy.textContent;
 copy.onclick=async()=>{const m=copy.previousElementSibling.textContent;
@@ -68,8 +67,7 @@ buttons.forEach(b=>b.onclick=()=>highlight(b.getAttribute('aria-pressed')==='tru
 
 <style>
   footer { display:block; }
-  footer .lead { margin:10px 0 22px; }
-  .contact { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 32px; margin:0; }
+  .contact { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 32px; margin:22px 0 0; }
   .contact div { border-top:1px solid var(--line); padding-top:12px; min-width:0; }
   .contact dt { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--text); }
   .contact dd { margin:6px 0 0; display:flex; align-items:center; flex-wrap:wrap; gap:10px; font-size:17px; color:var(--ink); }
