@@ -1,7 +1,25 @@
 export const home={
- es:['Sobre mí','Proyectos','Contacto','Economista y sociólogo','Análisis de datos, investigación económica y social e inteligencia de negocios.','Me formé en Economía y Sociología en la Universidad de la República. En 2027 comenzaré la Maestría en Ciencia de Datos y Aprendizaje Automático en la Facultad de Ingeniería de la Udelar.','Herramientas','Elegí una herramienta para destacar proyectos.','Usé Excel para conciliar datos y preparar informes de auditoría de facturación sanitaria.','Tema','Automático','Claro','Oscuro','Ver todos','Iconos','Próxima etapa','Retrato de Santiago Castillo Marsicano, de frente, con camisa a cuadros'],
- en:['About me','Projects','Contact','Economist and sociologist','Data analysis, economic and social research, and business intelligence.','I hold degrees in Economics and Sociology from Universidad de la República. In 2027, I will begin a master’s in Data Science and Machine Learning at its Faculty of Engineering.','Tools','Select a tool to highlight projects.','I used Excel to reconcile data and prepare audit reports on healthcare billing.','Theme','System','Light','Dark','Show all','Icons','Next stage','Portrait of Santiago Castillo Marsicano, facing the camera in a checked shirt']
+ es:['Sobre mí','Proyectos','Contacto','Economista y sociólogo','Análisis de datos, investigación económica y social e inteligencia de negocios.','Me formé en Economía y Sociología en la Universidad de la República. En 2027 comenzaré la Maestría en Ciencia de Datos y Aprendizaje Automático en la Facultad de Ingeniería de la Udelar.','Herramientas','Elegí una herramienta para destacar proyectos.','Tema','Automático','Claro','Oscuro','Ver todos','Iconos','Próxima etapa','Retrato de Santiago Castillo Marsicano, de frente, con camisa a cuadros'],
+ en:['About me','Projects','Contact','Economist and sociologist','Data analysis, economic and social research, and business intelligence.','I hold degrees in Economics and Sociology from Universidad de la República. In 2027, I will begin a master’s in Data Science and Machine Learning at its Faculty of Engineering.','Tools','Select a tool to highlight projects.','Theme','System','Light','Dark','Show all','Icons','Next stage','Portrait of Santiago Castillo Marsicano, facing the camera in a checked shirt']
 }
+// id: nombre que usan los proyectos en su lista de herramientas. label: texto del botón.
+export const tools=[
+ {id:'Excel',label:'Excel',icon:'planilla.svg',
+ es:'Usé Excel para conciliar datos y preparar informes de auditoría de facturación sanitaria.',
+ en:'I used Excel to reconcile data and prepare audit reports on healthcare billing.'},
+ {id:'PostgreSQL',label:'SQL',icon:'postgresql.svg',
+ es:'Usé SQL para organizar las 23 tablas de BTYT en PostgreSQL y crear las vistas del análisis.',
+ en:'I used SQL to organize BTYT’s 23 tables in PostgreSQL and build the views behind the analysis.'},
+ {id:'Power BI',label:'Power BI',icon:'indicadores.svg',
+ es:'Usé Power BI para analizar los resultados de BTYT en siete páginas, con 107 medidas DAX.',
+ en:'I used Power BI to analyze BTYT’s results across seven pages, with 107 DAX measures.'},
+ {id:'Python',label:'Python',icon:'python.svg',
+ es:'Usé Python para generar los clientes, cuentas, préstamos y operaciones ficticios de BTYT.',
+ en:'I used Python to generate BTYT’s fictional customers, accounts, loans and transactions.'},
+ {id:'R',label:'R',icon:'r.svg',
+ es:'Usé R para estudiar el mercado de semiconductores, con gráficos y modelos de series de tiempo.',
+ en:'I used R to study the semiconductor market, with charts and time-series models.'}
+]
 export const projects=[
  {img:'light.webp',tools:['PostgreSQL','Python','Power BI'],repo:'btyt-banking-analytics',page:{es:'/btyt/',en:'/en/btyt/'},
  es:['Inteligencia de negocios','BTYT I','¿Qué explica los resultados de un banco? Construcción de un banco ficticio uruguayo y análisis de su rentabilidad, riesgo y calidad de datos.','PostgreSQL · Python · Power BI'],
