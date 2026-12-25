@@ -59,4 +59,4 @@ Cada página usa `src/components/Seo.astro` con sus rutas en español e inglés.
 
 Antes de publicar cambios, probar las rutas en ambos idiomas, los temas, la navegación por teclado, los enlaces externos y las descargas. Comprobar en celular (320–430 px), tablet y escritorio que las tarjetas, gráficos, tablas, menús y visores sean legibles y utilizables. Verificar también la preferencia de movimiento reducido del sistema. La revisión del código adaptable no sustituye una prueba visual real.
 
-La versión pública inicial tiene sus cuatro proyectos cerrados. El retrato, el CV descargable y las ampliaciones analíticas quedan para etapas posteriores. Consultar DECISIONES.md para pendientes de licencias y validaciones. No incluir datos privados en el repositorio.
+La versión pública inicial tiene sus cuatro proyectos cerrados. El CV descargable y las ampliaciones analíticas quedan para etapas posteriores. Consultar DECISIONES.md para pendientes de licencias y validaciones. No incluir datos privados en el repositorio.
