@@ -5,20 +5,20 @@ export const home={
 // id: nombre que usan los proyectos en su lista de herramientas. label: texto del botón.
 export const tools=[
  {id:'Excel',label:'Excel',icon:'planilla.svg',
- es:'Usé Excel para conciliar datos y preparar informes de auditoría de facturación sanitaria.',
- en:'I used Excel to reconcile data and prepare audit reports on healthcare billing.'},
+ es:'Conciliación de datos e informes de auditoría de facturación sanitaria.',
+ en:'Data reconciliation and audit reports on healthcare billing.'},
  {id:'PostgreSQL',label:'SQL',icon:'postgresql.svg',
- es:'Usé SQL para organizar las 23 tablas de BTYT en PostgreSQL y crear las vistas del análisis.',
- en:'I used SQL to organize BTYT’s 23 tables in PostgreSQL and build the views behind the analysis.'},
+ es:'Organización de las 23 tablas de BTYT en PostgreSQL y creación de las vistas del análisis.',
+ en:'Organization of BTYT’s 23 tables in PostgreSQL and creation of the views behind the analysis.'},
  {id:'Power BI',label:'Power BI',icon:'indicadores.svg',
- es:'Usé Power BI para analizar los resultados de BTYT en siete páginas, con 107 medidas DAX.',
- en:'I used Power BI to analyze BTYT’s results across seven pages, with 107 DAX measures.'},
+ es:'Análisis de los resultados de BTYT en siete páginas, con 107 medidas DAX.',
+ en:'Analysis of BTYT’s results across seven pages, with 107 DAX measures.'},
  {id:'Python',label:'Python',icon:'python.svg',
- es:'Usé Python para generar los clientes, cuentas, préstamos y operaciones ficticios de BTYT.',
- en:'I used Python to generate BTYT’s fictional customers, accounts, loans and transactions.'},
+ es:'Generación de los clientes, cuentas, préstamos y operaciones ficticios de BTYT.',
+ en:'Generation of BTYT’s fictional customers, accounts, loans and transactions.'},
  {id:'R',label:'R',icon:'r.svg',
- es:'Usé R para estudiar el mercado de semiconductores, con gráficos y modelos de series de tiempo.',
- en:'I used R to study the semiconductor market, with charts and time-series models.'}
+ es:'Estudio del mercado de semiconductores, con gráficos y modelos de series de tiempo.',
+ en:'Study of the semiconductor market, with charts and time-series models.'}
 ]
 export const projects=[
  {img:'light.webp',tools:['PostgreSQL','Python','Power BI'],repo:'btyt-banking-analytics',page:{es:'/btyt/',en:'/en/btyt/'},
