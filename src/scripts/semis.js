@@ -15,8 +15,8 @@ document.querySelectorAll('.fig').forEach(b=>b.onclick=()=>{const img=b.querySel
 $('close').onclick=()=>dialog.close();$('zoom').onclick=()=>zoom(!$('pan').classList.contains('zoom'));
 // theme, shared with the rest of the site
 function theme(dark){body.classList.toggle('dark',dark);$('theme').textContent=dark?d.light:d.dark}
-let choice='auto';try{choice=localStorage.getItem('portfolio-theme')||'auto'}catch{}
-theme(choice==='dark'||(choice==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches));
+let saved;try{saved=localStorage.getItem('portfolio-theme')}catch{}
+theme(saved==='dark');
 $('theme').onclick=()=>{const dark=!body.classList.contains('dark');theme(dark);try{localStorage.setItem('portfolio-theme',dark?'dark':'light')}catch{}};
 // A, B, C: highlight the event in the chart, the legend and the text
 const evEls=[...document.querySelectorAll('[data-ev]')];

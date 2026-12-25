@@ -222,9 +222,9 @@ function zoom(on){$('pan').classList.toggle('zoom',on);$('zoom').textContent=en?
 document.querySelectorAll('.shot').forEach(b=>b.onclick=()=>{let img=b.querySelector('img');$('full').src=img.src;$('full').alt=img.alt;zoom(innerWidth<680);dialog.showModal();$('pan').scrollTo(0,0)});
 $('expand').onclick=()=>$('dashboard').parentElement.click();$('close').onclick=()=>dialog.close();$('zoom').onclick=()=>zoom(!$('pan').classList.contains('zoom'));
 function theme(d){document.body.classList.toggle('dark',d);$('theme').textContent=en?(d?'Light mode':'Dark mode'):d?'Modo claro':'Modo oscuro'}
-let choice='auto';
-try{choice=localStorage.getItem('portfolio-theme')||'auto'}catch{}
-theme(choice==='dark'||(choice==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches));
+let saved;
+try{saved=localStorage.getItem('portfolio-theme')}catch{}
+theme(saved==='dark');
 $('theme').onclick=()=>{
  const dark=!document.body.classList.contains('dark');
  theme(dark);

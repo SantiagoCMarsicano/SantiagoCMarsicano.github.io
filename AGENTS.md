@@ -29,7 +29,7 @@ Aplicar estas pautas a todo el repositorio del sitio. Leer [DECISIONES.md](DECIS
 ## Comprobaciones y entrega
 
 1. Revisar los scripts disponibles en `package.json`. Si existe el entorno de Astro, ejecutar la compilación y los controles pertinentes. Con un archivo de bloqueo vigente, usar `npm ci` para una instalación limpia cuando haga falta.
-2. Para cambios visuales, revisar escritorio, tablet y celular, ambos idiomas, ambos temas y la preferencia automática. Comprobar navegación, lectura de gráficos, desbordes, títulos y textos alternativos.
+2. Para cambios visuales, revisar escritorio, tablet y celular, ambos idiomas, ambos temas, también con el sistema en modo oscuro. Comprobar navegación, lectura de gráficos, desbordes, títulos y textos alternativos.
 3. Para contenido, verificar enlaces, descargas, correspondencia entre idiomas y fuentes. En cambios exclusivamente documentales, comprobar rutas y coherencia de los Markdown.
 4. Revisar los archivos modificados antes de confirmar cambios. Diferenciar guardado local, commit, envío a GitHub y publicación. Comprobar el resultado de Actions y la URL pública cuando se publique.
 5. Informar qué cambió, qué se probó y qué quedó pendiente. Actualizar DECISIONES.md cuando Santiago acuerde un cambio de alcance o se complete una fase.
