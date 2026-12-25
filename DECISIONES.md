@@ -26,7 +26,7 @@ La presentación menciona la formación en Economía y Sociología en la Udelar 
 
 ## Portada aprobada
 
-La propuesta D combina el encabezado de la B con la tipografía y la numeración de la C. El nombre completo va en blanco sobre petróleo, con ambos apellidos juntos. La presentación ocupa el ancho disponible hasta incorporar el retrato.
+La propuesta D combina el encabezado de la B con la tipografía y la numeración de la C. El nombre completo va en blanco sobre petróleo, con ambos apellidos juntos. En escritorio, el retrato va a la derecha del encabezado. En tablet y celular, el nombre ocupa todo el ancho y la foto queda junto a la presentación.
 
 - Fraunces para títulos e IBM Plex Sans para texto y controles. Fuentes locales con sus licencias.
 - Fondo marfil, encabezado `#123F49`, grafito `#1C2933` y terracota `#A34A32`. En modo oscuro se usan fondo `#10171D` y acento `#EFA78C`.
@@ -79,7 +79,7 @@ Rutas `/semiconductores-i/` y `/en/semiconductors-i/`, componente Semis. Los cua
 | 5. Semiconductores I | Seleccionar resultados y SVG, enlazar informe y repositorio | Cerrada en contenido |
 | 6. Semiconductores II | Explicar resultados, robustez y límites en ambos idiomas | Cerrada en contenido |
 | 7. Tesis | Revisar texto, imagen y enlace institucional | Cerrada en contenido; PDF confirmado por Santiago |
-| 8. Perfil | Incorporar retrato cuando esté disponible, revisar CV público y enlaces | Diferida: retrato y CV |
+| 8. Perfil | Incorporar retrato, revisar CV público y enlaces | Retrato incorporado; CV diferido |
 | 9. Pruebas | Revisar teclado, contraste, celular, idiomas, rendimiento, SEO, licencias y archivos públicos sin uso | Auditoría estática realizada; prueba visual y contraste pendientes |
 | 10. Publicación | Verificar Actions, sitio publicado y documentación de mantenimiento | Sitio publicado; verificar último despliegue y revisión móvil |
 
@@ -111,3 +111,5 @@ Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a 
 - 21/12/2026 — Auditoría: Santiago incorpora el PDF original de la tesis en `public/TS_CastilloSantiago.pdf` (649173 bytes). Las dos páginas enlazan directamente al PDF y mantienen por separado el identificador permanente institucional de Colibrí, cuya redirección presentó un bloqueo. Sin modificaciones al PDF.
 
 - 21/12/2026 — Auditoría de cierre. Los cuatro proyectos quedan cerrados en contenido. Se actualiza el README, se documentan las diez rutas y se aplica una regla común de movimiento reducido a todos los componentes, incluido el desplazamiento de BTYT. Santiago compartirá únicamente la portada general, por lo que no se crean imágenes OG adicionales de la tesis. Se mantienen las imágenes actuales por decisión de Santiago; la autorización de la imagen de aula no se ha verificado. La revisión estática confirma metadatos viewport y reglas adaptables, pero queda pendiente comprobar visualmente en celular, contraste e interacciones. Retrato y CV quedan diferidos.
+
+- 25/12/2026 — Fase 8. Santiago aprueba incorporar su retrato a la derecha de la portada, en ambos idiomas. Rectángulo 6:7 con esquinas muy redondeadas, sin borde ni sombra. La foto solo se recorta y comprime, sin retoques ni IA generativa. El recorte está en `src/assets/` y Astro genera AVIF, WebP y JPG. El CV sigue diferido.

@@ -1,8 +1,8 @@
 ---
 import Seo from './Seo.astro';
 import {seo} from '../i18n/seo';
-import { existsSync } from 'node:fs';
-const hasPhoto = existsSync('public/img/retrato.webp');
+import {Picture} from 'astro:assets';
+import portrait from '../assets/santiago-castillo-marsicano.png';
 import {home,projects} from '../i18n/home';
 import '../styles/global.css';
 interface Props {locale:'es'|'en'}
@@ -21,8 +21,11 @@ import '../styles/motion.css';
 <nav><div><a href="#bio">{t[0]}</a><a href="#projects">{t[1]}</a><a href="#contact">{t[2]}</a></div>
 <div><a class="lang" href={l==='es'?'/en/':'/'}>{l==='es'?'EN':'ES'}</a>
 <select aria-label={t[9]}>{['auto','light','dark'].map((s,i)=><option value={s}>{t[10+i]}</option>)}</select></div></nav>
-<header id="bio" class:list={[{portrait:hasPhoto}]}><small>Montevideo · Uruguay</small><h1><a href="#">Santiago Castillo&nbsp;Marsicano</a></h1>
-<div class="intro"><div><h2>{t[3]}</h2><p>{t[4]}</p></div><p>{t[5]}</p></div>{hasPhoto && <img class="photo" src="/img/retrato.webp" alt="Santiago Castillo Marsicano"/>}</header>
+<header id="bio"><small>Montevideo · Uruguay</small><h1><a href="#">Santiago Castillo&nbsp;Marsicano</a></h1>
+<div class="intro"><div><h2>{t[3]}</h2><p>{t[4]}</p></div><p>{t[5]}</p></div>
+<Picture src={portrait} alt={t[16]} formats={['avif','webp']} fallbackFormat="jpg" quality={82}
+  widths={[112,168,220,336,440,660]} sizes="(max-width:720px) clamp(88px,28.5vw,140px), (max-width:1180px) 168px, 220px"
+  loading="eager" fetchpriority="high" pictureAttributes={{class:'photo'}}/></header>
 <section id="projects">
 <div class="bar" aria-label={t[6]} role="group">{tools.map(([name,file])=><button aria-pressed="false" data-name={name}><img src={'/img/'+file} alt=""/>{name}</button>)}</div>
 <p id="toolnote" class="toolnote" aria-live="polite" data-excel={t[8]}>{t[7]}</p>
