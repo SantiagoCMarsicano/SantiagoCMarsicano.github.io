@@ -31,8 +31,8 @@ import '../styles/motion.css';
 <section id="alcance"><small>05</small><h2>{t.scopeTitle}</h2><div class="scope"><article><h3>{t.canTitle}</h3><p>{t.can}</p></article><article><h3>{t.cannotTitle}</h3><p>{t.cannot}</p></article></div><aside class="ai-limit"><h3>{t.aiTitle}</h3><p>{t.aiLimit}</p></aside></section>
 <section id="conclusion" class="essay-end"><small>06</small><h2>{t.conclusionTitle}</h2>{t.conclusion.map(p=><p>{p}</p>)}<p class="note">{t.conclusionRef}</p></section><footer><a href={pdf}>{t.read} ↗</a><a href={source}>{t.institutionalRecord} ↗</a><a href={home+'#contact'}>{t.contact}</a><a href="#inicio">{t.top} ↑</a></footer>
 </main><script is:inline>
-const button=document.getElementById('theme'),body=document.body;let choice='auto';try{choice=localStorage.getItem('portfolio-theme')||'auto'}catch{}
+const button=document.getElementById('theme'),body=document.body;let saved;try{saved=localStorage.getItem('portfolio-theme')}catch{}
 function theme(dark){body.classList.toggle('dark',dark);button.textContent=dark?body.dataset.light:body.dataset.dark}
-theme(choice==='dark'||(choice==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches));
+theme(saved==='dark');
 button.onclick=()=>{const dark=!body.classList.contains('dark');theme(dark);try{localStorage.setItem('portfolio-theme',dark?'dark':'light')}catch{}};
 </script></body></html>

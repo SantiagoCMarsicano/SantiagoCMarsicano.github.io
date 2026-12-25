@@ -1,3 +1,7 @@
+/* El sitio arranca en claro y tiene su propio tema oscuro. «only light», junto con la etiqueta
+   color-scheme de Seo.astro, pide al navegador que no oscurezca la página por su cuenta. */
+:root { color-scheme: only light; }
+
 /* Respect the operating system's reduced-motion setting across all pages. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
