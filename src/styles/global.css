@@ -71,7 +71,7 @@ nav{border:none;padding-bottom:4px}
 header{background:#123f49;color:white;padding:clamp(24px,4.2vw,48px);border-radius:22px;margin:18px 0}
 header small{color:#c4e5e3;letter-spacing:.17em;display:flex;align-items:center;gap:12px}
 header small:before{content:"";background:#efa78c;height:2px;width:32px}
-header a:hover{color:#ffccb5}
+header h1 a:hover{color:inherit}
 h1{font-size:clamp(36px,6.45vw,76px);letter-spacing:-.046em;margin:15px 0 29px}
 .intro{gap:5%}
 .intro h2{font-size:clamp(23px,2.6vw,31px);color:#ffcfb6}
