@@ -61,6 +61,7 @@ const ratios=order.map(f=>({f,r:firms[f].cap2025/firms[f]['2025'],cap:firms[f].c
 const maxR=Math.ceil(ratios[0].r);
 const figs=t.figureNames.map((n:string,i:number)=>{const id=String(i+1).padStart(2,'0');return {n,id}});
 const files=['global_semiconductor_sales','regional_semiconductor_sales','regional_market_share','regional_growth_index','regional_market_share_comparison','semiconductors_smartphones_gaming_index','scatter_semiconductors_related_markets','company_revenue_index','company_revenues_2011_2025','company_revenue_share','market_cap_2025','market_cap_vs_revenue'];
+import ThemeButton from './ThemeButton.astro';
 import '../styles/motion.css';
 ---
 <!doctype html>
@@ -69,9 +70,9 @@ import '../styles/motion.css';
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <Seo locale={locale} paths={{es:content.es.slug,en:content.en.slug}} title={t.metaTitle}
   description={seo[locale].chips} image={'/img/og-semis1-'+locale+'.png'} imageAlt={seo[locale].chipsCover}/>
-</head><body class="semis" data-unit={t.unitBn} data-prev={t.vsPrev} data-dark={t.darkMode} data-light={t.lightMode} data-zoom={t.zoom} data-fit={t.fit}>
+</head><body class="semis" data-unit={t.unitBn} data-prev={t.vsPrev} data-zoom={t.zoom} data-fit={t.fit}>
 <main id="inicio">
-<nav><a href={home}>{t.home}</a><div class="controls links"><a href="#mercado">{t.navResults}</a> · <a href="#alcance">{t.navScope}</a> · <a href="#proceso">{t.navProcess}</a></div><div class="preferences"><a href={other}>{en?'ES':'EN'}</a><button id="theme">{t.darkMode}</button></div></nav>
+<nav><a href={home}>{t.home}</a><div class="controls links"><a href="#mercado">{t.navResults}</a> · <a href="#alcance">{t.navScope}</a> · <a href="#proceso">{t.navProcess}</a></div><div class="preferences"><a href={other}>{en?'ES':'EN'}</a><ThemeButton dark={t.darkMode} light={t.lightMode}/></div></nav>
 <div class="line-nav" role="navigation" aria-label={t.lineLabel}><span>{t.lineLabel}</span><a aria-current="page" href={t.slug}>{t.lineI}</a><a href={semisII}>{t.lineII}</a></div>
 <header>
 <svg viewBox="0 0 400 400" aria-hidden="true"><rect x="110" y="110" width="180" height="180" rx="10" fill="none" stroke="#efa78c" stroke-width="1.5"/><rect x="150" y="150" width="100" height="100" rx="4" fill="none" stroke="#92ced3" stroke-width="1.2"/>{Array.from({length:11},(_,i)=>{const p=125+i*15;return [<path d={`M${p} 110V40M${p} 290V360M110 ${p}H40M290 ${p}H360`} stroke="#92ced3" stroke-width="1"/>,<circle cx={p} cy="40" r="2.4" fill="#92ced3"/>,<circle cx={p} cy="360" r="2.4" fill="#92ced3"/>,<circle cx="40" cy={p} r="2.4" fill="#92ced3"/>,<circle cx="360" cy={p} r="2.4" fill="#92ced3"/>]})}</svg>

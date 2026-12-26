@@ -54,6 +54,7 @@ const yT=(v:number)=>DT+(DH-DT-DB)*(1-v/2.4);
 // R figures
 const figFiles=['phase3/fig01_global_market','phase3/fig02_regional_shares','phase3/fig03_china_relative_position','phase3/fig04_growth_decomposition','phase3/fig05_intervention_estimates','phase3/fig06_date_sensitivity','phase3/fig07a_scenario_paths','phase3/fig07b_scenario_final_shares','phase4/fig01_integration_inspection','phase4/fig01_engle_granger_diagnostics'];
 const figSrc=(i:number)=>`/img/semis2/${locale}/${String(i+1).padStart(2,'0')}_${figFiles[i].split('/')[1]}.webp`;
+import ThemeButton from './ThemeButton.astro';
 import '../styles/motion.css';
 ---
 <!doctype html>
@@ -62,9 +63,9 @@ import '../styles/motion.css';
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <Seo locale={locale} paths={{es:content.es.slug,en:content.en.slug}} title={t.metaTitle}
   description={seo[locale].trade} image={'/img/og-semis2-'+locale+'.png'} imageAlt={seo[locale].tradeCover}/>
-</head><body class="semis semis2" data-unit={t.unitBn} data-dark={t.darkMode} data-light={t.lightMode} data-zoom={t.zoom} data-fit={t.fit} data-china={t.chinaLabel} data-other={t.otherLabel} data-t={t.tValue} data-change={t.impliedChange} data-detected={t.powerDetected} data-missed={t.powerMissed}>
+</head><body class="semis semis2" data-unit={t.unitBn} data-zoom={t.zoom} data-fit={t.fit} data-china={t.chinaLabel} data-other={t.otherLabel} data-t={t.tValue} data-change={t.impliedChange} data-detected={t.powerDetected} data-missed={t.powerMissed}>
 <main id="inicio">
-<nav><a href={home}>{t.home}</a><div class="controls links"><a href="#pregunta">{t.navResults}</a> · <a href="#alcance">{t.navScope}</a> · <a href="#proceso">{t.navProcess}</a></div><div class="preferences"><a href={other}>{en?'ES':'EN'}</a><button id="theme">{t.darkMode}</button></div></nav>
+<nav><a href={home}>{t.home}</a><div class="controls links"><a href="#pregunta">{t.navResults}</a> · <a href="#alcance">{t.navScope}</a> · <a href="#proceso">{t.navProcess}</a></div><div class="preferences"><a href={other}>{en?'ES':'EN'}</a><ThemeButton dark={t.darkMode} light={t.lightMode}/></div></nav>
 <div class="line-nav" role="navigation" aria-label={t.lineLabel}><span>{t.lineLabel}</span><a href={semisI}>{t.lineI}</a><a aria-current="page" href={t.slug}>{t.lineII}</a></div>
 <header>
 <svg viewBox="0 0 400 400" aria-hidden="true"><rect x="110" y="110" width="180" height="180" rx="10" fill="none" stroke="#efa78c" stroke-width="1.5"/><rect x="150" y="150" width="100" height="100" rx="4" fill="none" stroke="#92ced3" stroke-width="1.2"/><path d="M150 230L185 195L215 215L250 170" fill="none" stroke="#efa78c" stroke-width="1.6"/>{Array.from({length:11},(_,i)=>{const p=125+i*15;return [<path d={`M${p} 110V40M${p} 290V360M110 ${p}H40M290 ${p}H360`} stroke="#92ced3" stroke-width="1"/>,<circle cx={p} cy="40" r="2.4" fill="#92ced3"/>,<circle cx={p} cy="360" r="2.4" fill="#92ced3"/>,<circle cx="40" cy={p} r="2.4" fill="#92ced3"/>,<circle cx="360" cy={p} r="2.4" fill="#92ced3"/>]})}</svg>

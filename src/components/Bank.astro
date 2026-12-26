@@ -9,6 +9,7 @@ const {locale}=Astro.props;
 const en=locale==='en';
 const home=en?'/en/':'/';
 const t=content[locale];
+import ThemeButton from './ThemeButton.astro';
 import '../styles/motion.css';
 ---
 <!doctype html>
@@ -18,7 +19,7 @@ import '../styles/motion.css';
 <Seo locale={locale} paths={{es:'/btyt/',en:'/en/btyt/'}} title={`BTYT I · ${t.title} 2026`}
   description={seo[locale].bank} image={'/img/og-btyt-'+locale+'.png'} imageAlt={seo[locale].bankCover}/>
 </head><body>
-<main id="inicio"><nav><a href={home}>{en?"Home":"Inicio"}</a><div class="controls links"><a href="#cifras">{t.results}</a> · <a href="#visor">{t.dashboards}</a> · <a href="#red">{en?"Map":"Mapa"}</a> · <a href="#perspectivas">{en?"Outlook":"Perspectivas"}</a> · <a href="#origen">{t.process}</a></div><div class="preferences"><a href={en?"/btyt/":"/en/btyt/"}>{en?"ES":"EN"}</a><button id="theme">{t.darkMode}</button></div></nav>
+<main id="inicio"><nav><a href={home}>{en?"Home":"Inicio"}</a><div class="controls links"><a href="#cifras">{t.results}</a> · <a href="#visor">{t.dashboards}</a> · <a href="#red">{en?"Map":"Mapa"}</a> · <a href="#perspectivas">{en?"Outlook":"Perspectivas"}</a> · <a href="#origen">{t.process}</a></div><div class="preferences"><a href={en?"/btyt/":"/en/btyt/"}>{en?"ES":"EN"}</a><ThemeButton dark={t.darkMode} light={en?"Light mode":"Modo claro"}/></div></nav>
 <header>
 <svg viewBox="0 0 500 460" aria-hidden="true">{Array.from({length:114},(_,i)=><path d={`M250 265 L${250+Math.cos(i*.055)*218} ${265+Math.sin(i*.055)*218}`} stroke={i*.055>3.05?'#dc5166':'#45897d'} stroke-width="1.25"/>)}</svg>
 <img src="/img/btyt-dark.webp" alt={t.alt0}>

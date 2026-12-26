@@ -1,0 +1,13 @@
+/* La portada marca el tema en la raíz (data-theme) y las demás páginas en body.dark. */
+/* Tema: luna para pasar a oscuro y sol para volver a claro, con los colores del encabezado y del marco de la foto. */
+#theme{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;box-sizing:border-box;margin:0;border:0;cursor:pointer;width:34px;height:34px;padding:0;border-radius:50%;background:#123f49;color:#f6f4ef;transition:background-color .2s}
+#theme::before{content:"";position:absolute;inset:-5px}
+#theme:hover{background:#1b5563}
+#theme svg{width:19px;height:19px;color:#f6f4ef}
+/* El borde terracota de la luna se funde hacia el marfil del centro. */
+#theme .moon{overflow:visible;width:22px;height:22px}
+#theme .moon use{stroke:#efa78c;stroke-linejoin:round}
+#theme .edge{stroke-width:.8}
+#theme .fade{stroke-width:2.6}
+#theme .sun,:is(:root[data-theme=dark],body.dark) #theme .moon{display:none}
+:is(:root[data-theme=dark],body.dark) #theme .sun{display:block;width:21px;height:21px;color:#efa78c}

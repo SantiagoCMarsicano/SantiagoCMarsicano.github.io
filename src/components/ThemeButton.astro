@@ -1,0 +1,9 @@
+---
+// Muestra el tema al que lleva: luna para pasar a oscuro y sol para volver a claro.
+import '../styles/theme.css';
+const {dark,light}=Astro.props;
+---
+<button type="button" id="theme" title={dark} aria-label={dark} data-dark={dark} data-light={light}>
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="moon-cut"><path id="moon" d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></clipPath><filter id="moon-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter></defs>
+<use href="#moon" class="edge" fill="currentColor"/><g clip-path="url(#moon-cut)"><use href="#moon" class="fade" fill="none" filter="url(#moon-soft)"/></g></svg>
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M5.1 18.9l1.7-1.7M17.2 6.8l1.7-1.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
