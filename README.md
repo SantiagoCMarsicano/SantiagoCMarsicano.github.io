@@ -36,6 +36,7 @@ La primera instalación requiere conexión. Usá la dirección que aparezca en l
 - `src/components/` contiene los componentes compartidos por idioma de cada proyecto; `src/i18n/` contiene sus textos y `src/data/` las series de investigación.
 - `src/styles/global.css`, `btyt.css`, `semis.css` y `thesis.css` definen presentación y temas; `motion.css` unifica la preferencia de movimiento reducido.
 - `public/TS_CastilloSantiago.pdf` es el PDF original de la tesis. `public/img/` y `public/fonts/` contienen los recursos estáticos.
+- `public/CV_Santiago_Castillo_Marsicano_ES.pdf` y `public/CV_Santiago_Castillo_Marsicano.pdf` son el CV público en español e inglés, sin teléfono. Para actualizarlo, reemplazar los dos archivos con los mismos nombres.
 - `astro.config.mjs` define la URL pública y la salida estática.
 - `package-lock.json` fija las versiones para repetir la instalación.
 - [Decisiones](DECISIONES.md) y [guía de colaboración](AGENTS.md).
@@ -59,4 +60,4 @@ Cada página usa `src/components/Seo.astro` con sus rutas en español e inglés.
 
 Antes de publicar cambios, probar las rutas en ambos idiomas, los temas, la navegación por teclado, los enlaces externos y las descargas. Comprobar en celular (320–430 px), tablet y escritorio que las tarjetas, gráficos, tablas, menús y visores sean legibles y utilizables. Verificar también la preferencia de movimiento reducido del sistema. La revisión del código adaptable no sustituye una prueba visual real.
 
-La versión pública inicial tiene sus cuatro proyectos cerrados. El CV descargable y las ampliaciones analíticas quedan para etapas posteriores. Consultar DECISIONES.md para pendientes de licencias y validaciones. No incluir datos privados en el repositorio.
+La versión pública inicial tiene sus cuatro proyectos cerrados. Las ampliaciones analíticas quedan para etapas posteriores. Consultar DECISIONES.md para pendientes de licencias y validaciones. No incluir datos privados en el repositorio.

@@ -12,6 +12,8 @@ const t=home[l];
 const git='https://github.com/SantiagoCMarsicano';
 const mail='santiagocmarsicano@gmail.com';
 const linkedin='https://www.linkedin.com/in/santiago-castillo-marsicano/';
+// El CV se ofrece en el idioma de la página.
+const cv=l==='es'?'/CV_Santiago_Castillo_Marsicano_ES.pdf':'/CV_Santiago_Castillo_Marsicano.pdf';
 import ThemeButton from './ThemeButton.astro';
 import '../styles/motion.css';
 import Pair from './Pair.astro';
@@ -26,7 +28,7 @@ const study={es:home.es[5].split('\n'),en:home.en[5].split('\n')};
 <div><a class="lang" href={l==='es'?'/en/':'/'}><Pair locale={l} es="EN" en="ES" inline/></a>
 <ThemeButton dark={t[8]+': '+t[10]} light={t[8]+': '+t[9]}/></div></nav>
 <header id="bio"><small>Montevideo · Uruguay</small><h1><a href="#">Santiago Castillo&nbsp;Marsicano</a></h1>
-<div class="intro"><div><h2><Pair locale={l} es={home.es[3]} en={home.en[3]}/></h2><p><Pair locale={l} es={home.es[4]} en={home.en[4]}/></p></div><div class="study"><div class="pair"><div>{study[l].map(line=><p>{line}</p>)}</div><div class="reserve" aria-hidden="true">{study[l==='es'?'en':'es'].map(line=><p data-text={line}/>)}</div></div></div></div>
+<div class="intro"><div><h2><Pair locale={l} es={home.es[3]} en={home.en[3]}/></h2><p><Pair locale={l} es={home.es[4]} en={home.en[4]}/></p><a class="cv" href={cv} type="application/pdf" download><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11M5 8.5l5 5 5-5M3 18h14" stroke="currentColor" stroke-width="2" fill="none"/></svg><Pair locale={l} es={home.es[15]} en={home.en[15]} inline/></a></div><div class="study"><div class="pair"><div>{study[l].map(line=><p>{line}</p>)}</div><div class="reserve" aria-hidden="true">{study[l==='es'?'en':'es'].map(line=><p data-text={line}/>)}</div></div></div></div>
 <div class="photo">{[portrait,portraitDark].map((src,i)=><Picture src={src} alt={t[14]} formats={['avif','webp']} fallbackFormat="jpg" quality={82}
   widths={[112,168,220,336,440,660]} sizes="(max-width:720px) clamp(80px,25.7vw,140px), (max-width:1180px) 168px, 220px"
   loading="eager" decoding="sync" fetchpriority={i?undefined:'high'} pictureAttributes={{class:i?'on-dark':'on-light'}}/>)}</div></header>
@@ -41,7 +43,7 @@ const Tag=href?'a':'div';
 return <Tag class:list={['card',{soon:p.soon}]} data-tools={p.tools.join('|')} href={href} target={href?(page?'_self':'_blank'):undefined} rel={href?'noopener':undefined}>
 <figure><img src={'/img/'+p.img} alt="" loading={i<2?undefined:'lazy'} decoding={i<2?'sync':'async'}/></figure>
 <small><Pair locale={l} es={p.es[0]} en={p.en[0]}/></small><h3><Pair locale={l} es={p.es[1]} en={p.en[1]}/>{href?<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17L17 3M4 3H17V16" stroke="currentColor" stroke-width="2" fill="none"/></svg>:<em class="badge"><Pair locale={l} es={home.es[13]} en={home.en[13]} inline/></em>}</h3><p><Pair locale={l} es={p.es[2]} en={p.en[2]}/></p>{!p.soon&&<span><Pair locale={l} es={p.es[3]} en={p.en[3]}/></span>}</Tag>})}</div></section>
-<footer id="contact"><h2>{t[2]}</h2>
+<footer id="contact"><div class="contact-title"><h2>{t[2]}</h2><a class="cv" href={cv} type="application/pdf" download><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11M5 8.5l5 5 5-5M3 18h14" stroke="currentColor" stroke-width="2" fill="none"/></svg><Pair locale={l} es={home.es[15]} en={home.en[15]} inline/></a></div>
 <dl class="contact">
 <div><dt>{l==='es'?'Correo electrónico':'Email'}</dt><dd><a href={'mailto:'+mail}>{mail}</a><button type="button" id="copy" data-done={l==='es'?'Copiado ✓':'Copied ✓'}>{l==='es'?'Copiar':'Copy'}</button></dd></div>
 <div><dt>{l==='es'?'Ubicación':'Location'}</dt><dd>Montevideo, Uruguay</dd></div>
@@ -71,6 +73,12 @@ buttons.forEach(b=>b.onclick=()=>highlight(b.getAttribute('aria-pressed')==='tru
 
 <style>
   footer { display:block; }
+  .contact-title { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .cv { display:inline-flex; align-items:center; gap:8px; padding:7px 16px; border:1px solid var(--line); border-radius:99px; font-size:14px; line-height:1.4; text-decoration:none; white-space:nowrap; }
+  .cv svg { color:inherit; }
+  .cv:hover { border-color:currentColor; }
+  #bio .cv { margin-top:18px; border-color:#ffffff70; color:white; }
+  #bio .cv:hover { border-color:#ffccb5; color:#ffccb5; }
   .contact { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 32px; margin:22px 0 0; }
   .contact div { border-top:1px solid var(--line); padding-top:12px; min-width:0; }
   .contact dt { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--text); }

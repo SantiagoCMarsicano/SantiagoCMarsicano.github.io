@@ -79,7 +79,7 @@ Rutas `/semiconductores-i/` y `/en/semiconductors-i/`, componente Semis. Los cua
 | 5. Semiconductores I | Seleccionar resultados y SVG, enlazar informe y repositorio | Cerrada en contenido |
 | 6. Semiconductores II | Explicar resultados, robustez y límites en ambos idiomas | Cerrada en contenido |
 | 7. Tesis | Revisar texto, imagen y enlace institucional | Cerrada en contenido; PDF confirmado por Santiago |
-| 8. Perfil | Incorporar retrato, revisar CV público y enlaces | Retrato incorporado; CV diferido |
+| 8. Perfil | Incorporar retrato, revisar CV público y enlaces | Retrato y CV público incorporados |
 | 9. Pruebas | Revisar teclado, contraste, celular, idiomas, rendimiento, SEO, licencias y archivos públicos sin uso | Auditoría estática realizada; prueba visual y contraste pendientes |
 | 10. Publicación | Verificar Actions, sitio publicado y documentación de mantenimiento | Sitio publicado; verificar último despliegue y revisión móvil |
 
@@ -113,3 +113,5 @@ Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a 
 - 21/12/2026 — Auditoría de cierre. Los cuatro proyectos quedan cerrados en contenido. Se actualiza el README, se documentan las diez rutas y se aplica una regla común de movimiento reducido a todos los componentes, incluido el desplazamiento de BTYT. Santiago compartirá únicamente la portada general, por lo que no se crean imágenes OG adicionales de la tesis. Se mantienen las imágenes actuales por decisión de Santiago; la autorización de la imagen de aula no se ha verificado. La revisión estática confirma metadatos viewport y reglas adaptables, pero queda pendiente comprobar visualmente en celular, contraste e interacciones. Retrato y CV quedan diferidos.
 
 - 25/12/2026 — Fase 8. Santiago aprueba incorporar su retrato a la derecha de la portada, en ambos idiomas. Rectángulo 6:7 con esquinas muy redondeadas, marco terracota de 2 px (1,5 px en celular) y sin sombra. En modo claro se usa la foto original recortada. En modo oscuro se reemplaza solo el fondo por `#2A3136`, afín al fondo de la página, sin retocar a la persona ni usar IA generativa. Las dos versiones están en `src/assets/` y Astro genera AVIF, WebP y JPG. El CV sigue diferido.
+
+- 26/12/2026 — Fase 8. Santiago aprueba publicar su CV en español y una traducción al inglés con el mismo diseño, sin teléfono en ambos casos. El botón «Descargar CV» aparece en la portada, debajo de la presentación, y en el título de Contacto. Cada idioma descarga su versión.
