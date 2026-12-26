@@ -1,0 +1,10 @@
+---
+// Muestra el texto del idioma actual y reserva el lugar que ocupa en el otro idioma,
+// para que nada se mueva al usar EN/ES. La reserva es invisible y se escribe con CSS (pair.css):
+// no la leen los buscadores ni los lectores de pantalla. Los textos admiten <em> y <br>.
+import '../styles/pair.css';
+interface Props {locale:'es'|'en'; es:string; en:string; inline?:boolean}
+const {locale,es,en,inline}=Astro.props;
+const other=(locale==='es'?en:es).split(/(<em>.*?<\/em>|<br>)/).filter(Boolean);
+---
+<span class:list={['pair',{inline}]}><span set:html={locale==='es'?es:en}/><span class="reserve" aria-hidden="true">{other.map(s=>s==='<br>'?<br/>:s.startsWith('<em>')?<em data-text={s.slice(4,-5)}/>:<span data-text={s}/>)}</span></span>

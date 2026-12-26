@@ -11,6 +11,7 @@ const home=en?'/en/':'/';
 const t=content[locale];
 import ThemeButton from './ThemeButton.astro';
 import '../styles/motion.css';
+import Pair from './Pair.astro';
 ---
 <!doctype html>
 <html lang={locale}><head>
@@ -19,14 +20,14 @@ import '../styles/motion.css';
 <Seo locale={locale} paths={{es:'/btyt/',en:'/en/btyt/'}} title={`BTYT I · ${t.title} 2026`}
   description={seo[locale].bank} image={'/img/og-btyt-'+locale+'.png'} imageAlt={seo[locale].bankCover}/>
 </head><body class="bank">
-<main id="inicio"><nav><a href={home}>{en?"Home":"Inicio"}</a><div class="controls links"><a href="#cifras">{t.results}</a> · <a href="#visor">{t.dashboards}</a> · <a href="#red">{en?"Map":"Mapa"}</a> · <a href="#perspectivas">{en?"Outlook":"Perspectivas"}</a> · <a href="#origen">{t.process}</a></div><div class="preferences"><a href={en?"/btyt/":"/en/btyt/"}>{en?"ES":"EN"}</a><ThemeButton dark={t.darkMode} light={en?"Light mode":"Modo claro"}/></div></nav>
+<main id="inicio"><nav><a href={home}><Pair locale={locale} es="Inicio" en="Home" inline/></a><div class="controls links"><a href="#cifras"><Pair locale={locale} es={content.es.results} en={content.en.results} inline/></a> · <a href="#visor"><Pair locale={locale} es={content.es.dashboards} en={content.en.dashboards} inline/></a> · <a href="#red"><Pair locale={locale} es="Mapa" en="Map" inline/></a> · <a href="#perspectivas"><Pair locale={locale} es="Perspectivas" en="Outlook" inline/></a> · <a href="#origen"><Pair locale={locale} es={content.es.process} en={content.en.process} inline/></a></div><div class="preferences"><a href={en?"/btyt/":"/en/btyt/"}><Pair locale={locale} es="EN" en="ES" inline/></a><ThemeButton dark={t.darkMode} light={en?"Light mode":"Modo claro"}/></div></nav>
 <header>
 <svg viewBox="0 0 500 460" aria-hidden="true">{Array.from({length:114},(_,i)=><path d={`M250 265 L${250+Math.cos(i*.055)*218} ${265+Math.sin(i*.055)*218}`} stroke={i*.055>3.05?'#dc5166':'#45897d'} stroke-width="1.25"/>)}</svg>
 <img src="/img/btyt-dark.webp" alt={t.alt0}>
-<h1>{t.title} <em>2026</em></h1>
-<p>{t.introduction}</p>
-<div class="actions"><a href="#cifras">{t.viewResults}</a><a href="#origen">{t.howBuilt}</a></div>
-<div class="stats"><div><strong>{t.customersCount}</strong>{t.customers}</div><div><strong>37</strong>{t.branches}</div><div><strong>{t.transactionsCount}</strong>{t.transactions}</div><div><strong>{en?'157k':'157 mil'}</strong>{en?'Loans analyzed':'Préstamos analizados'}</div></div>
+<h1><Pair locale={locale} es={content.es.title+' <em>2026</em>'} en={content.en.title+' <em>2026</em>'}/></h1>
+<p><Pair locale={locale} es={content.es.introduction} en={content.en.introduction}/></p>
+<div class="actions"><a href="#cifras"><Pair locale={locale} es={content.es.viewResults} en={content.en.viewResults} inline/></a><a href="#origen"><Pair locale={locale} es={content.es.howBuilt} en={content.en.howBuilt} inline/></a></div>
+<div class="stats"><div><strong>{t.customersCount}</strong><Pair locale={locale} es={content.es.customers} en={content.en.customers}/></div><div><strong>37</strong><Pair locale={locale} es={content.es.branches} en={content.en.branches}/></div><div><strong>{t.transactionsCount}</strong><Pair locale={locale} es={content.es.transactions} en={content.en.transactions}/></div><div><strong>{en?'157k':'157 mil'}</strong><Pair locale={locale} es="Préstamos analizados" en="Loans analyzed"/></div></div>
 </header>
 <section id="cifras"><div class="row"><div><small>{t.financeHeading}</small><h2>{t.yearSummary}</h2></div><div class="controls" role="group" aria-label={t.alt1}><button id="usd" aria-pressed="true">USD</button><button id="uyu" aria-pressed="false">UYU</button></div></div>
 <div class="metrics" id="metrics"></div>

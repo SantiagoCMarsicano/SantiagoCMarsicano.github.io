@@ -63,6 +63,7 @@ const figs=t.figureNames.map((n:string,i:number)=>{const id=String(i+1).padStart
 const files=['global_semiconductor_sales','regional_semiconductor_sales','regional_market_share','regional_growth_index','regional_market_share_comparison','semiconductors_smartphones_gaming_index','scatter_semiconductors_related_markets','company_revenue_index','company_revenues_2011_2025','company_revenue_share','market_cap_2025','market_cap_vs_revenue'];
 import ThemeButton from './ThemeButton.astro';
 import '../styles/motion.css';
+import Pair from './Pair.astro';
 ---
 <!doctype html>
 <html lang={locale}><head>
@@ -72,15 +73,15 @@ import '../styles/motion.css';
   description={seo[locale].chips} image={'/img/og-semis1-'+locale+'.png'} imageAlt={seo[locale].chipsCover}/>
 </head><body class="semis" data-unit={t.unitBn} data-prev={t.vsPrev} data-zoom={t.zoom} data-fit={t.fit}>
 <main id="inicio">
-<nav><a href={home}>{t.home}</a><div class="controls links"><a href="#mercado">{t.navResults}</a> · <a href="#alcance">{t.navScope}</a> · <a href="#proceso">{t.navProcess}</a></div><div class="preferences"><a href={other}>{en?'ES':'EN'}</a><ThemeButton dark={t.darkMode} light={t.lightMode}/></div></nav>
-<div class="line-nav" role="navigation" aria-label={t.lineLabel}><span>{t.lineLabel}</span><a aria-current="page" href={t.slug}>{t.lineI}</a><a href={semisII}>{t.lineII}</a></div>
+<nav><a href={home}><Pair locale={locale} es={content.es.home} en={content.en.home} inline/></a><div class="controls links"><a href="#mercado"><Pair locale={locale} es={content.es.navResults} en={content.en.navResults} inline/></a> · <a href="#alcance"><Pair locale={locale} es={content.es.navScope} en={content.en.navScope} inline/></a> · <a href="#proceso"><Pair locale={locale} es={content.es.navProcess} en={content.en.navProcess} inline/></a></div><div class="preferences"><a href={other}><Pair locale={locale} es="EN" en="ES" inline/></a><ThemeButton dark={t.darkMode} light={t.lightMode}/></div></nav>
+<div class="line-nav" role="navigation" aria-label={t.lineLabel}><span><Pair locale={locale} es={content.es.lineLabel} en={content.en.lineLabel} inline/></span><a aria-current="page" href={t.slug}><Pair locale={locale} es={content.es.lineI} en={content.en.lineI} inline/></a><a href={semisII}><Pair locale={locale} es={content.es.lineII} en={content.en.lineII} inline/></a></div>
 <header>
 <svg viewBox="0 0 400 400" aria-hidden="true"><rect x="110" y="110" width="180" height="180" rx="10" fill="none" stroke="#efa78c" stroke-width="1.5"/><rect x="150" y="150" width="100" height="100" rx="4" fill="none" stroke="#92ced3" stroke-width="1.2"/>{Array.from({length:11},(_,i)=>{const p=125+i*15;return [<path d={`M${p} 110V40M${p} 290V360M110 ${p}H40M290 ${p}H360`} stroke="#92ced3" stroke-width="1"/>,<circle cx={p} cy="40" r="2.4" fill="#92ced3"/>,<circle cx={p} cy="360" r="2.4" fill="#92ced3"/>,<circle cx="40" cy={p} r="2.4" fill="#92ced3"/>,<circle cx="360" cy={p} r="2.4" fill="#92ced3"/>]})}</svg>
-<small>{t.kicker}</small>
-<h1 set:html={t.title}/>
-<p>{t.intro}</p>
-<div class="actions"><a href="#mercado">{t.viewResults}</a><a href={pdf}>{t.report}</a><a href="#proceso">{t.howDone}</a></div>
-<div class="stats">{t.stats.map(([v,l])=><div><strong>{v}</strong>{l}</div>)}</div>
+<small><Pair locale={locale} es={content.es.kicker} en={content.en.kicker}/></small>
+<h1><Pair locale={locale} es={content.es.title} en={content.en.title}/></h1>
+<p><Pair locale={locale} es={content.es.intro} en={content.en.intro}/></p>
+<div class="actions"><a href="#mercado"><Pair locale={locale} es={content.es.viewResults} en={content.en.viewResults} inline/></a><a href={pdf}><Pair locale={locale} es={content.es.report} en={content.en.report} inline/></a><a href="#proceso"><Pair locale={locale} es={content.es.howDone} en={content.en.howDone} inline/></a></div>
+<div class="stats">{t.stats.map(([v],i)=><div><strong>{v}</strong><Pair locale={locale} es={content.es.stats[i][1]} en={content.en.stats[i][1]}/></div>)}</div>
 </header>
 
 <section id="mercado"><small>{t.marketHeading}</small><h2>{t.marketTitle}</h2>

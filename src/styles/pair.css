@@ -1,0 +1,10 @@
+/* Texto en dos idiomas en la misma celda: el visible y la reserva invisible del otro. */
+.pair.pair{display:grid;grid-template-columns:minmax(0,1fr);text-decoration:inherit}
+.pair.pair.inline{display:inline-grid;grid-template-columns:auto}
+/* En botones y enlaces centrados, el texto queda al medio del espacio reservado. */
+:is(.lang,.preferences,.controls,.actions) .pair.pair.inline{justify-items:center}
+.pair.pair,.pair.pair span{margin:0;font:inherit;color:inherit}
+.pair.pair>*{grid-area:1/1;display:block;min-width:0}
+.pair.pair .reserve{visibility:hidden;pointer-events:none;user-select:none}
+.pair.pair .reserve span{display:inline}
+.pair.pair [data-text]::before{content:attr(data-text)}
