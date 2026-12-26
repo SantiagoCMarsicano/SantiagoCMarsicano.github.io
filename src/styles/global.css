@@ -162,7 +162,10 @@ h3 svg{transition:translate .2s}
 #theme::before{content:"";position:absolute;inset:-5px}
 #theme:hover{background:#1b5563}
 #theme svg{width:19px;height:19px;color:#f6f4ef}
-#theme .moon{overflow:visible}
-#theme .moon path{stroke:#efa78c;stroke-width:1.5;stroke-linejoin:round}
+/* El borde terracota de la luna se funde hacia el marfil del centro. */
+#theme .moon{overflow:visible;width:22px;height:22px}
+#theme .moon use{stroke:#efa78c;stroke-linejoin:round}
+#theme .edge{stroke-width:.8}
+#theme .fade{stroke-width:2.6}
 #theme .sun,:root[data-theme=dark] #theme .moon{display:none}
 :root[data-theme=dark] #theme .sun{display:block;width:21px;height:21px;color:#efa78c}
