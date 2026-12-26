@@ -39,6 +39,8 @@ const graph = {
 <meta name="description" content={description}/>
 <meta name="author" content={name}/>
 <meta name="color-scheme" content="light dark"/>
+{/* Las tipografías se piden desde el inicio: si se descubren recién en el CSS, cada página aparece un instante con otra letra. */}
+{['IBMPlexSans_400Regular','IBMPlexSans_700Bold','Fraunces_400Regular','Fraunces_400Regular_Italic'].map(font=><link rel="preload" href={`/fonts/${font}.ttf`} as="font" type="font/ttf" crossorigin/>)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="canonical" href={url}/>
 <link rel="alternate" hreflang="es" href={absolute(paths.es)}/>
