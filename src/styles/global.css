@@ -77,7 +77,8 @@ h1{font-size:clamp(36px,6.45vw,76px);letter-spacing:-.046em;margin:15px 0 29px}
 .intro h2{font-size:clamp(23px,2.6vw,31px);color:#ffcfb6}
 .intro p,.intro div p{color:#eef5f5;font:17px/1.42 Plex,sans-serif}
 .intro>.study{padding-left:4%;border-left:1px solid #ffffff50}
-.intro .study p{margin:0;text-wrap:balance}
+.intro p{text-wrap:balance}
+.intro .study p{margin:0}
 .intro .study p+p{margin-top:8px}
 .bar{border:0;padding:0;gap:10px}
 .bar button{flex:1;justify-content:center;border-color:var(--line);border-radius:12px;padding:11px 3px}
@@ -144,8 +145,6 @@ h3 svg{transition:translate .2s}
  #bio>h1{font-size:clamp(26px,8.6vw,55px);margin-bottom:18px}
  .intro{display:contents}
  .intro>div:first-child{grid-area:3/1;align-self:center}
- .intro div p{text-wrap:pretty}
- :lang(en) .intro div p{text-wrap:balance}
  .intro>.study{grid-column:1/-1;margin-top:16px}
  .intro h2{font-size:clamp(20px,5.7vw,26px)}
  .photo img{width:clamp(80px,25.7vw,140px)}
