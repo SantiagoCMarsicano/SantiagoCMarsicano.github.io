@@ -14,7 +14,7 @@ function zoom(on){$('pan').classList.toggle('zoom',on);$('zoom').textContent=on?
 document.querySelectorAll('.fig').forEach(b=>b.onclick=()=>{const img=b.querySelector('img');$('full').src=img.src;$('full').alt=img.alt;zoom(innerWidth<680);dialog.showModal();$('pan').scrollTo(0,0)});
 $('close').onclick=()=>dialog.close();$('zoom').onclick=()=>zoom(!$('pan').classList.contains('zoom'));
 // theme, shared with the rest of the site
-function theme(dark){body.classList.toggle('dark',dark);$('theme').textContent=dark?d.light:d.dark}
+function theme(dark){body.classList.toggle('dark',dark);const b=$('theme');b.title=dark?b.dataset.light:b.dataset.dark;b.setAttribute('aria-label',b.title)}
 let saved;try{saved=localStorage.getItem('portfolio-theme')}catch{}
 theme(saved==='dark');
 $('theme').onclick=()=>{const dark=!body.classList.contains('dark');theme(dark);try{localStorage.setItem('portfolio-theme',dark?'dark':'light')}catch{}};

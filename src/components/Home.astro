@@ -12,6 +12,7 @@ const t=home[l];
 const git='https://github.com/SantiagoCMarsicano';
 const mail='santiagocmarsicano@gmail.com';
 const linkedin='https://www.linkedin.com/in/santiago-castillo-marsicano/';
+import ThemeButton from './ThemeButton.astro';
 import '../styles/motion.css';
 ---
 <!doctype html><html lang={l}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><Seo locale={l} paths={{es:'/',en:'/en/'}} title={'Santiago Castillo Marsicano · '+t[3]}
@@ -21,10 +22,7 @@ import '../styles/motion.css';
 <body><main>
 <nav><div><a href="#bio">{t[0]}</a><a href="#projects">{t[1]}</a><a href="#contact">{t[2]}</a></div>
 <div><a class="lang" href={l==='es'?'/en/':'/'}>{l==='es'?'EN':'ES'}</a>
-<button type="button" id="theme" aria-label={t[8]+': '+t[10]} data-light={t[8]+': '+t[9]} data-dark={t[8]+': '+t[10]}>
-<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="moon-cut"><path id="moon" d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></clipPath><filter id="moon-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter></defs>
-<use href="#moon" class="edge" fill="currentColor"/><g clip-path="url(#moon-cut)"><use href="#moon" class="fade" fill="none" filter="url(#moon-soft)"/></g></svg>
-<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M5.1 18.9l1.7-1.7M17.2 6.8l1.7-1.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></nav>
+<ThemeButton dark={t[8]+': '+t[10]} light={t[8]+': '+t[9]}/></div></nav>
 <header id="bio"><small>Montevideo · Uruguay</small><h1><a href="#">Santiago Castillo&nbsp;Marsicano</a></h1>
 <div class="intro"><div><h2>{t[3]}</h2><p>{t[4]}</p></div><p>{t[5]}</p></div>
 <div class="photo">{[portrait,portraitDark].map((src,i)=><Picture src={src} alt={t[14]} formats={['avif','webp']} fallbackFormat="jpg" quality={82}

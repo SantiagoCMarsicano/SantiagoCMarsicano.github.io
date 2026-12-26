@@ -89,3 +89,5 @@ nav .preferences{display:flex;align-items:center;gap:24px;font-size:15px}
 .depth tr.flag th,.depth tr.flag td{color:var(--red)}
 .depth .go{font-size:14px;color:var(--muted)}.depth .go button,.depth .go a{background:none;border:0;padding:0;font:inherit;color:var(--teal);text-decoration:underline;cursor:pointer}.depth .go span{color:var(--muted)}
 .depth thead th:first-child{text-align:left}
+/* El botón de tema toma el azul del encabezado de BTYT. */
+.bank{--theme-button:#121f2b;--theme-button-hover:#22364a}

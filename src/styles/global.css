@@ -157,15 +157,3 @@ h3 svg{transition:translate .2s}
 .soon:hover img{transform:none}
 @media(max-width:720px){.toolnote{font-size:13px}.toolnote+.title{margin-top:18px}}
 @media(max-width:460px){.toolnote{min-height:3.04em}}
-/* Tema: luna para pasar a oscuro y sol para volver a claro, con los colores del encabezado y del marco de la foto. */
-#theme{position:relative;flex:none;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;background:#123f49;color:#f6f4ef;transition:background-color .2s}
-#theme::before{content:"";position:absolute;inset:-5px}
-#theme:hover{background:#1b5563}
-#theme svg{width:19px;height:19px;color:#f6f4ef}
-/* El borde terracota de la luna se funde hacia el marfil del centro. */
-#theme .moon{overflow:visible;width:22px;height:22px}
-#theme .moon use{stroke:#efa78c;stroke-linejoin:round}
-#theme .edge{stroke-width:.8}
-#theme .fade{stroke-width:2.6}
-#theme .sun,:root[data-theme=dark] #theme .moon{display:none}
-:root[data-theme=dark] #theme .sun{display:block;width:21px;height:21px;color:#efa78c}

@@ -5,3 +5,5 @@
 
 /* Academic video call: restrained line illustration, shared header palette. */
 .thesis header .essay-art{width:38%;right:0;top:2%;opacity:.42;mask-image:linear-gradient(to right,transparent 0%,black 30%);mask-composite:add}.thesis .definition{border-left:3px solid var(--red);padding:3px 0 3px 18px;margin-top:20px}.thesis .ai-limit{margin-top:22px;padding:20px 24px;border-left:3px solid var(--red);background:var(--panel);border-radius:0 12px 12px 0}.thesis .ai-limit h3{font-size:25px;margin:0 0 10px}.thesis .ai-limit p{margin:0}@media(max-width:780px){.thesis header .essay-art{width:57%;right:-18%;opacity:.19}.thesis .ai-limit{padding:18px}}
+/* El botón de tema toma el verde del encabezado de la tesis. */
+.thesis{--theme-button:#263936;--theme-button-hover:#36504c}

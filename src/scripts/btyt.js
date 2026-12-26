@@ -221,7 +221,7 @@ const dialog=document.querySelector('dialog');
 function zoom(on){$('pan').classList.toggle('zoom',on);$('zoom').textContent=en?(on?'Fit':'Zoom in'):on?'Ajustar':'Aumentar'}
 document.querySelectorAll('.shot').forEach(b=>b.onclick=()=>{let img=b.querySelector('img');$('full').src=img.src;$('full').alt=img.alt;zoom(innerWidth<680);dialog.showModal();$('pan').scrollTo(0,0)});
 $('expand').onclick=()=>$('dashboard').parentElement.click();$('close').onclick=()=>dialog.close();$('zoom').onclick=()=>zoom(!$('pan').classList.contains('zoom'));
-function theme(d){document.body.classList.toggle('dark',d);$('theme').textContent=en?(d?'Light mode':'Dark mode'):d?'Modo claro':'Modo oscuro'}
+function theme(dark){document.body.classList.toggle('dark',dark);const b=$('theme');b.title=dark?b.dataset.light:b.dataset.dark;b.setAttribute('aria-label',b.title)}
 let saved;
 try{saved=localStorage.getItem('portfolio-theme')}catch{}
 theme(saved==='dark');

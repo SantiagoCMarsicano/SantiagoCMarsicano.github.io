@@ -10,12 +10,13 @@ const paths={es:'/tesis/',en:'/en/thesis/'};
 const home=en?'/en/':'/';
 const source='https://hdl.handle.net/20.500.12008/46128';
 const pdf='/TS_CastilloSantiago.pdf';
+import ThemeButton from './ThemeButton.astro';
 import '../styles/motion.css';
 ---
 <!doctype html><html lang={locale}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <Seo locale={locale} paths={paths} title={t.title+': '+t.subtitle} description={t.intro} image={'/img/og-'+locale+'.png'} imageAlt={t.title}/>
-</head><body class="thesis" data-dark={t.dark} data-light={t.light}><main id="inicio">
-<nav><a href={home}>{t.home}</a><div class="controls links"><a href="#metodo">{t.method}</a> · <a href="#resultados">{t.results}</a> · <a href="#alcance">{t.scope}</a></div><div class="preferences"><a href={paths[en?'es':'en']}>{en?'ES':'EN'}</a><button id="theme" type="button">{t.dark}</button></div></nav>
+</head><body class="thesis"><main id="inicio">
+<nav><a href={home}>{t.home}</a><div class="controls links"><a href="#metodo">{t.method}</a> · <a href="#resultados">{t.results}</a> · <a href="#alcance">{t.scope}</a></div><div class="preferences"><a href={paths[en?'es':'en']}>{en?'ES':'EN'}</a><ThemeButton dark={t.dark} light={t.light}/></div></nav>
 <header><svg class="essay-art" viewBox="0 0 380 380" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <g stroke="#b4c5b8" stroke-width="1.7"><rect x="48" y="66" width="284" height="210" rx="12"/><rect x="61" y="79" width="258" height="182" rx="4"/><path d="M48 276L17 300Q13 309 29 309H351Q367 309 363 300L332 276M154 293H226"/><circle cx="190" cy="73" r="1.5"/>
 {[[76,94],[154,94],[232,94],[76,162],[154,162],[232,162]].map(([x,y])=><rect x={x} y={y} width="72" height="60" rx="5"/>)}
@@ -32,7 +33,7 @@ import '../styles/motion.css';
 <section id="conclusion" class="essay-end"><small>06</small><h2>{t.conclusionTitle}</h2>{t.conclusion.map(p=><p>{p}</p>)}<p class="note">{t.conclusionRef}</p></section><footer><a href={pdf}>{t.read} ↗</a><a href={source}>{t.institutionalRecord} ↗</a><a href={home+'#contact'}>{t.contact}</a><a href="#inicio">{t.top} ↑</a></footer>
 </main><script is:inline>
 const button=document.getElementById('theme'),body=document.body;let saved;try{saved=localStorage.getItem('portfolio-theme')}catch{}
-function theme(dark){body.classList.toggle('dark',dark);button.textContent=dark?body.dataset.light:body.dataset.dark}
+function theme(dark){body.classList.toggle('dark',dark);button.title=dark?button.dataset.light:button.dataset.dark;button.setAttribute('aria-label',button.title)}
 theme(saved==='dark');
 button.onclick=()=>{const dark=!body.classList.contains('dark');theme(dark);try{localStorage.setItem('portfolio-theme',dark?'dark':'light')}catch{}};
 </script></body></html>
