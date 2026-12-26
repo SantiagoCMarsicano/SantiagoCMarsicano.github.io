@@ -22,7 +22,7 @@ La portada debe permitir entender en un minuto quién es Santiago, qué pregunta
 
 Los pilares son Economía, Sociología y Análisis de datos. Revisar el uso de «Ciencia de Datos» cuando haya avances pertinentes en el posgrado o en BTYT II.
 
-La presentación menciona la formación en Economía y Sociología en la Udelar y el inicio previsto en 2027 de la Maestría en Ciencia de Datos y Aprendizaje Automático en la FING. Revisar el tiempo verbal al comenzar. Mantener fuera de la portada la Maestría en Economía por ahora.
+La presentación académica tiene dos párrafos: las licenciaturas en Economía y en Sociología por la Udelar y la admisión a la Maestría en Ciencia de Datos y Aprendizaje Automático 2027 (FING, Udelar). Revisar el tiempo verbal al comenzar. Mantener fuera de la portada la Maestría en Economía por ahora.
 
 ## Portada aprobada
 

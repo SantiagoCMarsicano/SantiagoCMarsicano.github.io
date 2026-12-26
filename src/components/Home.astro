@@ -24,7 +24,7 @@ import '../styles/motion.css';
 <div><a class="lang" href={l==='es'?'/en/':'/'}>{l==='es'?'EN':'ES'}</a>
 <ThemeButton dark={t[8]+': '+t[10]} light={t[8]+': '+t[9]}/></div></nav>
 <header id="bio"><small>Montevideo · Uruguay</small><h1><a href="#">Santiago Castillo&nbsp;Marsicano</a></h1>
-<div class="intro"><div><h2>{t[3]}</h2><p>{t[4]}</p></div><p>{t[5]}</p></div>
+<div class="intro"><div><h2>{t[3]}</h2><p>{t[4]}</p></div><div class="study">{t[5].split('\n').map(line=><p>{line}</p>)}</div></div>
 <div class="photo">{[portrait,portraitDark].map((src,i)=><Picture src={src} alt={t[14]} formats={['avif','webp']} fallbackFormat="jpg" quality={82}
   widths={[112,168,220,336,440,660]} sizes="(max-width:720px) clamp(80px,25.7vw,140px), (max-width:1180px) 168px, 220px"
   loading="eager" decoding="sync" fetchpriority={i?undefined:'high'} pictureAttributes={{class:i?'on-dark':'on-light'}}/>)}</div></header>
