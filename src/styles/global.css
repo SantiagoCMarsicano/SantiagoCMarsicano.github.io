@@ -60,6 +60,7 @@ h2{font-size:34px}figure{margin-bottom:16px}footer{gap:12px;flex-wrap:wrap;font-
 :root[data-theme=dark] { --chip-cut:var(--contour) }
 @media(max-width:720px){figure{border-radius:14px}}
 @font-face{font-family:Plex;src:url("/fonts/IBMPlexSans_700Bold.ttf") format("truetype");font-display:swap;font-style:normal;font-weight:700}
+@font-face{font-family:Plex;src:url("/fonts/IBMPlexSans_500Medium.woff2") format("woff2");font-display:swap;font-style:normal;font-weight:500}
 @font-face{font-family:Plex;src:url("/fonts/IBMPlexSans_400Regular.ttf") format("truetype");font-display:swap;font-style:normal;font-weight:400}
 @font-face{font-family:Fraunces;src:url("/fonts/Fraunces_400Regular_Italic.ttf") format("truetype");font-display:swap;font-style:italic;font-weight:400}
 @font-face{font-family:Fraunces;src:url("/fonts/Fraunces_400Regular.ttf") format("truetype");font-display:swap;font-style:normal;font-weight:400}
@@ -68,6 +69,7 @@ body{font-family:Plex,Arial,sans-serif;--paper:color-mix(in srgb,var(--bg) 95%,#
 figure,button{background-color:var(--paper)}
 h1,h2,h3{font-family:Fraunces,Georgia,serif}
 nav{border:none;padding-bottom:4px}
+nav a[href="#contact"]{margin-left:18px;font-size:16px;font-weight:500}
 header{background:#123f49;color:white;padding:clamp(24px,4.2vw,48px);border-radius:22px;margin:18px 0}
 header small{color:#c4e5e3;letter-spacing:.17em;display:flex;align-items:center;gap:12px}
 header small:before{content:"";background:#efa78c;height:2px;width:32px}
