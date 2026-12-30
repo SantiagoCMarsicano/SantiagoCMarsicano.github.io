@@ -1,6 +1,6 @@
 export const home={
- es:['Sobre mí','Proyectos','Contacto','Economista y sociólogo','Análisis de datos, investigación económica y social e inteligencia de negocios.','Licenciado en Economía y en Sociología por la Universidad de la República.\nAdmitido en la Maestría en Ciencia de Datos y Aprendizaje Automático (FING,\u00a0Udelar\u00a0·\u00a02027).','Herramientas','Elegí una herramienta para destacar proyectos.','Tema','Claro','Oscuro','Ver todos','Iconos','Próxima etapa','Retrato de Santiago Castillo Marsicano, de frente, con camisa a cuadros','Descargar CV'],
- en:['About me','Projects','Contact','Economist and sociologist','Data analysis, economic and social research, and business intelligence.','I hold bachelor’s degrees in Economics and Sociology from the Universidad de la República.\nAdmitted to the Master’s Program in Data Science and Machine Learning (FING,\u00a0Udelar\u00a0·\u00a02027).','Tools','Select a tool to highlight projects.','Theme','Light','Dark','Show all','Icons','Next stage','Portrait of Santiago Castillo Marsicano, facing the camera in a checked shirt','Download CV']
+ es:['Sobre mí','Proyectos','Contacto','Economista y sociólogo','Análisis de datos, investigación económica y social e inteligencia de negocios.','Licenciado en Economía y en Sociología por la Universidad de la República.\nAdmitido en la Maestría en Ciencia de Datos y Aprendizaje Automático (FING,\u00a0Udelar\u00a0·\u00a02027).','Herramientas','Elegí una herramienta para destacar proyectos.','Tema','Claro','Oscuro','Ver todos','Iconos','En desarrollo','Retrato de Santiago Castillo Marsicano, de frente, con camisa a cuadros','Descargar CV'],
+ en:['About me','Projects','Contact','Economist and sociologist','Data analysis, economic and social research, and business intelligence.','I hold bachelor’s degrees in Economics and Sociology from the Universidad de la República.\nAdmitted to the Master’s Program in Data Science and Machine Learning (FING,\u00a0Udelar\u00a0·\u00a02027).','Tools','Select a tool to highlight projects.','Theme','Light','Dark','Show all','Icons','In progress','Portrait of Santiago Castillo Marsicano, facing the camera in a checked shirt','Download CV']
 }
 // id: nombre que usan los proyectos en su lista de herramientas. label: texto del botón.
 export const tools=[
@@ -33,7 +33,7 @@ export const projects=[
  {img:'aula.webp',tools:[],repo:'',page:{es:'/tesis/',en:'/en/thesis/'},url:'https://www.colibri.udelar.edu.uy/jspui/handle/20.500.12008/46128',
  es:['Tesis de Sociología','La relación con el saber en disputa: Experiencias de teletrabajo en FCS','¿Cómo vivieron el teletrabajo los académicos de la Facultad de Ciencias Sociales de la Universidad de la República?','Investigación cualitativa · Entrevistas'],
  en:['Sociology thesis','The contested relationship with knowledge: Experiences of remote work at FCS','How did academics at Universidad de la República’s Faculty of Social Sciences experience remote work?','Qualitative research · Interviews']},
- {img:'light.webp',tools:[],repo:'',soon:true,
- es:['Inteligencia de negocios','BTYT II','¿Era posible anticipar el deterioro de 2026? La continuación de BTYT I.','Próxima etapa'],
- en:['Business intelligence','BTYT II','Could the 2026 deterioration have been anticipated? The follow-up to BTYT I.','Next stage']}
+ {img:'surtido.webp',tools:['Python','PostgreSQL','Excel'],repo:'',soon:true,
+ es:['Datos abiertos','El Surtido','Inteligencia comercial y auditoría de datos en retail','Python · SQL · DuckDB · Excel'],
+ en:['Open data','Shelf Talk','Retail Intelligence & Data Auditing','Python · SQL · DuckDB · Excel']}
 ]
