@@ -116,4 +116,4 @@ Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a 
 
 - 26/12/2026 — Fase 8. Santiago aprueba publicar su CV en español y una traducción al inglés con el mismo diseño, sin teléfono en ambos casos. El botón «Descargar CV» aparece en la portada, debajo de la presentación, y en el título de Contacto. Cada idioma descarga su versión.
 
-- 30/12/2026 — Portada. Santiago retira la tarjeta de BTYT II; el cierre de la página de BTYT I que la anuncia se mantiene, porque la etapa sigue prevista. Suma el proyecto de retail con el nombre «El Surtido» en español y «Shelf Talk» en inglés, sin cifras ni enlace mientras esté en desarrollo.
+- 30/12/2026 — Portada. Santiago retira la tarjeta de BTYT II; el cierre de la página de BTYT I que la anuncia se mantiene, porque la etapa sigue prevista. Suma el proyecto de retail con el nombre «El Surtido» en español y «Shelf Talk» en inglés, sin cifras ni enlace mientras esté en desarrollo. La imagen es una composición original inspirada en el constructivismo rioplatense, dibujada en vector y terminada con textura de óleo, sin marcas ni textos.

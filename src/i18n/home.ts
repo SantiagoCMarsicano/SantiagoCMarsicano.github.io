@@ -33,7 +33,7 @@ export const projects=[
  {img:'aula.webp',tools:[],repo:'',page:{es:'/tesis/',en:'/en/thesis/'},url:'https://www.colibri.udelar.edu.uy/jspui/handle/20.500.12008/46128',
  es:['Tesis de Sociología','La relación con el saber en disputa: Experiencias de teletrabajo en FCS','¿Cómo vivieron el teletrabajo los académicos de la Facultad de Ciencias Sociales de la Universidad de la República?','Investigación cualitativa · Entrevistas'],
  en:['Sociology thesis','The contested relationship with knowledge: Experiences of remote work at FCS','How did academics at Universidad de la República’s Faculty of Social Sciences experience remote work?','Qualitative research · Interviews']},
- {img:'surtido.svg',tools:['Python','PostgreSQL','Excel'],repo:'',soon:true,
+ {img:'surtido.webp',tools:['Python','PostgreSQL','Excel'],repo:'',soon:true,
  es:['Datos abiertos','El Surtido','Inteligencia comercial y auditoría de datos en retail','Python · SQL · DuckDB · Excel'],
  en:['Open data','Shelf Talk','Retail Intelligence & Data Auditing','Python · SQL · DuckDB · Excel']}
 ]
