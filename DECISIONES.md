@@ -31,8 +31,8 @@ La propuesta D combina el encabezado de la B con la tipografía y la numeración
 - Fraunces para títulos e IBM Plex Sans para texto y controles. Fuentes locales con sus licencias.
 - Fondo marfil, encabezado `#123F49`, grafito `#1C2933` y terracota `#A34A32`. En modo oscuro se usan fondo `#10171D` y acento `#EFA78C`.
 - Navegación por Sobre mí, Proyectos y Contacto. El nombre vuelve arriba. Español en `/` e inglés en `/en/`. Tema claro por defecto y oscuro opcional, sin seguir la preferencia del sistema. En todas las páginas se cambia con un botón de luna y sol que muestra el tema al que lleva.
-- Cuatro tarjetas numeradas en dos columnas y una en celular. Imágenes horizontales con esquinas redondeadas. El logo de BTYT y el chip se integran al fondo de cada tema.
-- Al elegir R se destacan ambos estudios de semiconductores. PostgreSQL, Python y Power BI destacan BTYT I. Excel queda visible sin destacar proyectos hasta que haya uno que lo use. El orden es Excel, SQL (con el logotipo de PostgreSQL), Power BI, Python y R. Al elegir una herramienta aparece debajo una frase breve sobre para qué la usa, sin resultados de proyectos, tomada de `tools` en `src/i18n/home.ts`. Volver a pulsar desactiva la selección. Sin instrucciones ni contadores en pantalla.
+- Cinco tarjetas numeradas (cuatro proyectos terminados y El Surtido, en desarrollo) en dos columnas y una en celular. Imágenes horizontales con esquinas redondeadas. El logo de BTYT y el chip se integran al fondo de cada tema.
+- Al elegir R se destacan ambos estudios de semiconductores. SQL y Python destacan BTYT I y El Surtido; Power BI, BTYT I; Excel, El Surtido. El orden es Excel, SQL (con el logotipo de PostgreSQL), Power BI, Python y R. Al elegir una herramienta aparece debajo una frase breve sobre para qué la usa, sin resultados de proyectos, tomada de `tools` en `src/i18n/home.ts`. Volver a pulsar desactiva la selección. Sin instrucciones ni contadores en pantalla.
 - Contacto incluye Correo electrónico o Email mediante `mailto:`, LinkedIn y GitHub. La dirección sigue presente en el HTML. Se conservan las licencias de Devicon y de las fuentes. Excel y Power BI usan símbolos propios.
 
 ## Proyectos y fuentes
@@ -115,3 +115,5 @@ Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a 
 - 25/12/2026 — Fase 8. Santiago aprueba incorporar su retrato a la derecha de la portada, en ambos idiomas. Rectángulo 6:7 con esquinas muy redondeadas, marco terracota de 2 px (1,5 px en celular) y sin sombra. En modo claro se usa la foto original recortada. En modo oscuro se reemplaza solo el fondo por `#2A3136`, afín al fondo de la página, sin retocar a la persona ni usar IA generativa. Las dos versiones están en `src/assets/` y Astro genera AVIF, WebP y JPG. El CV sigue diferido.
 
 - 26/12/2026 — Fase 8. Santiago aprueba publicar su CV en español y una traducción al inglés con el mismo diseño, sin teléfono en ambos casos. El botón «Descargar CV» aparece en la portada, debajo de la presentación, y en el título de Contacto. Cada idioma descarga su versión.
+
+- 30/12/2026 — Portada. Santiago retira la tarjeta de BTYT II; el cierre de la página de BTYT I que la anuncia se mantiene, porque la etapa sigue prevista. Suma el proyecto de retail con el nombre «El Surtido» en español y «Shelf Talk» en inglés, sin cifras ni enlace mientras esté en desarrollo.

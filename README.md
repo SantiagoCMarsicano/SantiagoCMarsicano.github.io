@@ -12,7 +12,7 @@ Portafolio personal de economía, sociología y análisis de datos. Sitio biling
 | Semiconductores II | [ES](https://santiagocmarsicano.github.io/semiconductores-ii/) | [EN](https://santiagocmarsicano.github.io/en/semiconductors-ii/) |
 | Tesis de Sociología | [ES](https://santiagocmarsicano.github.io/tesis/) | [EN](https://santiagocmarsicano.github.io/en/thesis/) |
 
-BTYT I utiliza datos sintéticos; los estudios de semiconductores enlazan informes y repositorios de investigación; la tesis ofrece el PDF original en español y el registro institucional. BTYT II es una etapa futura.
+BTYT I utiliza datos sintéticos; los estudios de semiconductores enlazan informes y repositorios de investigación; la tesis ofrece el PDF original en español y el registro institucional. BTYT II es una etapa futura. El Surtido (*Shelf Talk* en inglés), sobre precios de retail, figura en la portada como proyecto en desarrollo y todavía no tiene página.
 
 ## Inicio en Windows
 
