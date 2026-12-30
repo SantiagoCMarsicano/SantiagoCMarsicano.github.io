@@ -115,3 +115,5 @@ Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a 
 - 25/12/2026 — Fase 8. Santiago aprueba incorporar su retrato a la derecha de la portada, en ambos idiomas. Rectángulo 6:7 con esquinas muy redondeadas, marco terracota de 2 px (1,5 px en celular) y sin sombra. En modo claro se usa la foto original recortada. En modo oscuro se reemplaza solo el fondo por `#2A3136`, afín al fondo de la página, sin retocar a la persona ni usar IA generativa. Las dos versiones están en `src/assets/` y Astro genera AVIF, WebP y JPG. El CV sigue diferido.
 
 - 26/12/2026 — Fase 8. Santiago aprueba publicar su CV en español y una traducción al inglés con el mismo diseño, sin teléfono en ambos casos. El botón «Descargar CV» aparece en la portada, debajo de la presentación, y en el título de Contacto. Cada idioma descarga su versión.
+
+- 30/12/2026 — BTYT. Santiago pide que el logo diga «Banco Oriental» en lugar de «Banco del Uruguay». Se mantienen el dibujo, los colores y la tipografía. Se actualizan los dos logos, las imágenes para compartir y el texto alternativo.
