@@ -117,3 +117,5 @@ Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a 
 - 26/12/2026 — Fase 8. Santiago aprueba publicar su CV en español y una traducción al inglés con el mismo diseño, sin teléfono en ambos casos. El botón «Descargar CV» aparece en la portada, debajo de la presentación, y en el título de Contacto. Cada idioma descarga su versión.
 
 - 30/12/2026 — Portada. Santiago retira la tarjeta de BTYT II; el cierre de la página de BTYT I que la anuncia se mantiene, porque la etapa sigue prevista. Suma el proyecto de retail con el nombre «El Surtido» en español y «Shelf Talk» en inglés, sin cifras ni enlace mientras esté en desarrollo. La imagen es una composición original inspirada en el constructivismo rioplatense, dibujada en vector y terminada con textura de óleo, sin marcas ni textos.
+
+- 30/12/2026 — BTYT. Santiago pide que el logo diga «Banco Oriental» en lugar de «Banco del Uruguay». Se mantienen el dibujo, los colores y la tipografía. La B de BTYT queda alineada con la B de «Banco», con espacio parejo entre las letras. Se actualizan los dos logos, las imágenes para compartir y el texto alternativo.
