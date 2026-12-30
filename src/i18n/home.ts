@@ -30,10 +30,10 @@ export const projects=[
  {img:'a1-000.webp',tools:['R'],repo:'semiconductor-trade-policy-analysis',page:{es:'/semiconductores-ii/',en:'/en/semiconductors-ii/'},
  es:['Econometría aplicada','Semiconductores II','¿La guerra comercial frenó a China? Econometría sobre las ventas de chips a China y al resto de Asia Pacífico entre 2015 y 2024.','R · Series temporales'],
  en:['Applied econometrics','Semiconductors II','Did the trade war slow China down? Econometrics on chip sales to China and the rest of Asia Pacific from 2015 to 2024.','R · Time series']},
- {img:'aula.webp',tools:[],repo:'',page:{es:'/tesis/',en:'/en/thesis/'},url:'https://www.colibri.udelar.edu.uy/jspui/handle/20.500.12008/46128',
- es:['Tesis de Sociología','La relación con el saber en disputa: Experiencias de teletrabajo en FCS','¿Cómo vivieron el teletrabajo los académicos de la Facultad de Ciencias Sociales de la Universidad de la República?','Investigación cualitativa · Entrevistas'],
- en:['Sociology thesis','The contested relationship with knowledge: Experiences of remote work at FCS','How did academics at Universidad de la República’s Faculty of Social Sciences experience remote work?','Qualitative research · Interviews']},
  {img:'surtido.webp',tools:['Python','PostgreSQL','Excel'],repo:'',soon:true,
  es:['Datos abiertos','El Surtido','Inteligencia comercial y auditoría de datos en retail','Python · SQL · DuckDB · Excel'],
- en:['Open data','Shelf Talk','Retail Intelligence & Data Auditing','Python · SQL · DuckDB · Excel']}
+ en:['Open data','Shelf Talk','Retail Intelligence & Data Auditing','Python · SQL · DuckDB · Excel']},
+ {img:'aula.webp',tools:[],repo:'',page:{es:'/tesis/',en:'/en/thesis/'},url:'https://www.colibri.udelar.edu.uy/jspui/handle/20.500.12008/46128',
+ es:['Tesis de Sociología','La relación con el saber en disputa: Experiencias de teletrabajo en FCS','¿Cómo vivieron el teletrabajo los académicos de la Facultad de Ciencias Sociales de la Universidad de la República?','Investigación cualitativa · Entrevistas'],
+ en:['Sociology thesis','The contested relationship with knowledge: Experiences of remote work at FCS','How did academics at Universidad de la República’s Faculty of Social Sciences experience remote work?','Qualitative research · Interviews']}
 ]
