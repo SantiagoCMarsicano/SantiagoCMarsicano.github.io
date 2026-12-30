@@ -116,4 +116,4 @@ Conservar el objetivo orientativo de 25 horas personales y revisar el alcance a 
 
 - 26/12/2026 — Fase 8. Santiago aprueba publicar su CV en español y una traducción al inglés con el mismo diseño, sin teléfono en ambos casos. El botón «Descargar CV» aparece en la portada, debajo de la presentación, y en el título de Contacto. Cada idioma descarga su versión.
 
-- 30/12/2026 — BTYT. Santiago pide que el logo diga «Banco Oriental» en lugar de «Banco del Uruguay». Se mantienen el dibujo, los colores y la tipografía. Se actualizan los dos logos, las imágenes para compartir y el texto alternativo.
+- 30/12/2026 — BTYT. Santiago pide que el logo diga «Banco Oriental» en lugar de «Banco del Uruguay». Se mantienen el dibujo, los colores y la tipografía. La B de BTYT queda alineada con la B de «Banco», con espacio parejo entre las letras. Se actualizan los dos logos, las imágenes para compartir y el texto alternativo.
